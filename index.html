@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E5A8A">
+<title>CGC ESG Self-Reporting Tool for MSMEs (SEDG-Aligned)</title>
+<style>
+:root{--ink:#1F2933;--muted:#5B6B7A;--line:#E3E8EE;--soft:#F6F9FC;--blue:#0E5A8A;--blue-soft:#E6F0F7;--env-soft:#E8F5EE;--soc-soft:#E8F0FA;--gov-soft:#F1EAF8;--amber-soft:#FFF6E5;--amber:#9A6200;--red-soft:#FDECEC;--red:#B42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Tamil","Noto Sans SC",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5;font-size:17px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}
+.brand{font-weight:700;color:var(--blue);font-size:14px;line-height:1.2}
+.lang{display:flex;gap:4px}
+.lang button{border:1px solid var(--line);background:#fff;padding:5px 8px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted);font-size:13px}
+.lang button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#prog{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:4px;display:none}
+#prog span{display:block;height:100%;background:#7FB3D5;transition:width .3s}
+#stepLbl{font-size:12px;color:var(--muted);min-height:16px;padding-bottom:6px}
+main{padding:18px 0 120px}
+h1{font-size:23px;margin:0 0 10px;line-height:1.3}
+h1.hero{font-size:27px}
+h2{font-size:18px;margin:24px 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.tiny{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+.seclabel{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.banner{background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:#fff}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+label .u{font-weight:400;color:var(--muted)}
+input[type=text],input[type=number],input[type=email],input[type=tel],input:not([type]),select,textarea{width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:10px;font-size:17px;font-family:inherit;background:#fff}
+input.big,textarea.big{font-size:22px;font-weight:700;padding:14px}
+textarea.big{font-size:18px;font-weight:500;min-height:90px}
+input.act{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+input[readonly]{background:var(--soft);color:var(--muted)}
+textarea{min-height:70px;resize:vertical}
+.field{margin-bottom:12px}
+.btn{display:inline-block;border:none;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.small{padding:7px 12px;font-size:14px;border-radius:9px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.modes button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 4px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.modes button .ic{font-size:26px;line-height:1.1}
+.modes button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.panel{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:14px}
+.panel p:last-child{margin-bottom:0}
+.bigbtn{display:block;text-align:center;background:var(--blue);color:#fff;border-radius:14px;padding:18px;font-size:19px;font-weight:700;cursor:pointer;margin:0 0 10px}
+.tip{font-size:14px;color:var(--muted)}
+.status{font-size:15px;margin:8px 0}
+.warnt{color:var(--red)}
+.mic{display:block;margin:4px auto 10px;width:84px;height:84px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-size:38px;cursor:pointer;box-shadow:0 4px 14px rgba(14,90,138,.25)}
+.mic.sm{width:48px;height:48px;font-size:22px;margin:0;flex:0 0 48px;box-shadow:none}
+.mic.live{background:#D9534F;animation:pulse 1s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+.answer{margin:6px 0 12px}
+.ansrow{display:flex;gap:8px;align-items:center}
+.ansrow .unit{font-size:17px;font-weight:700;color:var(--muted);min-width:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid #9CC3DD;background:#fff;color:var(--blue);border-radius:99px;padding:8px 14px;font-size:17px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--blue-soft);border-color:var(--blue-soft);font-size:14px;padding:5px 10px}
+.chip.on button{border:none;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:0 0 0 4px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.thumbs img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-bottom:8px}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}
+.chk.na{margin-top:6px;color:var(--muted);font-size:15px}
+.choices{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.choices.two{grid-template-columns:1fr 1fr}
+.choice{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-size:17px;font-weight:600;cursor:pointer;text-align:left;color:var(--ink)}
+.choices.two .choice{text-align:center}
+.choice.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.inc p{margin-bottom:4px}
+.inc .choices{margin:6px 0 8px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.lv-B{background:#E8F5EE;color:#1E6B42}.lv-I{background:#E8F0FA;color:#2B5A93}.lv-A{background:#F1EAF8;color:#5E3A82}
+.pillar{border-left:5px solid var(--line);padding-left:12px;margin:24px 0 8px}
+.pillar.E{border-color:#2E8B57}.pillar.S{border-color:#3A6FB0}.pillar.G{border-color:#7A4FA3}
+details.disc{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+details.disc summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+details.disc summary::-webkit-details-marker{display:none}
+.dot{flex:0 0 12px;height:12px;border-radius:50%;margin-top:6px;border:2px solid #CBD5E1;background:#fff}
+.dot.done{background:#7BC59A;border-color:#7BC59A}.dot.na{background:#C7D2DE;border-color:#C7D2DE}
+.code{font-weight:700;color:var(--muted);font-size:13px}
+.dbody{padding:0 14px 14px}
+.guide{background:var(--env-soft);color:#24533A;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.na-row{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:6px;flex-wrap:wrap}
+.na-row input[type=text]{flex:1;min-width:180px}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score{border-radius:14px;padding:14px;text-align:center}
+.score .n{font-size:30px;font-weight:800}.score .l{font-size:13px;font-weight:600}
+.score.all{background:var(--blue-soft);color:var(--blue)}.score.E{background:var(--env-soft);color:#1E6B42}.score.S{background:var(--soc-soft);color:#2B5A93}.score.G{background:var(--gov-soft);color:#5E3A82}
+.bar{height:8px;background:rgba(0,0,0,.07);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;background:currentColor;opacity:.5}
+.mat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}
+.mat div{text-align:center;padding:8px 2px;border-radius:8px;background:var(--soft);font-size:12px;font-weight:600;color:var(--muted)}
+.mat div.on{background:var(--blue);color:#fff}
+.gap{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:flex-start}
+.gap:last-child{border-bottom:none}
+table.rep{width:100%;border-collapse:collapse;font-size:13px}
+table.rep th,table.rep td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.rep th{background:var(--soft)}
+.ok{background:var(--env-soft);color:#1E6B42;border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+.warn{background:var(--red-soft);color:var(--red);border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+nav.bottom .wrap{display:flex;gap:10px;justify-content:space-between}
+nav.bottom button{flex:1;border-radius:14px;padding:15px;font-size:17px;font-weight:700;cursor:pointer}
+#navBack{background:#fff;color:var(--blue);border:1px solid #9CC3DD;flex:0 0 38%}
+#navNext{background:var(--blue);color:#fff;border:none}
+#foot{border-top:1px solid var(--line);padding:16px 0 0;margin-top:24px;font-size:12px;color:var(--muted)}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50}
+#viewer img{max-width:94vw;max-height:88vh}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1F2933;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:60;max-width:90vw}
+
+.tools{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin:10px 0 8px}
+.tool{display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #9CC3DD;background:#fff;color:var(--blue);border-radius:12px;padding:11px 4px;font-size:15px;font-weight:700;cursor:pointer;margin:0;text-align:center}
+.tool.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tool.live{background:#D9534F;color:#fff;border-color:#D9534F;animation:pulse 1s infinite}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qno{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+.qt h3{font-size:17px;margin:3px 0 4px;line-height:1.35}
+.qt .tiny{margin-bottom:4px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.mgrid label{font-size:14px}
+.choice.sm{font-size:15px;padding:11px;text-align:left!important}
+.lvcard{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.lvcard.on{border-color:var(--blue);background:var(--blue-soft)}
+.lvtop{display:flex;gap:8px;align-items:center;font-size:18px;margin-bottom:4px}
+.radio{color:var(--blue);font-size:18px}
+.lvd{display:block;font-size:15px;margin-bottom:6px}
+.lvm{display:block;font-size:13px;font-weight:700;color:var(--blue)}
+.card.good{background:var(--env-soft);border-color:#CFE8D9}
+.card.bad{background:var(--amber-soft);border-color:#F3E1BC}
+.card ul{margin:0;padding-left:20px}.card li{margin-bottom:6px}
+.upcard{border-color:var(--blue);background:var(--blue-soft)}
+.lvrow{display:flex;gap:10px;align-items:center;margin:6px 0}
+.lvrow .pill{flex:0 0 96px;text-align:center}
+.lvbar{flex:1;margin:0;color:var(--blue)}
+.ghgbox{background:var(--env-soft);border-radius:12px;padding:10px 14px;margin:8px 0}
+.ghgrow{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:15px}
+.ghgrow.tot{border-top:1px solid #CFE8D9;margin-top:4px;padding-top:8px;font-size:17px}
+.card.bk{background:var(--soft)}
+.scope{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}.scope.s1{background:#FDEDE4}.scope.s2{background:#FFF6E5}.scope.s3{background:#EEF1F5}
+.linkbtn{border:none;background:none;color:var(--blue);font-weight:700;font-size:15px;padding:0;cursor:pointer;text-decoration:underline}
+main.wrap{padding-top:18px;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.hide{display:none}
+@media print{header,nav,.noprint,#toast,#foot{display:none!important}body{font-size:12px}main{padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">CGC ESG<br>Self-Reporting</div>
+      <div class="lang"><button id="btnL0" class="on">EN</button><button id="btnL1">BM</button><button id="btnL2">中文</button><button id="btnL3">தமிழ்</button></div>
+    </div>
+    <div id="prog"><span></span></div>
+    <div id="stepLbl"></div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="page"></div>
+  <div id="foot">
+    <p data-t="foot1"></p>
+    <p data-t="foot2"></p>
+    <p data-t="foot3" style="margin:0"></p>
+  </div>
+</main>
+<nav class="bottom noprint"><div class="wrap"><button id="navBack"></button><button id="navNext"></button></div></nav>
+<div id="viewer"><img alt=""></div>
+<div id="toast"></div>
+<script>
+'use strict';
+
+'use strict';
+
+
+/* ================= CONFIG =================
+   SUBMIT_EMAIL: CGC mailbox that receives MSME submissions.
+   Leave blank to let MSMEs send the file to their own CGC officer. */
+/* SUBMIT_ENDPOINT: once CGC hosts the tool, ITV sets this to CGC's secure
+   endpoint (HTTPS, same CGC domain). With MSME consent, the submission is sent
+   there so authorised CGC staff can view it. Leave blank for file-based pilot. */
+var CONFIG = { SUBMIT_EMAIL: 'nurul.athirahazmi@cgc.com.my', SUBMIT_ENDPOINT: '', VERSION: '2.1 (Nov 2026)' };
+var TRM = {"SEDG-aligned · for MSMEs": ["符合SEDG · 专为中小微企业", "SEDG இணக்கம் · சிறு, நடுத்தர நிறுவனங்களுக்கு"], "Pilot version. This tool runs on your device. Nothing is sent anywhere unless you choose to share it with CGC on the last page.": ["试行版本。此工具在您的设备上运行。除非您在最后一页选择与CGC分享，否则不会发送任何资料。", "சோதனைப் பதிப்பு. இந்தக் கருவி உங்கள் சாதனத்திலேயே இயங்குகிறது. கடைசிப் பக்கத்தில் CGC உடன் பகிர நீங்கள் தேர்வு செய்யாவிட்டால், எந்தத் தரவும் எங்கும் அனுப்பப்படாது."], "Start": ["开始", "தொடக்கம்"], "My Documents": ["我的文件", "என் ஆவணங்கள்"], "Disclosures": ["披露项目", "வெளிப்படுத்தல்கள்"], "My Results": ["我的结果", "என் முடிவுகள்"], "Report": ["报告", "அறிக்கை"], "Share with CGC": ["与CGC分享", "CGC உடன் பகிர்"], "Start your ESG report in simple steps": ["简单几步，开始您的ESG报告", "எளிய படிகளில் உங்கள் ESG அறிக்கையைத் தொடங்குங்கள்"], "Big companies, buyers and banks are starting to ask their suppliers and customers for ESG information. Many MSMEs do not have to report today, but the questions will come.": ["大公司、买家和银行已开始向供应商和客户索取ESG资料。许多中小微企业目前无需报告，但这些问题迟早会来。", "பெரிய நிறுவனங்கள், வாங்குநர்கள், வங்கிகள் தங்கள் விநியோகஸ்தர்களிடமும் வாடிக்கையாளர்களிடமும் ESG தகவல்களைக் கேட்கத் தொடங்கியுள்ளன. பல சிறு நிறுவனங்கள் இன்று அறிக்கை தர வேண்டியதில்லை, ஆனால் இந்தக் கேள்விகள் விரைவில் வரும்."], "This tool follows the Simplified ESG Disclosure Guide (SEDG) Version 2 by Capital Markets Malaysia. It has 38 questions. You do not need to answer all of them. Start with the Basic ones.": ["此工具依据马来西亚资本市场（Capital Markets Malaysia）发布的《简化ESG披露指南》（SEDG）第2版。共有38道问题，您不必全部回答。请先从基础项目开始。", "இந்தக் கருவி Capital Markets Malaysia வெளியிட்ட எளிமைப்படுத்தப்பட்ட ESG வெளிப்படுத்தல் வழிகாட்டி (SEDG) பதிப்பு 2-ஐப் பின்பற்றுகிறது. இதில் 38 கேள்விகள் உள்ளன. அனைத்திற்கும் பதில் அளிக்க வேண்டியதில்லை. அடிப்படை கேள்விகளிலிருந்து தொடங்குங்கள்."], "How it works": ["使用方法", "பயன்படுத்தும் முறை"], "Fill in your company details below.": ["在下方填写公司资料。", "கீழே உங்கள் நிறுவன விவரங்களை நிரப்புங்கள்."], "Get your bills and records ready, then type the key numbers in My Documents.": ["准备好账单和记录，然后在\"我的文件\"中输入关键数字。", "கட்டணச் சீட்டுகளையும் பதிவுகளையும் தயார் செய்து, \"என் ஆவணங்கள்\" பகுதியில் முக்கிய எண்களை உள்ளிடுங்கள்."], "Check and complete the Disclosures.": ["检查并完成披露项目。", "வெளிப்படுத்தல்களைச் சரிபார்த்து நிறைவு செய்யுங்கள்."], "See your score, level and gaps in My Results.": ["在\"我的结果\"中查看您的分数、级别和差距。", "\"என் முடிவுகள்\" பகுதியில் உங்கள் மதிப்பெண், நிலை, இடைவெளிகளைப் பாருங்கள்."], "Print or save your report. If you wish, share it with CGC.": ["打印或保存报告。如您愿意，可与CGC分享。", "அறிக்கையை அச்சிடுங்கள் அல்லது சேமியுங்கள். விரும்பினால் CGC உடன் பகிருங்கள்."], "Golden rule": ["重要原则", "முக்கிய விதி"], "Never leave a question blank on purpose. If it does not apply to you, tick \"Not applicable\" and give a short reason. If the answer is zero, type 0.": ["请勿故意留空。如不适用，请勾选\"不适用\"并简述原因。如答案为零，请输入0。", "எந்தக் கேள்வியையும் வேண்டுமென்றே காலியாக விடாதீர்கள். பொருந்தாவிட்டால், \"பொருந்தாது\" என்பதைத் தேர்ந்து சுருக்கமான காரணம் தருங்கள். பதில் பூஜ்ஜியம் என்றால், 0 என்று உள்ளிடுங்கள்."], "Company details": ["公司资料", "நிறுவன விவரங்கள்"], "Next: My Documents": ["下一步：我的文件", "அடுத்து: என் ஆவணங்கள்"], "Add to home screen": ["添加到主屏幕", "முகப்புத் திரையில் சேர்"], "My Documents folder": ["我的文件夹", "என் ஆவணக் கோப்புறை"], "Most answers are already in your bills and records. Take a photo of each document for your own reference, type the key numbers, then press the green button. The tool fills in the matching disclosures for you.": ["大部分答案已在您的账单和记录中。为每份文件拍照留作参考，输入关键数字，然后按绿色按钮。工具会自动填入相应的披露项目。", "பெரும்பாலான பதில்கள் உங்கள் கட்டணச் சீட்டுகளிலும் பதிவுகளிலும் ஏற்கனவே உள்ளன. உங்கள் குறிப்புக்காக ஒவ்வொரு ஆவணத்தையும் படம் எடுத்து, முக்கிய எண்களை உள்ளிட்டு, பச்சைப் பொத்தானை அழுத்துங்கள். பொருந்தும் வெளிப்படுத்தல்களைக் கருவி தானாக நிரப்பும்."], "Tip: Photos stay on your phone and are never sent to CGC. Many newer phones let you press and hold text in a photo to copy the number.": ["提示：照片只保存在您的手机中，绝不会发送给CGC。许多新款手机可长按照片中的文字来复制数字。", "குறிப்பு: படங்கள் உங்கள் கைபேசியிலேயே இருக்கும், CGC-க்கு ஒருபோதும் அனுப்பப்படாது. பல புதிய கைபேசிகளில் படத்திலுள்ள எழுத்தை நீண்ட நேரம் அழுத்தி எண்ணை நகலெடுக்கலாம்."], "Apply my document data to the disclosures": ["将我的文件资料填入披露项目", "என் ஆவணத் தரவை வெளிப்படுத்தல்களில் சேர்"], "+ Photo": ["+ 照片", "+ படம்"], "SEDG disclosures": ["SEDG披露项目", "SEDG வெளிப்படுத்தல்கள்"], "38 disclosures in 3 pillars. Each one is marked Basic, Intermediate or Advanced. Complete all Basic ones first.": ["3大支柱共38项披露。每项都标有基础、中级或高级。请先完成所有基础项目。", "3 தூண்களில் 38 வெளிப்படுத்தல்கள். ஒவ்வொன்றும் அடிப்படை, இடைநிலை அல்லது மேம்பட்டது எனக் குறிக்கப்பட்டுள்ளது. முதலில் அனைத்து அடிப்படை வெளிப்படுத்தல்களையும் முடியுங்கள்."], "Show Basic only": ["只显示基础项目", "அடிப்படை மட்டும் காட்டு"], "Not applicable": ["不适用", "பொருந்தாது"], "Reason": ["原因", "காரணம்"], "None (0)": ["无（0）", "இல்லை (0)"], "See my results": ["查看我的结果", "என் முடிவுகளைப் பார்"], "My ESG readiness": ["我的ESG准备程度", "என் ESG தயார்நிலை"], "This is an indicative self-check based on how many SEDG disclosures you can answer. It is not a CGC assessment, rating or certification.": ["这是根据您能回答多少SEDG披露项目而做的参考性自我检查，并非CGC的评估、评级或认证。", "நீங்கள் எத்தனை SEDG வெளிப்படுத்தல்களுக்குப் பதில் அளிக்க முடிகிறது என்பதன் அடிப்படையிலான ஒரு சுயமதிப்பீடு இது. இது CGC மதிப்பீடோ, தரவரிசையோ, சான்றிதழோ அல்ல."], "Overall": ["总体", "மொத்தம்"], "Environmental": ["环境", "சுற்றுச்சூழல்"], "Social": ["社会", "சமூகம்"], "Governance": ["治理", "ஆளுகை"], "My level": ["我的级别", "என் நிலை"], "Getting started": ["刚起步", "தொடக்க நிலை"], "Basic": ["基础", "அடிப்படை"], "Intermediate": ["中级", "இடைநிலை"], "Advanced": ["高级", "மேம்பட்டது"], "You have not yet completed all 16 Basic disclosures. Finish these first. They are what buyers and banks ask for most.": ["您尚未完成全部16项基础披露。请先完成这些项目，它们是买家和银行最常要求的。", "16 அடிப்படை வெளிப்படுத்தல்களையும் நீங்கள் இன்னும் முடிக்கவில்லை. முதலில் இவற்றை முடியுங்கள். வாங்குநர்களும் வங்கிகளும் அதிகம் கேட்பவை இவையே."], "All Basic disclosures are done. You can now answer most supply-chain ESG requests. Next, work on the Intermediate ones.": ["所有基础披露已完成。您现在可以回答大部分供应链ESG要求。下一步，请处理中级项目。", "அனைத்து அடிப்படை வெளிப்படுத்தல்களும் முடிந்தன. விநியோகச் சங்கிலியின் பெரும்பாலான ESG கோரிக்கைகளுக்கு இப்போது பதில் அளிக்கலாம். அடுத்து, இடைநிலை வெளிப்படுத்தல்களில் கவனம் செலுத்துங்கள்."], "Basic and Intermediate disclosures are done. You are ahead of most MSMEs. The Advanced ones cover Scope 3, recycled materials and climate risks.": ["基础和中级披露已完成。您已领先大多数中小微企业。高级项目涵盖范围3排放、再生材料和气候风险。", "அடிப்படை, இடைநிலை வெளிப்படுத்தல்கள் முடிந்தன. பெரும்பாலான சிறு நிறுவனங்களை விட நீங்கள் முன்னிலையில் உள்ளீர்கள். மேம்பட்டவை வரம்பு 3, மறுசுழற்சிப் பொருட்கள், காலநிலை அபாயங்களை உள்ளடக்கியவை."], "All 38 disclosures are done. Keep your records and update this report every year.": ["全部38项披露已完成。请保存记录，每年更新此报告。", "38 வெளிப்படுத்தல்களும் முடிந்தன. பதிவுகளைப் பாதுகாத்து, ஒவ்வொரு ஆண்டும் இந்த அறிக்கையைப் புதுப்பியுங்கள்."], "My gaps": ["我的差距", "என் இடைவெளிகள்"], "No gaps. Well done.": ["没有差距，做得好。", "இடைவெளி இல்லை. நன்று."], "Suggested next steps": ["建议的下一步", "பரிந்துரைக்கப்படும் அடுத்த படிகள்"], "Use the free CMM SEDG GHG Calculator to get your Scope 1 and Scope 2 figures (E1.1, E1.2).": ["使用免费的CMM SEDG温室气体计算器，得出您的范围1和范围2数据（E1.1、E1.2）。", "இலவச CMM SEDG GHG கணிப்பானைப் பயன்படுத்தி உங்கள் வரம்பு 1, வரம்பு 2 எண்களைப் பெறுங்கள் (E1.1, E1.2)."], "Write down your basic policies: Code of Conduct, Anti-Corruption, Whistleblowing, Health and Safety (G2.1).": ["写下您的基本政策：行为准则、反贪污、举报、健康与安全（G2.1）。", "உங்கள் அடிப்படைக் கொள்கைகளை எழுதுங்கள்: நடத்தை விதிமுறை, ஊழல் எதிர்ப்பு, தகவல் வெளிப்படுத்துபவர் பாதுகாப்பு, சுகாதாரம் மற்றும் பாதுகாப்பு (G2.1)."], "Keep 12 months of electricity, water and fuel bills in one folder. These cover several disclosures at once.": ["把12个月的电费、水费和燃料单据放在同一个文件夹。它们可同时满足多项披露。", "12 மாத மின்சாரம், தண்ணீர், எரிபொருள் கட்டணச் சீட்டுகளை ஒரே கோப்புறையில் வையுங்கள். இவை ஒரே நேரத்தில் பல வெளிப்படுத்தல்களுக்கு உதவும்."], "Record training hours for every staff member, including safety and anti-corruption training.": ["记录每位员工的培训时数，包括安全和反贪污培训。", "ஒவ்வொரு ஊழியரின் பயிற்சி மணிநேரத்தையும் பதிவு செய்யுங்கள், பாதுகாப்பு மற்றும் ஊழல் எதிர்ப்புப் பயிற்சி உட்பட."], "Print or save your report so you are ready when a buyer or bank asks.": ["打印或保存报告，以便买家或银行询问时您已准备好。", "வாங்குநர் அல்லது வங்கி கேட்கும்போது தயாராக இருக்க, அறிக்கையை அச்சிடுங்கள் அல்லது சேமியுங்கள்."], "If you want help, share your results with CGC. We can connect you to advisory support.": ["如需协助，请与CGC分享您的结果。我们可以为您联系咨询服务。", "உதவி தேவைப்பட்டால், உங்கள் முடிவுகளை CGC உடன் பகிருங்கள். ஆலோசனை ஆதரவுடன் உங்களை இணைக்க முடியும்."], "How the score works: each disclosure counts once when it is answered or marked Not applicable with a reason. Your level is the highest level where every disclosure at that level and below is complete.": ["计分方式：每项披露在已回答或已标为\"不适用\"并注明原因时计一次。您的级别是该级别及以下所有披露均已完成的最高级别。", "மதிப்பெண் கணக்கீடு: ஒவ்வொரு வெளிப்படுத்தலும் பதில் அளிக்கப்பட்டால் அல்லது காரணத்துடன் \"பொருந்தாது\" எனக் குறிக்கப்பட்டால் ஒருமுறை கணக்கிடப்படும். அந்த நிலையிலும் அதற்குக் கீழும் உள்ள அனைத்து வெளிப்படுத்தல்களும் முடிந்த மிக உயர்ந்த நிலையே உங்கள் நிலை."], "View my report": ["查看我的报告", "என் அறிக்கையைப் பார்"], "SEDG data report": ["SEDG资料报告", "SEDG தரவு அறிக்கை"], "You can give this report to buyers, banks or partners who ask for your ESG information.": ["您可以把此报告交给询问您ESG资料的买家、银行或合作伙伴。", "உங்கள் ESG தகவலைக் கேட்கும் வாங்குநர்கள், வங்கிகள் அல்லது கூட்டாளிகளுக்கு இந்த அறிக்கையைக் கொடுக்கலாம்."], "Print / save as PDF": ["打印 / 保存为PDF", "அச்சிடு / PDF ஆகச் சேமி"], "Save my work (file)": ["保存我的进度（文件）", "என் வேலையைச் சேமி (கோப்பு)"], "Open saved file": ["打开已保存文件", "சேமித்த கோப்பைத் திற"], "Company": ["公司", "நிறுவனம்"], "Reporting year": ["报告年份", "அறிக்கை ஆண்டு"], "Code": ["代码", "குறியீடு"], "Disclosure": ["披露项目", "வெளிப்படுத்தல்"], "Level": ["级别", "நிலை"], "Answer": ["答案", "பதில்"], "Not answered": ["未回答", "பதில் இல்லை"], "Generated": ["生成日期", "உருவாக்கப்பட்டது"], "Share my results with CGC (optional)": ["与CGC分享我的结果（可选）", "என் முடிவுகளை CGC உடன் பகிர் (விருப்பத்திற்குரியது)"], "Sharing is voluntary. If you share, CGC can follow your ESG progress and offer suitable advisory or financing information. Your document photos are never included.": ["分享是自愿的。如果您分享，CGC可以跟进您的ESG进展，并提供合适的咨询或融资资讯。您的文件照片绝不会包括在内。", "பகிர்வது உங்கள் விருப்பம். நீங்கள் பகிர்ந்தால், CGC உங்கள் ESG முன்னேற்றத்தைக் கண்காணித்து, பொருத்தமான ஆலோசனை அல்லது நிதியுதவித் தகவல்களை வழங்க முடியும். உங்கள் ஆவணப் படங்கள் ஒருபோதும் சேர்க்கப்படாது."], "Personal Data Protection Notice (PDPA 2010)": ["个人资料保护通知（2010年个人资料保护法令）", "தனிநபர் தரவுப் பாதுகாப்பு அறிவிப்பு (PDPA 2010)"], "<p><b>What we collect:</b> your company details, contact person details, your SEDG answers, scores, level and gaps.</p><p><b>Why:</b> to understand your ESG readiness, follow your progress over time, and contact you about ESG advisory, training and financing or guarantee information that may suit your business.</p><p><b>Who can see it:</b> authorised CGC staff only. CGC will not sell your data. It will not be shared with third parties without your consent, unless required by law.</p><p><b>Your choice:</b> sharing is voluntary. Not sharing does not affect any application you make to CGC. You can ask CGC to access, correct or delete your data, or withdraw your consent, at any time.</p><p><b>Not an assessment:</b> your self-reported answers are not verified by CGC and are not used for credit or guarantee decisions.</p>": ["<p><b>我们收集什么：</b>您的公司资料、联系人资料、SEDG答案、分数、级别和差距。</p><p><b>目的：</b>了解您的ESG准备程度，长期跟进您的进展，并就可能适合您业务的ESG咨询、培训以及融资或担保资讯与您联系。</p><p><b>谁可以查看：</b>仅限获授权的CGC职员。CGC不会出售您的资料。除非法律要求，未经您同意不会与第三方分享。</p><p><b>您的选择：</b>分享是自愿的。不分享不会影响您向CGC提出的任何申请。您可随时要求CGC查阅、更正或删除您的资料，或撤回同意。</p><p><b>并非评估：</b>您自行申报的答案未经CGC核实，也不会用于信贷或担保决定。</p>", "<p><b>நாங்கள் சேகரிப்பவை:</b> உங்கள் நிறுவன விவரங்கள், தொடர்பு நபர் விவரங்கள், SEDG பதில்கள், மதிப்பெண்கள், நிலை, இடைவெளிகள்.</p><p><b>நோக்கம்:</b> உங்கள் ESG தயார்நிலையைப் புரிந்துகொள்ள, காலப்போக்கில் உங்கள் முன்னேற்றத்தைக் கண்காணிக்க, உங்கள் வணிகத்திற்குப் பொருத்தமான ESG ஆலோசனை, பயிற்சி, நிதியுதவி அல்லது உத்தரவாதத் தகவல்கள் பற்றி உங்களைத் தொடர்புகொள்ள.</p><p><b>யார் பார்க்கலாம்:</b> அங்கீகரிக்கப்பட்ட CGC ஊழியர்கள் மட்டும். CGC உங்கள் தரவை விற்காது. சட்டப்படி தேவைப்பட்டாலன்றி, உங்கள் ஒப்புதல் இல்லாமல் மூன்றாம் தரப்பினருடன் பகிரப்படாது.</p><p><b>உங்கள் தேர்வு:</b> பகிர்வது உங்கள் விருப்பம். பகிராவிட்டாலும் CGC-யிடம் நீங்கள் செய்யும் எந்த விண்ணப்பமும் பாதிக்கப்படாது. எப்போது வேண்டுமானாலும் உங்கள் தரவை அணுக, திருத்த அல்லது நீக்க, அல்லது ஒப்புதலைத் திரும்பப் பெற CGC-யிடம் கேட்கலாம்.</p><p><b>மதிப்பீடு அல்ல:</b> நீங்களே அளித்த பதில்களை CGC சரிபார்க்கவில்லை. அவை கடன் அல்லது உத்தரவாத முடிவுகளுக்குப் பயன்படுத்தப்படாது.</p>"], "I have read the notice above and agree to share my company's SEDG results with CGC.": ["我已阅读上述通知，并同意与CGC分享本公司的SEDG结果。", "மேலே உள்ள அறிவிப்பைப் படித்தேன். என் நிறுவனத்தின் SEDG முடிவுகளை CGC உடன் பகிர ஒப்புக்கொள்கிறேன்."], "I am authorised to share this information on behalf of the company.": ["我获授权代表公司分享此资料。", "நிறுவனத்தின் சார்பில் இந்தத் தகவலைப் பகிர எனக்கு அதிகாரம் உள்ளது."], "CGC may contact me about ESG advisory, training and financing information.": ["CGC可就ESG咨询、培训和融资资讯与我联系。", "ESG ஆலோசனை, பயிற்சி, நிதியுதவித் தகவல்கள் பற்றி CGC என்னைத் தொடர்புகொள்ளலாம்."], "Full name": ["全名", "முழுப் பெயர்"], "Designation": ["职位", "பதவி"], "Prepare my submission for CGC": ["准备提交给CGC", "CGC-க்கான என் சமர்ப்பிப்பைத் தயார் செய்"], "Please fill in the company name and contact email on the Start page first.": ["请先在开始页填写公司名称和联系电邮。", "முதலில் தொடக்கப் பக்கத்தில் நிறுவனப் பெயரையும் தொடர்பு மின்னஞ்சலையும் நிரப்புங்கள்."], "Your submission file has been downloaded. Your email app will open. Please attach the downloaded file and press Send.": ["您的提交文件已下载。电邮程序将会打开。请附上已下载的文件并按发送。", "உங்கள் சமர்ப்பிப்புக் கோப்பு பதிவிறக்கப்பட்டது. மின்னஞ்சல் செயலி திறக்கும். பதிவிறக்கிய கோப்பை இணைத்து அனுப்பு என்பதை அழுத்துங்கள்."], "Your submission file has been downloaded. Please send it to your CGC officer or branch by email or WhatsApp.": ["您的提交文件已下载。请通过电邮或WhatsApp发送给您的CGC专员或分行。", "உங்கள் சமர்ப்பிப்புக் கோப்பு பதிவிறக்கப்பட்டது. அதை மின்னஞ்சல் அல்லது WhatsApp மூலம் உங்கள் CGC அலுவலருக்கு அல்லது கிளைக்கு அனுப்புங்கள்."], "Keep your saved file. Next year, open it, update your numbers and share again so CGC can see your progress.": ["请保留已保存的文件。明年打开它，更新数字后再分享，让CGC看到您的进展。", "சேமித்த கோப்பைப் பாதுகாத்து வையுங்கள். அடுத்த ஆண்டு அதைத் திறந்து, எண்களைப் புதுப்பித்து மீண்டும் பகிருங்கள், அப்போது CGC உங்கள் முன்னேற்றத்தைக் காணும்."], "Done. Your document data has been added to the disclosures.": ["完成。您的文件资料已填入披露项目。", "முடிந்தது. உங்கள் ஆவணத் தரவு வெளிப்படுத்தல்களில் சேர்க்கப்பட்டது."], "Saved to your device.": ["已保存到您的设备。", "உங்கள் சாதனத்தில் சேமிக்கப்பட்டது."], "File opened.": ["文件已打开。", "கோப்பு திறக்கப்பட்டது."], "This file could not be opened.": ["无法打开此文件。", "இந்தக் கோப்பைத் திறக்க முடியவில்லை."], "On iPhone: tap Share, then \"Add to Home Screen\". On Android: open the browser menu, then \"Add to Home screen\".": ["iPhone：点击分享，然后选\"添加到主屏幕\"。Android：打开浏览器菜单，然后选\"添加到主屏幕\"。", "iPhone: Share-ஐத் தட்டி, \"Add to Home Screen\" என்பதைத் தேர்ந்தெடுங்கள். Android: உலாவி மெனுவைத் திறந்து, \"Add to Home screen\" என்பதைத் தேர்ந்தெடுங்கள்."], "Based on the Simplified ESG Disclosure Guide (SEDG) for SMEs in Supply Chains, Version 2, published by Capital Markets Malaysia (CMM), an affiliate of the Securities Commission Malaysia. This tool is developed by Credit Guarantee Corporation Malaysia Berhad (CGC) and is not endorsed by CMM.": ["本工具依据马来西亚证券监督委员会附属机构Capital Markets Malaysia（CMM）发布的《供应链中小企业简化ESG披露指南》（SEDG）第2版。本工具由马来西亚信贷担保机构（Credit Guarantee Corporation Malaysia Berhad，CGC）开发，未获CMM背书。", "மலேசியப் பங்குப் பரிவர்த்தனை ஆணையத்தின் துணை அமைப்பான Capital Markets Malaysia (CMM) வெளியிட்ட, விநியோகச் சங்கிலியில் உள்ள சிறு நிறுவனங்களுக்கான எளிமைப்படுத்தப்பட்ட ESG வெளிப்படுத்தல் வழிகாட்டி (SEDG) பதிப்பு 2-ஐ அடிப்படையாகக் கொண்டது. இந்தக் கருவியை Credit Guarantee Corporation Malaysia Berhad (CGC) உருவாக்கியது. இது CMM-ஆல் அங்கீகரிக்கப்பட்டதல்ல."], "Results are self-reported and indicative only. They are not an ESG rating, certification or CGC credit assessment.": ["结果为自行申报，仅供参考，并非ESG评级、认证或CGC信贷评估。", "முடிவுகள் சுயமாக அளிக்கப்பட்டவை, குறிப்புக்கு மட்டுமே. இவை ESG தரவரிசையோ, சான்றிதழோ, CGC கடன் மதிப்பீடோ அல்ல."], "Privacy: your data is stored only in this browser on your device until you choose to share it. Personal data shared with CGC is handled under the Personal Data Protection Act 2010 (Malaysia).": ["隐私：在您选择分享之前，您的资料只保存在您设备的浏览器中。与CGC分享的个人资料依据马来西亚《2010年个人资料保护法令》处理。", "தனியுரிமை: நீங்கள் பகிரத் தேர்வு செய்யும் வரை, உங்கள் தரவு உங்கள் சாதனத்தின் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். CGC உடன் பகிரப்படும் தனிநபர் தரவு மலேசியாவின் தனிநபர் தரவுப் பாதுகாப்புச் சட்டம் 2010-இன் கீழ் கையாளப்படும்."], "Emissions": ["排放", "உமிழ்வுகள்"], "Energy": ["能源", "ஆற்றல்"], "Water": ["水", "நீர்"], "Waste": ["废弃物", "கழிவு"], "Materials": ["材料", "பொருட்கள்"], "Human Rights and Labour Practices": ["人权与劳工实践", "மனித உரிமைகள் மற்றும் தொழிலாளர் நடைமுறைகள்"], "Employee Management": ["员工管理", "ஊழியர் மேலாண்மை"], "Diversity, Equity and Inclusion": ["多元、平等与包容", "பன்முகத்தன்மை, சமத்துவம், உள்ளடக்கம்"], "Occupational Health and Safety": ["职业健康与安全", "தொழில்சார் சுகாதாரம் மற்றும் பாதுகாப்பு"], "Community Engagement": ["社区参与", "சமூக ஈடுபாடு"], "Governance Structure": ["治理结构", "ஆளுகைக் கட்டமைப்பு"], "Policy Commitments": ["政策承诺", "கொள்கை உறுதிமொழிகள்"], "Risk Management and Reporting": ["风险管理与报告", "அபாய மேலாண்மை மற்றும் அறிக்கையிடல்"], "Anti-Corruption": ["反贪污", "ஊழல் எதிர்ப்பு"], "Customer Privacy": ["客户隐私", "வாடிக்கையாளர் தனியுரிமை"], "Total Scope 1 (direct) GHG emissions": ["范围1（直接）温室气体排放总量", "வரம்பு 1 (நேரடி) GHG உமிழ்வுகளின் மொத்தம்"], "Scope 1 is from fuel you burn yourself: company vehicles, generators, gas stoves. Use the free CMM SEDG GHG Calculator with your electricity and fuel bills.": ["范围1来自您自己燃烧的燃料：公司车辆、发电机、煤气炉。请用电费和燃料单据，使用免费的CMM SEDG温室气体计算器。", "வரம்பு 1 என்பது நீங்களே எரிக்கும் எரிபொருளிலிருந்து வருவது: நிறுவன வாகனங்கள், மின்னாக்கிகள், எரிவாயு அடுப்புகள். உங்கள் மின்சார, எரிபொருள் கட்டணச் சீட்டுகளுடன் இலவச CMM SEDG GHG கணிப்பானைப் பயன்படுத்துங்கள்."], "Scope 1 emissions": ["范围1排放", "வரம்பு 1 உமிழ்வுகள்"], "Total Scope 2 (indirect) GHG emissions": ["范围2（间接）温室气体排放总量", "வரம்பு 2 (மறைமுக) GHG உமிழ்வுகளின் மொத்தம்"], "Scope 2 is from the electricity you buy. Use the free CMM SEDG GHG Calculator with your electricity and fuel bills.": ["范围2来自您购买的电力。请用电费和燃料单据，使用免费的CMM SEDG温室气体计算器。", "வரம்பு 2 என்பது நீங்கள் வாங்கும் மின்சாரத்திலிருந்து வருவது. உங்கள் மின்சார, எரிபொருள் கட்டணச் சீட்டுகளுடன் இலவச CMM SEDG GHG கணிப்பானைப் பயன்படுத்துங்கள்."], "Scope 2 emissions": ["范围2排放", "வரம்பு 2 உமிழ்வுகள்"], "Scope 1 emissions reduced through reduction initiatives": ["通过减排措施减少的范围1排放", "குறைப்பு முயற்சிகளால் குறைக்கப்பட்ட வரம்பு 1 உமிழ்வுகள்"], "For example, switching to a more fuel-efficient vehicle. Compare with last year.": ["例如，改用更省油的车辆。与去年比较。", "உதாரணமாக, எரிபொருள் சிக்கனமான வாகனத்திற்கு மாறுதல். கடந்த ஆண்டுடன் ஒப்பிடுங்கள்."], "Amount reduced": ["减少量", "குறைக்கப்பட்ட அளவு"], "What did you do?": ["您做了什么？", "நீங்கள் என்ன செய்தீர்கள்?"], "Scope 2 emissions reduced through reduction initiatives": ["通过减排措施减少的范围2排放", "குறைப்பு முயற்சிகளால் குறைக்கப்பட்ட வரம்பு 2 உமிழ்வுகள்"], "For example, LED lights, solar panels or efficient air-conditioners.": ["例如，LED灯、太阳能板或节能冷气机。", "உதாரணமாக, LED விளக்குகள், சூரிய மின் தகடுகள், ஆற்றல் சிக்கனக் குளிரூட்டிகள்."], "Total relevant Scope 3 (other indirect) GHG emissions": ["相关范围3（其他间接）温室气体排放总量", "தொடர்புடைய வரம்பு 3 (பிற மறைமுக) GHG உமிழ்வுகளின் மொத்தம்"], "Scope 3 comes from your value chain, such as transport by others, business travel and purchased goods.": ["范围3来自您的价值链，例如他人提供的运输、商务出差和采购的货品。", "வரம்பு 3 உங்கள் மதிப்புச் சங்கிலியிலிருந்து வருவது, உதாரணமாக பிறர் செய்யும் போக்குவரத்து, வணிகப் பயணம், வாங்கிய பொருட்கள்."], "Scope 3 emissions": ["范围3排放", "வரம்பு 3 உமிழ்வுகள்"], "Categories included": ["包括的类别", "சேர்க்கப்பட்ட வகைகள்"], "Relevant Scope 3 emissions reduced through reduction initiatives": ["通过减排措施减少的相关范围3排放", "குறைப்பு முயற்சிகளால் குறைக்கப்பட்ட தொடர்புடைய வரம்பு 3 உமிழ்வுகள்"], "For example, choosing nearer suppliers or fewer delivery trips.": ["例如，选择较近的供应商或减少送货次数。", "உதாரணமாக, அருகிலுள்ள விநியோகஸ்தர்களைத் தேர்ந்தெடுத்தல் அல்லது விநியோகப் பயணங்களைக் குறைத்தல்."], "Scope 1 and 2 GHG intensity per unit of a chosen business metric": ["按所选业务指标计算的范围1和2温室气体强度", "தேர்ந்தெடுத்த வணிக அளவீட்டின் ஒவ்வொரு அலகுக்குமான வரம்பு 1, 2 GHG செறிவு"], "Divide your Scope 1 + 2 total by a measure such as revenue (RM million), units produced or floor area.": ["把范围1+2总量除以某个指标，例如营业额（百万令吉）、产量或楼面面积。", "வரம்பு 1 + 2 மொத்தத்தை வருவாய் (RM மில்லியன்), உற்பத்தி அலகுகள் அல்லது தரைப் பரப்பு போன்ற அளவீட்டால் வகுக்கவும்."], "Intensity": ["强度", "செறிவு"], "Unit used (e.g. per RM1 million revenue)": ["所用单位（例如每100万令吉营业额）", "பயன்படுத்திய அலகு (எ.கா. ஒவ்வொரு RM1 மில்லியன் வருவாய்க்கும்)"], "Consumption of fuels, electricity, heating, cooling and steam": ["燃料、电力、供暖、制冷和蒸汽的消耗量", "எரிபொருள், மின்சாரம், வெப்பமூட்டல், குளிரூட்டல், நீராவி பயன்பாடு"], "Add up 12 months of electricity bills (kWh). List fuel used, e.g. \"Diesel 2,400 litres\".": ["加总12个月的电费单（千瓦时）。列出所用燃料，例如\"柴油2,400公升\"。", "12 மாத மின்சாரக் கட்டணச் சீட்டுகளைக் கூட்டுங்கள் (kWh). பயன்படுத்திய எரிபொருளைப் பட்டியலிடுங்கள், எ.கா. \"டீசல் 2,400 லிட்டர்\"."], "Electricity used": ["用电量", "பயன்படுத்திய மின்சாரம்"], "Non-renewable fuel used (type and amount)": ["使用的不可再生燃料（种类和数量）", "பயன்படுத்திய புதுப்பிக்க முடியாத எரிபொருள் (வகை, அளவு)"], "Renewable energy used (e.g. own solar)": ["使用的可再生能源（例如自家太阳能）", "பயன்படுத்திய புதுப்பிக்கத்தக்க ஆற்றல் (எ.கா. சொந்த சூரிய மின்சாரம்)"], "Reduction in energy use from conservation and efficiency initiatives": ["通过节约和提高效率措施减少的能源使用", "சேமிப்பு மற்றும் திறன் முயற்சிகளால் குறைந்த ஆற்றல் பயன்பாடு"], "Compare this year's kWh with last year and explain what changed.": ["把今年的千瓦时与去年比较，并说明有何改变。", "இந்த ஆண்டின் kWh-ஐக் கடந்த ஆண்டுடன் ஒப்பிட்டு, என்ன மாறியது என்று விளக்குங்கள்."], "Energy saved": ["节省的能源", "சேமித்த ஆற்றல்"], "Total water withdrawn, by source": ["按来源划分的总取水量", "மூலத்தின்படி மொத்தமாக எடுக்கப்பட்ட நீர்"], "Your water bill shows m³. 1 m³ = 1,000 litres. Most MSMEs only have purchased (piped) water.": ["您的水费单显示立方米。1立方米 = 1,000公升。大部分中小微企业只使用购买的（自来）水。", "உங்கள் தண்ணீர்க் கட்டணச் சீட்டு m³-இல் காட்டும். 1 m³ = 1,000 லிட்டர். பெரும்பாலான சிறு நிறுவனங்கள் வாங்கிய (குழாய்) நீரை மட்டுமே பயன்படுத்துகின்றன."], "Purchased (piped) water": ["购买的（自来）水", "வாங்கிய (குழாய்) நீர்"], "Other sources (well, rainwater, river) and amount": ["其他来源（井水、雨水、河水）及数量", "பிற மூலங்கள் (கிணறு, மழைநீர், ஆறு) மற்றும் அளவு"], "Reduction in total water withdrawn, by source": ["按来源划分的总取水量减少", "மூலத்தின்படி மொத்த நீர் எடுப்பில் குறைவு"], "Compare with last year. For example, fixing leaks or reusing rinse water.": ["与去年比较。例如，修补漏水或重复使用冲洗水。", "கடந்த ஆண்டுடன் ஒப்பிடுங்கள். உதாரணமாக, கசிவுகளைச் சரிசெய்தல் அல்லது கழுவிய நீரை மீண்டும் பயன்படுத்துதல்."], "Water saved": ["节省的水", "சேமித்த நீர்"], "Total waste generated, diverted from disposal, and sent to disposal": ["产生的废弃物总量、转移处置量及送往处置量", "உருவான மொத்தக் கழிவு, அகற்றலிலிருந்து திருப்பப்பட்டது, அகற்றலுக்கு அனுப்பப்பட்டது"], "Use receipts from your waste collector or recycler. Diverted means recycled, reused or composted.": ["使用废弃物收集商或回收商的收据。转移指回收、再用或堆肥。", "கழிவு சேகரிப்பாளர் அல்லது மறுசுழற்சியாளரின் ரசீதுகளைப் பயன்படுத்துங்கள். திருப்பப்பட்டது என்றால் மறுசுழற்சி, மறுபயன்பாடு அல்லது உரமாக்கப்பட்டது."], "Waste generated": ["产生的废弃物", "உருவான கழிவு"], "Diverted (recycled/reused)": ["已转移（回收/再用）", "திருப்பப்பட்டது (மறுசுழற்சி/மறுபயன்பாடு)"], "Sent to disposal (landfill etc.)": ["送往处置（堆填区等）", "அகற்றலுக்கு அனுப்பப்பட்டது (குப்பைக் கிடங்கு போன்றவை)"], "Waste broken down by hazard level, waste stream and material": ["按危害程度、废弃物类别和材料划分的废弃物", "அபாய நிலை, கழிவு வகை, பொருள் அடிப்படையில் கழிவுப் பிரிவு"], "For example: \"Hazardous: used oil 0.2 t. Non-hazardous: cardboard 1.5 t, plastic 0.4 t\".": ["例如：\"有害：废机油0.2吨。无害：纸板1.5吨、塑料0.4吨\"。", "உதாரணமாக: \"அபாயகரமானது: பயன்படுத்திய எண்ணெய் 0.2 t. அபாயமற்றது: அட்டைப்பெட்டி 1.5 t, பிளாஸ்டிக் 0.4 t\"."], "Breakdown": ["细分", "பிரிவு விவரம்"], "Hazardous and non-hazardous waste diverted from disposal, by recovery type": ["按回收方式划分的转移处置有害和无害废弃物", "மீட்பு வகைப்படி அகற்றலிலிருந்து திருப்பப்பட்ட அபாயகரமான, அபாயமற்ற கழிவு"], "Recovery types: reuse, recycling, other recovery.": ["回收方式：再用、循环再造、其他回收。", "மீட்பு வகைகள்: மறுபயன்பாடு, மறுசுழற்சி, பிற மீட்பு."], "Hazardous and non-hazardous waste sent to disposal, by disposal type": ["按处置方式划分的送往处置有害和无害废弃物", "அகற்றல் வகைப்படி அகற்றலுக்கு அனுப்பப்பட்ட அபாயகரமான, அபாயமற்ற கழிவு"], "Disposal types: landfill, incineration, other disposal.": ["处置方式：堆填、焚化、其他处置。", "அகற்றல் வகைகள்: குப்பைக் கிடங்கு, எரித்தல், பிற அகற்றல்."], "Materials and total weight used to produce and package your main products": ["生产和包装主要产品所用的材料及总重量", "முக்கியப் பொருட்களை உற்பத்தி செய்யவும் பொதி செய்யவும் பயன்படுத்திய பொருட்கள் மற்றும் மொத்த எடை"], "List main raw and packaging materials from purchase records, e.g. \"Flour 12 t, plastic packaging 0.8 t\". Service businesses can mark Not applicable.": ["从采购记录列出主要原料和包装材料，例如\"面粉12吨、塑料包装0.8吨\"。服务业可标为不适用。", "கொள்முதல் பதிவுகளிலிருந்து முக்கிய மூலப்பொருட்களையும் பொதிப் பொருட்களையும் பட்டியலிடுங்கள், எ.கா. \"மாவு 12 t, பிளாஸ்டிக் பொதி 0.8 t\". சேவை வணிகங்கள் பொருந்தாது எனக் குறிக்கலாம்."], "Materials and weight": ["材料及重量", "பொருட்கள் மற்றும் எடை"], "Percentage of recycled input materials used": ["使用再生投入材料的百分比", "பயன்படுத்திய மறுசுழற்சி உள்ளீட்டுப் பொருட்களின் சதவீதம்"], "Recycled material weight ÷ total material weight × 100.": ["再生材料重量 ÷ 材料总重量 × 100。", "மறுசுழற்சிப் பொருள் எடை ÷ மொத்தப் பொருள் எடை × 100."], "Recycled input materials": ["再生投入材料", "மறுசுழற்சி உள்ளீட்டுப் பொருட்கள்"], "Number and nature of child labour and forced labour incidents": ["童工和强迫劳动事件的数量和性质", "குழந்தைத் தொழிலாளர் மற்றும் கட்டாய உழைப்புச் சம்பவங்களின் எண்ணிக்கை, தன்மை"], "Most MSMEs answer 0. Press \"None (0)\" if there were no incidents.": ["大部分中小微企业回答0。如无事件，请按\"无（0）\"。", "பெரும்பாலான சிறு நிறுவனங்கள் 0 என்று பதில் அளிக்கின்றன. சம்பவம் இல்லையெனில் \"இல்லை (0)\" என்பதை அழுத்துங்கள்."], "Number of incidents": ["事件数量", "சம்பவங்களின் எண்ணிக்கை"], "Nature (if any)": ["性质（如有）", "தன்மை (இருந்தால்)"], "Operations and suppliers at significant risk of child or forced labour": ["有重大童工或强迫劳动风险的业务和供应商", "குழந்தை அல்லது கட்டாய உழைப்பு அபாயம் அதிகமுள்ள செயல்பாடுகள் மற்றும் விநியோகஸ்தர்கள்"], "Think of suppliers or contractors using foreign or informal labour. Name the type and location.": ["想想使用外籍或非正式劳工的供应商或承包商。写明类型和地点。", "வெளிநாட்டு அல்லது முறைசாரா தொழிலாளர்களைப் பயன்படுத்தும் விநியோகஸ்தர்கள் அல்லது ஒப்பந்தக்காரர்களை நினைத்துப் பாருங்கள். வகையையும் இடத்தையும் குறிப்பிடுங்கள்."], "Operations or suppliers at risk": ["有风险的业务或供应商", "அபாயமுள்ள செயல்பாடுகள் அல்லது விநியோகஸ்தர்கள்"], "Average training hours per employee": ["每名员工平均培训时数", "ஒரு ஊழியருக்கான சராசரிப் பயிற்சி மணிநேரம்"], "Total training hours ÷ number of employees. Include on-the-job and external courses.": ["培训总时数 ÷ 员工人数。包括在职培训和外部课程。", "மொத்தப் பயிற்சி மணிநேரம் ÷ ஊழியர் எண்ணிக்கை. பணியிடப் பயிற்சியும் வெளிப் படிப்புகளும் அடங்கும்."], "Total training hours (all staff)": ["培训总时数（全体员工）", "மொத்தப் பயிற்சி மணிநேரம் (அனைத்து ஊழியர்களும்)"], "Average per employee": ["每名员工平均", "ஒரு ஊழியருக்குச் சராசரி"], "Total number of employees and turnover rate": ["员工总数和流失率", "மொத்த ஊழியர்கள் மற்றும் விலகல் விகிதம்"], "Turnover = employees who left ÷ total employees × 100.": ["流失率 = 离职员工 ÷ 员工总数 × 100。", "விலகல் விகிதம் = வேலையை விட்டவர்கள் ÷ மொத்த ஊழியர்கள் × 100."], "Total employees": ["员工总数", "மொத்த ஊழியர்கள்"], "Employees who left this year": ["今年离职的员工", "இந்த ஆண்டு வேலையை விட்ட ஊழியர்கள்"], "Turnover rate": ["流失率", "விலகல் விகிதம்"], "Percentage of employees paid at or above the minimum wage": ["工资达到或高于最低工资的员工百分比", "குறைந்தபட்ச ஊதியம் அல்லது அதற்கு மேல் பெறும் ஊழியர்களின் சதவீதம்"], "Check payroll against the current national minimum wage.": ["对照现行全国最低工资检查工资单。", "தற்போதைய தேசிய குறைந்தபட்ச ஊதியத்துடன் ஊதியப் பட்டியலைச் சரிபாருங்கள்."], "Employees at or above minimum wage": ["达到或高于最低工资的员工", "குறைந்தபட்ச ஊதியம் அல்லது அதற்கு மேல் பெறும் ஊழியர்கள்"], "Percentage of employees by gender and age": ["按性别和年龄划分的员工百分比", "பாலினம், வயது அடிப்படையில் ஊழியர்களின் சதவீதம்"], "Count from your employee list. My Documents can calculate this for you.": ["从员工名单计算。\"我的文件\"可以帮您计算。", "ஊழியர் பட்டியலிலிருந்து எண்ணுங்கள். \"என் ஆவணங்கள்\" உங்களுக்காகக் கணக்கிடும்."], "Female": ["女性", "பெண்"], "Male": ["男性", "ஆண்"], "Under 30": ["30岁以下", "30 வயதுக்குக் கீழ்"], "30 to 50": ["30至50岁", "30 முதல் 50 வரை"], "Over 50": ["50岁以上", "50 வயதுக்கு மேல்"], "Percentage of directors by gender and age": ["按性别和年龄划分的董事百分比", "பாலினம், வயது அடிப்படையில் இயக்குநர்களின் சதவீதம்"], "Use your SSM company profile.": ["使用您的SSM公司资料。", "உங்கள் SSM நிறுவன விவரக்குறிப்பைப் பயன்படுத்துங்கள்."], "Female directors": ["女性董事", "பெண் இயக்குநர்கள்"], "Age groups of directors": ["董事年龄组别", "இயக்குநர்களின் வயதுப் பிரிவுகள்"], "Number of fatalities and injuries": ["死亡和受伤人数", "உயிரிழப்புகள் மற்றும் காயங்களின் எண்ணிக்கை"], "Count work-related deaths and injuries this year. Type 0 if none.": ["统计今年与工作相关的死亡和受伤人数。如无，请输入0。", "இந்த ஆண்டு வேலை தொடர்பான உயிரிழப்புகளையும் காயங்களையும் எண்ணுங்கள். இல்லையெனில் 0 உள்ளிடுங்கள்."], "Fatalities": ["死亡", "உயிரிழப்புகள்"], "Injuries": ["受伤", "காயங்கள்"], "Number and percentage of employees trained on health and safety": ["接受健康与安全培训的员工人数和百分比", "சுகாதாரம் மற்றும் பாதுகாப்புப் பயிற்சி பெற்ற ஊழியர்களின் எண்ணிக்கை, சதவீதம்"], "Include safety briefings, fire drills and first-aid courses with records.": ["包括有记录的安全简报、消防演习和急救课程。", "பதிவுசெய்யப்பட்ட பாதுகாப்பு விளக்கங்கள், தீயணைப்புப் பயிற்சிகள், முதலுதவி வகுப்புகள் அடங்கும்."], "Employees trained": ["受训员工", "பயிற்சி பெற்ற ஊழியர்கள்"], "Percentage of employees": ["员工百分比", "ஊழியர் சதவீதம்"], "Total community investments and donations": ["社区投资和捐款总额", "சமூக முதலீடுகள் மற்றும் நன்கொடைகளின் மொத்தம்"], "Add up donations, sponsorships and zakat/charity paid by the company this year.": ["加总公司今年支付的捐款、赞助和天课/慈善款项。", "இந்த ஆண்டு நிறுவனம் செலுத்திய நன்கொடைகள், அனுசரணைகள், ஜகாத்/தர்மம் ஆகியவற்றைக் கூட்டுங்கள்."], "Amount": ["金额", "தொகை"], "Operations with negative impact on local communities": ["对当地社区有负面影响的业务", "உள்ளூர்ச் சமூகத்திற்கு எதிர்மறைத் தாக்கம் உள்ள செயல்பாடுகள்"], "For example, noise, smell, traffic or waste affecting neighbours.": ["例如，影响邻居的噪音、气味、交通或废弃物。", "உதாரணமாக, அண்டை வீட்டாரைப் பாதிக்கும் சத்தம், நாற்றம், போக்குவரத்து அல்லது கழிவு."], "Operations and impact": ["业务及影响", "செயல்பாடுகள் மற்றும் தாக்கம்"], "Number of directors": ["董事人数", "இயக்குநர்களின் எண்ணிக்கை"], "From your SSM company profile. Sole proprietors and partnerships: number of owners or partners.": ["来自您的SSM公司资料。独资和合伙企业：东主或合伙人人数。", "உங்கள் SSM நிறுவன விவரக்குறிப்பிலிருந்து. தனி உரிமையாளர், கூட்டாண்மை: உரிமையாளர்கள் அல்லது கூட்டாளிகளின் எண்ணிக்கை."], "Governance structure, including board and management committees": ["治理结构，包括董事会和管理委员会", "ஆளுகைக் கட்டமைப்பு, இயக்குநர் குழு மற்றும் மேலாண்மைக் குழுக்கள் உட்பட"], "A short description is enough, e.g. \"2 directors; weekly management meeting chaired by MD\".": ["简短描述即可，例如\"2名董事；董事经理每周主持管理会议\"。", "சுருக்கமான விளக்கம் போதும், எ.கா. \"2 இயக்குநர்கள்; நிர்வாக இயக்குநர் தலைமையில் வாராந்திர மேலாண்மைக் கூட்டம்\"."], "Structure": ["结构", "கட்டமைப்பு"], "Company policies in place": ["公司现有政策", "நிறுவனத்தில் உள்ள கொள்கைகள்"], "Tick only policies that are written down. A short one-page policy counts.": ["只勾选有书面记录的政策。一页的简短政策也算。", "எழுத்துப்பூர்வமாக உள்ள கொள்கைகளை மட்டும் தேர்ந்தெடுங்கள். ஒரு பக்கச் சுருக்கமான கொள்கையும் கணக்கில் வரும்."], "Policies": ["政策", "கொள்கைகள்"], "Code of Conduct": ["行为准则", "நடத்தை விதிமுறை"], "Whistleblowing": ["举报", "தகவல் வெளிப்படுத்துபவர் பாதுகாப்பு"], "Health and Safety": ["健康与安全", "சுகாதாரம் மற்றும் பாதுகாப்பு"], "Personal Data Protection": ["个人资料保护", "தனிநபர் தரவுப் பாதுகாப்பு"], "Other policies": ["其他政策", "பிற கொள்கைகள்"], "Year of the last submitted audited financial report": ["最近一次提交经审计财务报告的年份", "கடைசியாகச் சமர்ப்பித்த தணிக்கை செய்யப்பட்ட நிதி அறிக்கையின் ஆண்டு"], "From your latest audited accounts or SSM submission.": ["来自您最新的经审计账目或SSM提交记录。", "உங்கள் சமீபத்திய தணிக்கை செய்யப்பட்ட கணக்குகள் அல்லது SSM சமர்ப்பிப்பிலிருந்து."], "Financial year": ["财政年", "நிதியாண்டு"], "Operational risks, including regulatory compliance and business continuity": ["营运风险，包括法规合规和业务连续性", "செயல்பாட்டு அபாயங்கள், விதிமுறை இணக்கம் மற்றும் வணிகத் தொடர்ச்சி உட்பட"], "List your main risks, e.g. licence renewals, key supplier, flooding, key person.": ["列出主要风险，例如执照更新、主要供应商、水灾、关键人员。", "உங்கள் முக்கிய அபாயங்களைப் பட்டியலிடுங்கள், எ.கா. உரிமப் புதுப்பிப்பு, முக்கிய விநியோகஸ்தர், வெள்ளம், முக்கிய நபர்."], "Main operational risks": ["主要营运风险", "முக்கியச் செயல்பாட்டு அபாயங்கள்"], "Sustainability risks, including climate-related physical and transition risks": ["可持续发展风险，包括与气候相关的实体风险和转型风险", "நிலைத்தன்மை அபாயங்கள், காலநிலை தொடர்பான நேரடி மற்றும் மாற்ற அபாயங்கள் உட்பட"], "Physical: floods, heat, drought. Transition: carbon tax, buyer requirements, higher energy costs.": ["实体风险：水灾、高温、干旱。转型风险：碳税、买家要求、能源成本上升。", "நேரடி: வெள்ளம், வெப்பம், வறட்சி. மாற்றம்: கார்பன் வரி, வாங்குநர் தேவைகள், அதிகரிக்கும் ஆற்றல் செலவு."], "Main sustainability risks": ["主要可持续发展风险", "முக்கிய நிலைத்தன்மை அபாயங்கள்"], "Number and nature of confirmed corruption incidents": ["经证实的贪污事件数量和性质", "உறுதிசெய்யப்பட்ட ஊழல் சம்பவங்களின் எண்ணிக்கை, தன்மை"], "Type 0 if none.": ["如无，请输入0。", "இல்லையெனில் 0 உள்ளிடுங்கள்."], "Number and percentage of employees trained on anti-bribery and anti-corruption": ["接受反贿赂和反贪污培训的员工人数和百分比", "லஞ்ச எதிர்ப்பு மற்றும் ஊழல் எதிர்ப்புப் பயிற்சி பெற்ற ஊழியர்களின் எண்ணிக்கை, சதவீதம்"], "Include briefings on your anti-corruption policy.": ["包括有关公司反贪污政策的简报。", "உங்கள் ஊழல் எதிர்ப்புக் கொள்கை பற்றிய விளக்கங்களும் அடங்கும்."], "Significant corruption-related risks": ["重大的贪污相关风险", "குறிப்பிடத்தக்க ஊழல் தொடர்பான அபாயங்கள்"], "For example, dealing with permits, government tenders or cash payments.": ["例如，处理准证、政府招标或现金付款。", "உதாரணமாக, அனுமதிகள், அரசாங்க ஏலங்கள் அல்லது ரொக்கப் பணம் செலுத்துதல்."], "Main corruption risks": ["主要贪污风险", "முக்கிய ஊழல் அபாயங்கள்"], "Substantiated complaints about customer privacy breaches or data loss": ["经证实的客户隐私泄露或资料丢失投诉", "வாடிக்கையாளர் தனியுரிமை மீறல் அல்லது தரவு இழப்பு பற்றிய உறுதிசெய்யப்பட்ட புகார்கள்"], "Number of complaints": ["投诉数量", "புகார்களின் எண்ணிக்கை"], "Company name": ["公司名称", "நிறுவனப் பெயர்"], "SSM registration no.": ["SSM注册号码", "SSM பதிவு எண்"], "Sector": ["行业", "துறை"], "Manufacturing": ["制造业", "உற்பத்தி"], "Services": ["服务业", "சேவைகள்"], "Wholesale & retail": ["批发与零售", "மொத்த மற்றும் சில்லறை வணிகம்"], "Food & beverage": ["餐饮", "உணவு மற்றும் பானம்"], "Construction": ["建筑", "கட்டுமானம்"], "Agriculture": ["农业", "விவசாயம்"], "Transport & logistics": ["运输与物流", "போக்குவரத்து மற்றும் தளவாடம்"], "Other": ["其他", "பிற"], "Business size": ["企业规模", "வணிக அளவு"], "Micro": ["微型", "குறு"], "Small": ["小型", "சிறு"], "Medium": ["中型", "நடுத்தர"], "Annual sales": ["年营业额", "ஆண்டு விற்பனை"], "Below RM300,000": ["30万令吉以下", "RM300,000-க்குக் கீழ்"], "RM300,000 – RM3 million": ["30万令吉 – 300万令吉", "RM300,000 – RM3 மில்லியன்"], "RM3 million – RM20 million": ["300万令吉 – 2,000万令吉", "RM3 மில்லியன் – RM20 மில்லியன்"], "RM20 million – RM50 million": ["2,000万令吉 – 5,000万令吉", "RM20 மில்லியன் – RM50 மில்லியன்"], "Above RM50 million": ["5,000万令吉以上", "RM50 மில்லியனுக்கு மேல்"], "State": ["州属", "மாநிலம்"], "Contact person": ["联系人", "தொடர்பு நபர்"], "Email": ["电邮", "மின்னஞ்சல்"], "Phone": ["电话", "தொலைபேசி"], "Electricity bills (12 months)": ["电费单（12个月）", "மின்சாரக் கட்டணச் சீட்டுகள் (12 மாதங்கள்)"], "Total kWh for the year": ["全年总千瓦时", "ஆண்டுக்கான மொத்த kWh"], "Water bills (12 months)": ["水费单（12个月）", "தண்ணீர்க் கட்டணச் சீட்டுகள் (12 மாதங்கள்)"], "Total water for the year": ["全年总用水量", "ஆண்டுக்கான மொத்த நீர்"], "Fuel receipts": ["燃料收据", "எரிபொருள் ரசீதுகள்"], "Type and litres, e.g. Diesel 2,400 L": ["种类和公升，例如柴油2,400公升", "வகை மற்றும் லிட்டர், எ.கா. டீசல் 2,400 L"], "CMM GHG Calculator results": ["CMM温室气体计算器结果", "CMM GHG கணிப்பான் முடிவுகள்"], "Scope 1": ["范围1", "வரம்பு 1"], "Scope 2": ["范围2", "வரம்பு 2"], "Employee list / payroll": ["员工名单 / 工资单", "ஊழியர் பட்டியல் / ஊதியப் பட்டியல்"], "Female employees": ["女性员工", "பெண் ஊழியர்கள்"], "Left this year": ["今年离职", "இந்த ஆண்டு விலகியவர்கள்"], "Paid at or above minimum wage": ["工资达到或高于最低工资", "குறைந்தபட்ச ஊதியம் அல்லது அதற்கு மேல் பெறுபவர்கள்"], "Training records": ["培训记录", "பயிற்சிப் பதிவுகள்"], "Total training hours": ["培训总时数", "மொத்தப் பயிற்சி மணிநேரம்"], "Staff trained on safety": ["接受安全培训的员工", "பாதுகாப்புப் பயிற்சி பெற்ற ஊழியர்கள்"], "Staff trained on anti-corruption": ["接受反贪污培训的员工", "ஊழல் எதிர்ப்புப் பயிற்சி பெற்ற ஊழியர்கள்"], "Donations and sponsorships": ["捐款和赞助", "நன்கொடைகள் மற்றும் அனுசரணைகள்"], "Total for the year": ["全年总额", "ஆண்டுக்கான மொத்தம்"], "Latest audited accounts": ["最新经审计账目", "சமீபத்திய தணிக்கை செய்யப்பட்ட கணக்குகள்"], "SSM company profile": ["SSM公司资料", "SSM நிறுவன விவரக்குறிப்பு"], "Waste and recycling receipts": ["废弃物和回收收据", "கழிவு மற்றும் மறுசுழற்சி ரசீதுகள்"], "Recycled / reused": ["回收 / 再用", "மறுசுழற்சி / மறுபயன்பாடு"]};
+
+
+/* ================= TEXT ================= */
+var T = {
+ sub_api:['Thank you. Your results have been sent securely to CGC. Keep your saved file for next year.','Terima kasih. Keputusan anda telah dihantar dengan selamat kepada CGC. Simpan fail anda untuk tahun depan.','谢谢。您的结果已安全发送给CGC。请保留已保存的文件，以便明年使用。','நன்றி. உங்கள் முடிவுகள் பாதுகாப்பாக CGC-க்கு அனுப்பப்பட்டன. அடுத்த ஆண்டுக்காக உங்கள் கோப்பைச் சேமித்து வையுங்கள்.'],
+ sub_fail:['We could not reach CGC right now, so your submission file has been downloaded instead. Please send it to your CGC officer or branch.','Kami tidak dapat menghubungi CGC sekarang, jadi fail penghantaran anda telah dimuat turun. Sila hantar kepada pegawai atau cawangan CGC anda.','目前无法连接CGC，因此已改为下载您的提交文件。请发送给您的CGC专员或分行。','இப்போது CGC-ஐ அணுக முடியவில்லை, எனவே உங்கள் சமர்ப்பிப்புக் கோப்பு பதிவிறக்கப்பட்டது. அதை உங்கள் CGC அலுவலருக்கு அல்லது கிளைக்கு அனுப்புங்கள்.'],
+ pilot:['Pilot version. This tool runs on your device. Nothing is sent anywhere unless you choose to share it with CGC on the last page.','Versi rintis. Alat ini berjalan dalam peranti anda. Tiada data dihantar ke mana-mana kecuali anda pilih untuk kongsi dengan CGC di halaman terakhir.'],
+ h_company:['Company details','Maklumat syarikat'],
+ btn_install:['Add to home screen','Tambah ke skrin utama'],
+ only_basic:['Show Basic only','Tunjuk Asas sahaja'],
+ na:['Not applicable','Tidak berkaitan'], na_reason:['Reason','Sebab'], zero:['None (0)','Tiada (0)'],
+ h_results:['My ESG readiness','Kesediaan ESG saya'],
+ p_results:['This is an indicative self-check based on how many SEDG disclosures you can answer. It is not a CGC assessment, rating or certification.','Ini semakan kendiri indikatif berdasarkan berapa banyak pendedahan SEDG yang anda boleh jawab. Ia bukan penilaian, penarafan atau pensijilan CGC.'],
+ overall:['Overall','Keseluruhan'], E:['Environmental','Alam Sekitar'], S:['Social','Sosial'], G:['Governance','Tadbir Urus'],
+ h_maturity:['My level','Tahap saya'],
+ L0:['Getting started','Baru bermula'], L1:['Basic','Asas'], L2:['Intermediate','Pertengahan'], L3:['Advanced','Lanjutan'],
+ mat0:['You have not yet completed all 16 Basic disclosures. Finish these first. They are what buyers and banks ask for most.','Anda belum lengkapkan kesemua 16 pendedahan Asas. Siapkan ini dahulu. Inilah yang paling kerap diminta oleh pembeli dan bank.'],
+ mat1:['All Basic disclosures are done. You can now answer most supply-chain ESG requests. Next, work on the Intermediate ones.','Semua pendedahan Asas sudah siap. Anda kini boleh jawab kebanyakan permintaan ESG rantaian bekalan. Seterusnya, usahakan yang Pertengahan.'],
+ mat2:['Basic and Intermediate disclosures are done. You are ahead of most MSMEs. The Advanced ones cover Scope 3, recycled materials and climate risks.','Pendedahan Asas dan Pertengahan sudah siap. Anda di hadapan kebanyakan PKS. Yang Lanjutan meliputi Skop 3, bahan kitar semula dan risiko iklim.'],
+ mat3:['All 38 disclosures are done. Keep your records and update this report every year.','Kesemua 38 pendedahan sudah siap. Simpan rekod dan kemas kini laporan ini setiap tahun.'],
+ h_gaps:['My gaps','Jurang saya'], no_gaps:['No gaps. Well done.','Tiada jurang.'],
+ h_next:['Suggested next steps','Langkah seterusnya'],
+ nx_ghg:['Use the free CMM SEDG GHG Calculator to get your Scope 1 and Scope 2 figures (E1.1, E1.2).','Guna Kalkulator GHG SEDG CMM (percuma) untuk dapatkan angka Skop 1 dan Skop 2 (E1.1, E1.2).'],
+ nx_pol:['Write down your basic policies: Code of Conduct, Anti-Corruption, Whistleblowing, Health and Safety (G2.1).','Tulis polisi asas anda: Kod Etika, Anti-Rasuah, Pemberi Maklumat, Keselamatan dan Kesihatan (G2.1).'],
+ nx_rec:['Keep 12 months of electricity, water and fuel bills in one folder. These cover several disclosures at once.','Simpan bil elektrik, air dan bahan api untuk 12 bulan dalam satu folder. Ia meliputi beberapa pendedahan sekali gus.'],
+ nx_train:['Record training hours for every staff member, including safety and anti-corruption training.','Rekod jam latihan setiap pekerja, termasuk latihan keselamatan dan anti-rasuah.'],
+ nx_share:['Print or save your report so you are ready when a buyer or bank asks.','Cetak atau simpan laporan supaya anda bersedia bila pembeli atau bank bertanya.'],
+ nx_cgc:['If you want help, share your results with CGC. We can connect you to advisory support.','Jika mahu bantuan, kongsi keputusan dengan CGC. Kami boleh hubungkan anda dengan khidmat nasihat.'],
+ p_method:['How the score works: each disclosure counts once when it is answered or marked Not applicable with a reason. Your level is the highest level where every disclosure at that level and below is complete.','Cara skor dikira: setiap pendedahan dikira sekali apabila dijawab atau ditanda Tidak berkaitan dengan sebab. Tahap anda ialah tahap tertinggi di mana semua pendedahan pada tahap itu dan ke bawah sudah lengkap.'],
+ btn_report:['View my report','Lihat laporan saya'],
+ h_report:['SEDG data report','Laporan data SEDG'],
+ p_report:['You can give this report to buyers, banks or partners who ask for your ESG information.','Anda boleh beri laporan ini kepada pembeli, bank atau rakan niaga yang minta maklumat ESG anda.'],
+ btn_print:['Print / save as PDF','Cetak / simpan PDF'], btn_save:['Save my work (file)','Simpan kerja saya (fail)'], btn_load:['Open saved file','Buka fail simpanan'],
+ rep_company:['Company','Syarikat'], rep_year:['Reporting year','Tahun laporan'], rep_code:['Code','Kod'], rep_disc:['Disclosure','Pendedahan'], rep_level:['Level','Tahap'], rep_ans:['Answer','Jawapan'], rep_blank:['Not answered','Belum dijawab'], rep_gen:['Generated','Dijana'],
+ h_share:['Share my results with CGC (optional)','Kongsi keputusan saya dengan CGC (pilihan)'],
+ p_share:['Sharing is voluntary. If you share, CGC can follow your ESG progress and offer suitable advisory or financing information. Your document photos are never included.','Perkongsian ini secara sukarela. Jika anda kongsi, CGC boleh ikuti kemajuan ESG anda dan tawarkan maklumat khidmat nasihat atau pembiayaan yang sesuai. Gambar dokumen anda tidak akan disertakan.'],
+ h_notice:['Personal Data Protection Notice (PDPA 2010)','Notis Perlindungan Data Peribadi (PDPA 2010)'],
+ notice:['<p><b>What we collect:</b> your company details, contact person details, your SEDG answers, scores, level and gaps.</p><p><b>Why:</b> to understand your ESG readiness, follow your progress over time, and contact you about ESG advisory, training and financing or guarantee information that may suit your business.</p><p><b>Who can see it:</b> authorised CGC staff only. CGC will not sell your data. It will not be shared with third parties without your consent, unless required by law.</p><p><b>Your choice:</b> sharing is voluntary. Not sharing does not affect any application you make to CGC. You can ask CGC to access, correct or delete your data, or withdraw your consent, at any time.</p><p><b>Not an assessment:</b> your self-reported answers are not verified by CGC and are not used for credit or guarantee decisions.</p>',
+         '<p><b>Apa yang dikumpul:</b> maklumat syarikat, maklumat orang yang boleh dihubungi, jawapan SEDG, skor, tahap dan jurang anda.</p><p><b>Tujuan:</b> untuk memahami kesediaan ESG anda, mengikuti kemajuan anda dari semasa ke semasa, dan menghubungi anda tentang khidmat nasihat ESG, latihan serta maklumat pembiayaan atau jaminan yang mungkin sesuai.</p><p><b>Siapa boleh lihat:</b> kakitangan CGC yang diberi kuasa sahaja. CGC tidak akan menjual data anda. Data tidak akan dikongsi dengan pihak ketiga tanpa persetujuan anda, kecuali dikehendaki undang-undang.</p><p><b>Pilihan anda:</b> perkongsian ini sukarela. Tidak berkongsi tidak menjejaskan sebarang permohonan anda kepada CGC. Anda boleh minta CGC untuk akses, betulkan atau padam data anda, atau tarik balik persetujuan, pada bila-bila masa.</p><p><b>Bukan penilaian:</b> jawapan kendiri anda tidak disahkan oleh CGC dan tidak digunakan untuk keputusan kredit atau jaminan.</p>'],
+ c1:['I have read the notice above and agree to share my company\'s SEDG results with CGC.','Saya telah membaca notis di atas dan bersetuju berkongsi keputusan SEDG syarikat saya dengan CGC.'],
+ c2:['I am authorised to share this information on behalf of the company.','Saya diberi kuasa untuk berkongsi maklumat ini bagi pihak syarikat.'],
+ c3:['CGC may contact me about ESG advisory, training and financing information.','CGC boleh menghubungi saya tentang khidmat nasihat ESG, latihan dan maklumat pembiayaan.'],
+ sig_name:['Full name','Nama penuh'], sig_role:['Designation','Jawatan'],
+ btn_submit:['Prepare my submission for CGC','Sediakan penghantaran saya kepada CGC'],
+ need_company:['Please fill in the company name and contact email on the Start page first.','Sila isi nama syarikat dan e-mel di halaman Mula dahulu.'],
+ sub_done_mail:['Your submission file has been downloaded. Your email app will open. Please attach the downloaded file and press Send.','Fail penghantaran anda telah dimuat turun. Aplikasi e-mel akan dibuka. Sila lampirkan fail tersebut dan tekan Hantar.'],
+ sub_done_file:['Your submission file has been downloaded. Please send it to your CGC officer or branch by email or WhatsApp.','Fail penghantaran anda telah dimuat turun. Sila hantar kepada pegawai atau cawangan CGC anda melalui e-mel atau WhatsApp.'],
+ p_share_after:['Keep your saved file. Next year, open it, update your numbers and share again so CGC can see your progress.','Simpan fail anda. Tahun depan, buka semula, kemas kini angka dan kongsi lagi supaya CGC dapat lihat kemajuan anda.'],
+ saved:['Saved to your device.','Disimpan dalam peranti anda.'], loaded:['File opened.','Fail dibuka.'], badfile:['This file could not be opened.','Fail ini tidak dapat dibuka.'],
+ install_ios:['On iPhone: tap Share, then "Add to Home Screen". On Android: open the browser menu, then "Add to Home screen".','Di iPhone: tekan Kongsi, kemudian "Add to Home Screen". Di Android: buka menu pelayar, kemudian "Add to Home screen".'],
+ foot1:['Based on the Simplified ESG Disclosure Guide (SEDG) for SMEs in Supply Chains, Version 2, published by Capital Markets Malaysia (CMM), an affiliate of the Securities Commission Malaysia. This tool is developed by Credit Guarantee Corporation Malaysia Berhad (CGC) and is not endorsed by CMM.','Berdasarkan Simplified ESG Disclosure Guide (SEDG) for SMEs in Supply Chains, Versi 2, terbitan Capital Markets Malaysia (CMM), sekutu Suruhanjaya Sekuriti Malaysia. Alat ini dibangunkan oleh Credit Guarantee Corporation Malaysia Berhad (CGC) dan tidak diendorse oleh CMM.'],
+ foot2:['Results are self-reported and indicative only. They are not an ESG rating, certification or CGC credit assessment.','Keputusan adalah laporan kendiri dan indikatif sahaja. Ia bukan penarafan ESG, pensijilan atau penilaian kredit CGC.'],
+ foot3:['Privacy: your data is stored only in this browser on your device until you choose to share it. Personal data shared with CGC is handled under the Personal Data Protection Act 2010 (Malaysia).','Privasi: data anda disimpan hanya dalam pelayar ini di peranti anda sehingga anda pilih untuk berkongsi. Data peribadi yang dikongsi dengan CGC dikendalikan di bawah Akta Perlindungan Data Peribadi 2010 (Malaysia).']
+};
+
+var TOPICS = {
+ em:['Emissions','Pelepasan'], en:['Energy','Tenaga'], wa:['Water','Air'], ws:['Waste','Sisa'], ma:['Materials','Bahan'],
+ hr:['Human Rights and Labour Practices','Hak Asasi dan Amalan Buruh'], emp:['Employee Management','Pengurusan Pekerja'], dei:['Diversity, Equity and Inclusion','Kepelbagaian, Kesaksamaan dan Keterangkuman'], ohs:['Occupational Health and Safety','Keselamatan dan Kesihatan Pekerjaan'], com:['Community Engagement','Penglibatan Komuniti'],
+ gs:['Governance Structure','Struktur Tadbir Urus'], pc:['Policy Commitments','Komitmen Polisi'], rm:['Risk Management and Reporting','Pengurusan Risiko dan Pelaporan'], ac:['Anti-Corruption','Anti-Rasuah'], cp:['Customer Privacy','Privasi Pelanggan']
+};
+
+/* Field types: num, pct, year, text, area, chk (list of options) */
+function F(k,ty,en,bm,u,ro){return {k:k,ty:ty,l:[en,bm],u:u||'',ro:!!ro};}
+var GHG = ['Use the free CMM SEDG GHG Calculator with your electricity and fuel bills.','Guna Kalkulator GHG SEDG CMM (percuma) dengan bil elektrik dan bahan api anda.'];
+var D = [
+ /* ---------- ENVIRONMENTAL (17) ---------- */
+ {c:'E1.1',p:'E',t:'em',lv:'B',q:['Total Scope 1 (direct) GHG emissions','Jumlah pelepasan GHG Skop 1 (langsung)'],g:['Scope 1 is from fuel you burn yourself: company vehicles, generators, gas stoves. '+GHG[0],'Skop 1 datang daripada bahan api yang anda bakar sendiri: kenderaan syarikat, generator, dapur gas. '+GHG[1]],f:[F('e11','num','Scope 1 emissions','Pelepasan Skop 1','tCO2e')]},
+ {c:'E1.2',p:'E',t:'em',lv:'B',q:['Total Scope 2 (indirect) GHG emissions','Jumlah pelepasan GHG Skop 2 (tidak langsung)'],g:['Scope 2 is from the electricity you buy. '+GHG[0],'Skop 2 datang daripada elektrik yang anda beli. '+GHG[1]],f:[F('e12','num','Scope 2 emissions','Pelepasan Skop 2','tCO2e')]},
+ {c:'E1.3',p:'E',t:'em',lv:'I',q:['Scope 1 emissions reduced through reduction initiatives','Pelepasan Skop 1 yang dikurangkan melalui inisiatif pengurangan'],g:['For example, switching to a more fuel-efficient vehicle. Compare with last year.','Contohnya, tukar kepada kenderaan yang lebih jimat minyak. Bandingkan dengan tahun lepas.'],f:[F('e13','num','Amount reduced','Jumlah dikurangkan','tCO2e'),F('e13t','area','What did you do?','Apa yang anda lakukan?')]},
+ {c:'E1.4',p:'E',t:'em',lv:'I',q:['Scope 2 emissions reduced through reduction initiatives','Pelepasan Skop 2 yang dikurangkan melalui inisiatif pengurangan'],g:['For example, LED lights, solar panels or efficient air-conditioners.','Contohnya, lampu LED, panel solar atau penghawa dingin cekap tenaga.'],f:[F('e14','num','Amount reduced','Jumlah dikurangkan','tCO2e'),F('e14t','area','What did you do?','Apa yang anda lakukan?')]},
+ {c:'E1.5',p:'E',t:'em',lv:'A',q:['Total relevant Scope 3 (other indirect) GHG emissions','Jumlah pelepasan GHG Skop 3 (tidak langsung lain) yang berkaitan'],g:['Scope 3 comes from your value chain, such as transport by others, business travel and purchased goods.','Skop 3 datang daripada rantaian nilai anda, seperti pengangkutan oleh pihak lain, perjalanan kerja dan barang yang dibeli.'],f:[F('e15','num','Scope 3 emissions','Pelepasan Skop 3','tCO2e'),F('e15t','text','Categories included','Kategori yang diambil kira')]},
+ {c:'E1.6',p:'E',t:'em',lv:'A',q:['Relevant Scope 3 emissions reduced through reduction initiatives','Pelepasan Skop 3 berkaitan yang dikurangkan melalui inisiatif pengurangan'],g:['For example, choosing nearer suppliers or fewer delivery trips.','Contohnya, pilih pembekal yang lebih dekat atau kurangkan perjalanan penghantaran.'],f:[F('e16','num','Amount reduced','Jumlah dikurangkan','tCO2e'),F('e16t','area','What did you do?','Apa yang anda lakukan?')]},
+ {c:'E1.7',p:'E',t:'em',lv:'A',q:['Scope 1 and 2 GHG intensity per unit of a chosen business metric','Intensiti GHG Skop 1 dan 2 bagi setiap unit metrik perniagaan pilihan'],g:['Divide your Scope 1 + 2 total by a measure such as revenue (RM million), units produced or floor area.','Bahagikan jumlah Skop 1 + 2 dengan ukuran seperti hasil (RM juta), unit dikeluarkan atau keluasan lantai.'],f:[F('e17','num','Intensity','Intensiti','tCO2e per unit'),F('e17t','text','Unit used (e.g. per RM1 million revenue)','Unit digunakan (cth. setiap RM1 juta hasil)')]},
+ {c:'E2.1',p:'E',t:'en',lv:'B',q:['Consumption of fuels, electricity, heating, cooling and steam','Penggunaan bahan api, elektrik, pemanasan, penyejukan dan wap'],g:['Add up 12 months of electricity bills (kWh). List fuel used, e.g. "Diesel 2,400 litres".','Jumlahkan bil elektrik 12 bulan (kWh). Senaraikan bahan api, cth. "Diesel 2,400 liter".'],f:[F('e21e','num','Electricity used','Elektrik digunakan','kWh'),F('e21f','text','Non-renewable fuel used (type and amount)','Bahan api tidak boleh diperbaharui (jenis dan jumlah)'),F('e21r','num','Renewable energy used (e.g. own solar)','Tenaga boleh diperbaharui (cth. solar sendiri)','kWh')]},
+ {c:'E2.2',p:'E',t:'en',lv:'I',q:['Reduction in energy use from conservation and efficiency initiatives','Pengurangan penggunaan tenaga daripada inisiatif penjimatan dan kecekapan'],g:['Compare this year\'s kWh with last year and explain what changed.','Bandingkan kWh tahun ini dengan tahun lepas dan terangkan apa yang berubah.'],f:[F('e22','num','Energy saved','Tenaga dijimatkan','kWh'),F('e22t','area','What did you do?','Apa yang anda lakukan?')]},
+ {c:'E3.1',p:'E',t:'wa',lv:'B',q:['Total water withdrawn, by source','Jumlah air yang diambil, mengikut sumber'],g:['Your water bill shows m³. 1 m³ = 1,000 litres. Most MSMEs only have purchased (piped) water.','Bil air anda menunjukkan m³. 1 m³ = 1,000 liter. Kebanyakan PKS hanya guna air yang dibeli (paip).'],f:[F('e31p','num','Purchased (piped) water','Air dibeli (paip)','litres'),F('e31o','text','Other sources (well, rainwater, river) and amount','Sumber lain (perigi, air hujan, sungai) dan jumlah')]},
+ {c:'E3.2',p:'E',t:'wa',lv:'I',q:['Reduction in total water withdrawn, by source','Pengurangan jumlah air yang diambil, mengikut sumber'],g:['Compare with last year. For example, fixing leaks or reusing rinse water.','Bandingkan dengan tahun lepas. Contohnya, baiki kebocoran atau guna semula air bilasan.'],f:[F('e32','num','Water saved','Air dijimatkan','litres'),F('e32t','area','What did you do?','Apa yang anda lakukan?')]},
+ {c:'E4.1',p:'E',t:'ws',lv:'B',q:['Total waste generated, diverted from disposal, and sent to disposal','Jumlah sisa dijana, dialihkan daripada pelupusan, dan dihantar untuk pelupusan'],g:['Use receipts from your waste collector or recycler. Diverted means recycled, reused or composted.','Guna resit daripada pengutip sisa atau pengitar semula. Dialihkan bermaksud dikitar semula, diguna semula atau dikompos.'],f:[F('e41g','num','Waste generated','Sisa dijana','tonnes'),F('e41d','num','Diverted (recycled/reused)','Dialihkan (kitar/guna semula)','tonnes'),F('e41x','num','Sent to disposal (landfill etc.)','Dihantar untuk pelupusan (tapak pelupusan dll.)','tonnes')]},
+ {c:'E4.2',p:'E',t:'ws',lv:'I',q:['Waste broken down by hazard level, waste stream and material','Pecahan sisa mengikut tahap bahaya, aliran sisa dan bahan'],g:['For example: "Hazardous: used oil 0.2 t. Non-hazardous: cardboard 1.5 t, plastic 0.4 t".','Contohnya: "Berbahaya: minyak terpakai 0.2 t. Tidak berbahaya: kotak 1.5 t, plastik 0.4 t".'],f:[F('e42','area','Breakdown','Pecahan')]},
+ {c:'E4.3',p:'E',t:'ws',lv:'A',q:['Hazardous and non-hazardous waste diverted from disposal, by recovery type','Sisa berbahaya dan tidak berbahaya yang dialihkan daripada pelupusan, mengikut jenis pemulihan'],g:['Recovery types: reuse, recycling, other recovery.','Jenis pemulihan: guna semula, kitar semula, pemulihan lain.'],f:[F('e43','area','Breakdown','Pecahan')]},
+ {c:'E4.4',p:'E',t:'ws',lv:'A',q:['Hazardous and non-hazardous waste sent to disposal, by disposal type','Sisa berbahaya dan tidak berbahaya yang dihantar untuk pelupusan, mengikut jenis pelupusan'],g:['Disposal types: landfill, incineration, other disposal.','Jenis pelupusan: tapak pelupusan, pembakaran, pelupusan lain.'],f:[F('e44','area','Breakdown','Pecahan')]},
+ {c:'E5.1',p:'E',t:'ma',lv:'B',q:['Materials and total weight used to produce and package your main products','Bahan dan jumlah berat yang digunakan untuk menghasilkan dan membungkus produk utama'],g:['List main raw and packaging materials from purchase records, e.g. "Flour 12 t, plastic packaging 0.8 t". Service businesses can mark Not applicable.','Senaraikan bahan mentah dan pembungkusan utama daripada rekod belian, cth. "Tepung 12 t, pembungkus plastik 0.8 t". Perniagaan perkhidmatan boleh tanda Tidak berkaitan.'],f:[F('e51','area','Materials and weight','Bahan dan berat','tonnes')]},
+ {c:'E5.2',p:'E',t:'ma',lv:'A',q:['Percentage of recycled input materials used','Peratus bahan input kitar semula yang digunakan'],g:['Recycled material weight ÷ total material weight × 100.','Berat bahan kitar semula ÷ jumlah berat bahan × 100.'],f:[F('e52','pct','Recycled input materials','Bahan input kitar semula','%')]},
+ /* ---------- SOCIAL (11) ---------- */
+ {c:'S1.1',p:'S',t:'hr',lv:'B',q:['Number and nature of child labour and forced labour incidents','Bilangan dan jenis insiden buruh kanak-kanak dan buruh paksa'],g:['Most MSMEs answer 0. Press "None (0)" if there were no incidents.','Kebanyakan PKS menjawab 0. Tekan "Tiada (0)" jika tiada insiden.'],zero:['s11'],f:[F('s11','num','Number of incidents','Bilangan insiden'),F('s11t','text','Nature (if any)','Jenis (jika ada)')]},
+ {c:'S1.2',p:'S',t:'hr',lv:'I',q:['Operations and suppliers at significant risk of child or forced labour','Operasi dan pembekal yang berisiko tinggi untuk buruh kanak-kanak atau buruh paksa'],g:['Think of suppliers or contractors using foreign or informal labour. Name the type and location.','Fikirkan pembekal atau kontraktor yang guna pekerja asing atau tidak formal. Nyatakan jenis dan lokasi.'],f:[F('s12','area','Operations or suppliers at risk','Operasi atau pembekal berisiko')]},
+ {c:'S2.1',p:'S',t:'emp',lv:'B',q:['Average training hours per employee','Purata jam latihan bagi setiap pekerja'],g:['Total training hours ÷ number of employees. Include on-the-job and external courses.','Jumlah jam latihan ÷ bilangan pekerja. Termasuk latihan semasa kerja dan kursus luar.'],f:[F('s21h','num','Total training hours (all staff)','Jumlah jam latihan (semua pekerja)','hours'),F('s21','num','Average per employee','Purata setiap pekerja','hours',true)]},
+ {c:'S2.2',p:'S',t:'emp',lv:'I',q:['Total number of employees and turnover rate','Jumlah pekerja dan kadar pusing ganti'],g:['Turnover = employees who left ÷ total employees × 100.','Pusing ganti = pekerja yang berhenti ÷ jumlah pekerja × 100.'],f:[F('s22n','num','Total employees','Jumlah pekerja'),F('s22l','num','Employees who left this year','Pekerja yang berhenti tahun ini'),F('s22','pct','Turnover rate','Kadar pusing ganti','%',true)]},
+ {c:'S2.3',p:'S',t:'emp',lv:'B',q:['Percentage of employees paid at or above the minimum wage','Peratus pekerja yang dibayar pada atau melebihi gaji minimum'],g:['Check payroll against the current national minimum wage.','Semak senarai gaji dengan gaji minimum kebangsaan semasa.'],f:[F('s23','pct','Employees at or above minimum wage','Pekerja pada atau melebihi gaji minimum','%')]},
+ {c:'S3.1',p:'S',t:'dei',lv:'B',q:['Percentage of employees by gender and age','Peratus pekerja mengikut jantina dan umur'],g:['Count from your employee list. My Documents can calculate this for you.','Kira daripada senarai pekerja. Dokumen Saya boleh kira untuk anda.'],f:[F('s31f','pct','Female','Perempuan','%'),F('s31m','pct','Male','Lelaki','%'),F('s31a','pct','Under 30','Bawah 30','%'),F('s31b','pct','30 to 50','30 hingga 50','%'),F('s31c','pct','Over 50','Atas 50','%')]},
+ {c:'S3.2',p:'S',t:'dei',lv:'I',q:['Percentage of directors by gender and age','Peratus pengarah mengikut jantina dan umur'],g:['Use your SSM company profile.','Guna profil syarikat SSM anda.'],f:[F('s32f','pct','Female directors','Pengarah perempuan','%'),F('s32t','text','Age groups of directors','Kumpulan umur pengarah')]},
+ {c:'S4.1',p:'S',t:'ohs',lv:'B',q:['Number of fatalities and injuries','Bilangan kematian dan kecederaan'],g:['Count work-related deaths and injuries this year. Type 0 if none.','Kira kematian dan kecederaan berkaitan kerja tahun ini. Taip 0 jika tiada.'],zero:['s41a','s41b'],f:[F('s41a','num','Fatalities','Kematian'),F('s41b','num','Injuries','Kecederaan')]},
+ {c:'S4.2',p:'S',t:'ohs',lv:'I',q:['Number and percentage of employees trained on health and safety','Bilangan dan peratus pekerja yang dilatih tentang keselamatan dan kesihatan'],g:['Include safety briefings, fire drills and first-aid courses with records.','Termasuk taklimat keselamatan, latihan kebakaran dan kursus pertolongan cemas yang direkod.'],f:[F('s42n','num','Employees trained','Pekerja dilatih'),F('s42','pct','Percentage of employees','Peratus pekerja','%',true)]},
+ {c:'S5.1',p:'S',t:'com',lv:'B',q:['Total community investments and donations','Jumlah pelaburan komuniti dan sumbangan'],g:['Add up donations, sponsorships and zakat/charity paid by the company this year.','Jumlahkan derma, tajaan dan zakat/amal yang dibayar oleh syarikat tahun ini.'],f:[F('s51','num','Amount','Jumlah','RM')]},
+ {c:'S5.2',p:'S',t:'com',lv:'A',q:['Operations with negative impact on local communities','Operasi yang memberi kesan negatif kepada komuniti setempat'],g:['For example, noise, smell, traffic or waste affecting neighbours.','Contohnya, bunyi bising, bau, trafik atau sisa yang menjejaskan jiran.'],f:[F('s52','area','Operations and impact','Operasi dan kesan')]},
+ /* ---------- GOVERNANCE (10) ---------- */
+ {c:'G1.1',p:'G',t:'gs',lv:'B',q:['Number of directors','Bilangan pengarah'],g:['From your SSM company profile. Sole proprietors and partnerships: number of owners or partners.','Daripada profil syarikat SSM. Milikan tunggal dan perkongsian: bilangan pemilik atau rakan kongsi.'],f:[F('g11','num','Number of directors','Bilangan pengarah')]},
+ {c:'G1.2',p:'G',t:'gs',lv:'I',q:['Governance structure, including board and management committees','Struktur tadbir urus, termasuk lembaga dan jawatankuasa pengurusan'],g:['A short description is enough, e.g. "2 directors; weekly management meeting chaired by MD".','Penerangan ringkas sudah memadai, cth. "2 pengarah; mesyuarat pengurusan mingguan dipengerusikan oleh MD".'],f:[F('g12','area','Structure','Struktur')]},
+ {c:'G2.1',p:'G',t:'pc',lv:'B',q:['Company policies in place','Polisi syarikat yang ada'],g:['Tick only policies that are written down. A short one-page policy counts.','Tandakan polisi yang bertulis sahaja. Polisi ringkas satu muka surat juga dikira.'],f:[{k:'g21',ty:'chk',l:['Policies','Polisi'],opts:[['Code of Conduct','Kod Etika'],['Anti-Corruption','Anti-Rasuah'],['Whistleblowing','Pemberi Maklumat'],['Health and Safety','Keselamatan dan Kesihatan'],['Personal Data Protection','Perlindungan Data Peribadi'],['Environmental','Alam Sekitar']]},F('g21t','text','Other policies','Polisi lain')]},
+ {c:'G3.1',p:'G',t:'rm',lv:'B',q:['Year of the last submitted audited financial report','Tahun laporan kewangan beraudit terakhir yang dihantar'],g:['From your latest audited accounts or SSM submission.','Daripada akaun beraudit terkini atau penyerahan SSM.'],f:[F('g31','year','Financial year','Tahun kewangan')]},
+ {c:'G3.2',p:'G',t:'rm',lv:'I',q:['Operational risks, including regulatory compliance and business continuity','Risiko operasi, termasuk pematuhan peraturan dan kesinambungan perniagaan'],g:['List your main risks, e.g. licence renewals, key supplier, flooding, key person.','Senaraikan risiko utama, cth. pembaharuan lesen, pembekal utama, banjir, orang penting.'],f:[F('g32','area','Main operational risks','Risiko operasi utama')]},
+ {c:'G3.3',p:'G',t:'rm',lv:'A',q:['Sustainability risks, including climate-related physical and transition risks','Risiko kemampanan, termasuk risiko fizikal dan peralihan berkaitan iklim'],g:['Physical: floods, heat, drought. Transition: carbon tax, buyer requirements, higher energy costs.','Fizikal: banjir, panas, kemarau. Peralihan: cukai karbon, keperluan pembeli, kos tenaga lebih tinggi.'],f:[F('g33','area','Main sustainability risks','Risiko kemampanan utama')]},
+ {c:'G4.1',p:'G',t:'ac',lv:'B',q:['Number and nature of confirmed corruption incidents','Bilangan dan jenis insiden rasuah yang disahkan'],g:['Type 0 if none.','Taip 0 jika tiada.'],zero:['g41'],f:[F('g41','num','Number of incidents','Bilangan insiden'),F('g41t','text','Nature (if any)','Jenis (jika ada)')]},
+ {c:'G4.2',p:'G',t:'ac',lv:'I',q:['Number and percentage of employees trained on anti-bribery and anti-corruption','Bilangan dan peratus pekerja yang dilatih tentang anti-rasuah'],g:['Include briefings on your anti-corruption policy.','Termasuk taklimat tentang polisi anti-rasuah syarikat.'],f:[F('g42n','num','Employees trained','Pekerja dilatih'),F('g42','pct','Percentage of employees','Peratus pekerja','%',true)]},
+ {c:'G4.3',p:'G',t:'ac',lv:'A',q:['Significant corruption-related risks','Risiko berkaitan rasuah yang ketara'],g:['For example, dealing with permits, government tenders or cash payments.','Contohnya, urusan permit, tender kerajaan atau bayaran tunai.'],f:[F('g43','area','Main corruption risks','Risiko rasuah utama')]},
+ {c:'G5.1',p:'G',t:'cp',lv:'I',q:['Substantiated complaints about customer privacy breaches or data loss','Aduan yang disahkan tentang pelanggaran privasi atau kehilangan data pelanggan'],g:['Type 0 if none.','Taip 0 jika tiada.'],zero:['g51'],f:[F('g51','num','Number of complaints','Bilangan aduan')]}
+];
+
+var COMPANY = [
+ F('co_name','text','Company name','Nama syarikat'), F('co_ssm','text','SSM registration no.','No. pendaftaran SSM'),
+ {k:'co_sector',ty:'sel',l:['Sector','Sektor'],opts:[['Manufacturing','Pembuatan'],['Services','Perkhidmatan'],['Wholesale & retail','Borong & runcit'],['Food & beverage','Makanan & minuman'],['Construction','Pembinaan'],['Agriculture','Pertanian'],['Transport & logistics','Pengangkutan & logistik'],['Other','Lain-lain']]},
+ {k:'co_size',ty:'sel',l:['Business size','Saiz perniagaan'],opts:[['Micro','Mikro'],['Small','Kecil'],['Medium','Sederhana']]},
+ {k:'co_rev',ty:'sel',l:['Annual sales','Jualan tahunan'],opts:[['Below RM300,000','Bawah RM300,000'],['RM300,000 – RM3 million','RM300,000 – RM3 juta'],['RM3 million – RM20 million','RM3 juta – RM20 juta'],['RM20 million – RM50 million','RM20 juta – RM50 juta'],['Above RM50 million','Atas RM50 juta']]},
+ {k:'co_state',ty:'sel',l:['State','Negeri'],opts:['Johor','Kedah','Kelantan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang','Sabah','Sarawak','Selangor','Terengganu','W.P. Kuala Lumpur','W.P. Labuan','W.P. Putrajaya'].map(function(s){return [s,s];})},
+ F('co_contact','text','Contact person','Orang untuk dihubungi'), F('co_email','email','Email','E-mel'),
+ F('co_phone','tel','Phone','Telefon'), F('co_year','year','Reporting year','Tahun laporan')
+];
+
+
+/* ===== GUIDE TEXT (EN, BM, ZH, TA) ===== */
+var W = {
+ btn_start:['Start','Mula','开始','தொடங்கு'],
+ btn_next:['Next','Seterusnya','下一步','அடுத்து'],
+ btn_back:['Back','Kembali','返回','பின்செல்'],
+ w_h:['Get your business ESG-ready','Sediakan perniagaan anda untuk ESG','让您的企业做好ESG准备','உங்கள் வணிகத்தை ESG-க்குத் தயார் செய்யுங்கள்'],
+ w_p1:['Big buyers and banks are starting to ask for ESG information. This tool helps you answer them, one simple question at a time.','Pembeli besar dan bank sudah mula minta maklumat ESG. Alat ini bantu anda menjawabnya, satu soalan mudah pada satu masa.','大买家和银行已开始索取ESG资料。此工具帮助您一题一题轻松回答。','பெரிய வாங்குநர்களும் வங்கிகளும் ESG தகவல்களைக் கேட்கத் தொடங்கியுள்ளன. ஒவ்வொரு முறையும் ஒரு எளிய கேள்வி மூலம் பதில் அளிக்க இந்தக் கருவி உதவும்.'],
+ w_p2:['For each question you can snap a photo of your bill, say the answer, or type it. About 15 minutes.','Untuk setiap soalan, anda boleh ambil gambar bil, sebut jawapan, atau taip. Lebih kurang 15 minit.','每道问题都可以拍下账单、说出答案或直接输入。大约15分钟。','ஒவ்வொரு கேள்விக்கும் உங்கள் கட்டணச் சீட்டைப் படம் எடுக்கலாம், பதிலைச் சொல்லலாம், அல்லது தட்டச்சு செய்யலாம். சுமார் 15 நிமிடங்கள்.'],
+ w_lang:['Choose your language','Pilih bahasa','选择语言','மொழியைத் தேர்ந்தெடுங்கள்'],
+ w_resume:['Your answers are saved on this phone. You can stop and continue later.','Jawapan anda disimpan dalam telefon ini. Anda boleh berhenti dan sambung kemudian.','您的答案保存在这部手机里，可以随时暂停，稍后继续。','உங்கள் பதில்கள் இந்தக் கைபேசியில் சேமிக்கப்படும். நிறுத்திவிட்டுப் பின்னர் தொடரலாம்.'],
+ m_photo:['Snap photo','Ambil gambar','拍照','படம் எடு'],
+ m_say:['Say it','Sebut','说出来','சொல்லுங்கள்'],
+ m_type:['Type it','Taip','输入','தட்டச்சு'],
+ ph_reading:['Reading the numbers…','Sedang membaca nombor…','正在读取数字…','எண்களைப் படிக்கிறது…'],
+ ph_pick:['Tap the right number:','Tekan nombor yang betul:','点选正确的数字：','சரியான எண்ணைத் தட்டுங்கள்:'],
+ ph_none:['No clear number found. Try another photo, or say or type it.','Tiada nombor yang jelas. Cuba gambar lain, atau sebut atau taip.','找不到清楚的数字。请再拍一张，或说出或输入。','தெளிவான எண் கிடைக்கவில்லை. வேறு படம் எடுங்கள், அல்லது சொல்லுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.'],
+ ph_fail:['Could not read this photo. Please say or type the number.','Gambar ini tidak dapat dibaca. Sila sebut atau taip nombor.','无法读取这张照片。请说出或输入数字。','இந்தப் படத்தைப் படிக்க முடியவில்லை. எண்ணைச் சொல்லுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.'],
+ ph_priv:['The photo stays on your phone. It is never sent to CGC.','Gambar kekal dalam telefon anda. Ia tidak dihantar kepada CGC.','照片留在您的手机里，不会发送给CGC。','படம் உங்கள் கைபேசியிலேயே இருக்கும். CGC-க்கு அனுப்பப்படாது.'],
+ ph_sum:['Snap each bill and tap the number. We add them up for you.','Ambil gambar setiap bil dan tekan nombornya. Kami jumlahkan untuk anda.','每张账单拍一张，点选数字，我们帮您加总。','ஒவ்வொரு கட்டணச் சீட்டையும் படம் எடுத்து எண்ணைத் தட்டுங்கள். நாங்கள் கூட்டித் தருவோம்.'],
+ say_eg:['You can mix English and Malay, e.g. "empat ribu lima ratus" or "4 thousand 500".','Boleh campur BM dan English, cth. "empat ribu lima ratus" atau "4 thousand 500".','可以夹杂英语和马来语，例如"empat ribu lima ratus"或"4 thousand 500"。','ஆங்கிலமும் மலாயும் கலந்து சொல்லலாம், எ.கா. "empat ribu lima ratus" அல்லது "4 thousand 500".'],
+ say_listen:['Listening…','Sedang mendengar…','正在聆听…','கேட்கிறது…'],
+ say_heard:['I heard:','Saya dengar:','我听到：','நான் கேட்டது:'],
+ say_fail:['Sorry, I didn\'t catch a number. Try again, or type it.','Maaf, saya tak dapat tangkap nombor. Cuba lagi, atau taip.','抱歉，没听到数字。请再试一次，或直接输入。','மன்னிக்கவும், எண் புரியவில்லை. மீண்டும் முயலுங்கள், அல்லது தட்டச்சு செய்யுங்கள்.'],
+ no_speech:['Voice input does not work on this browser. Please type instead.','Input suara tidak berfungsi dalam pelayar ini. Sila taip.','此浏览器不支持语音输入。请改用输入。','இந்த உலாவியில் குரல் உள்ளீடு இயங்காது. தட்டச்சு செய்யுங்கள்.'],
+ total_so_far:['Total so far','Jumlah setakat ini','目前总计','இதுவரை மொத்தம்'],
+ skip_note:['Not sure? Tap Next to skip. You can come back later.','Tak pasti? Tekan Seterusnya untuk langkau. Boleh datang balik nanti.','不确定？按下一步跳过，稍后可以回来。','உறுதியில்லையா? தவிர்க்க அடுத்து என்பதைத் தட்டுங்கள். பிறகு திரும்பி வரலாம்.'],
+ na_mine:['This does not apply to my business','Ini tidak berkaitan dengan perniagaan saya','这不适用于我的业务','இது என் வணிகத்திற்குப் பொருந்தாது'],
+ sec_co:['About your company','Tentang syarikat anda','关于您的公司','உங்கள் நிறுவனம் பற்றி'],
+ sec_env:['Energy and environment','Tenaga dan alam sekitar','能源与环境','ஆற்றல் மற்றும் சுற்றுச்சூழல்'],
+ sec_people:['Your people','Pekerja anda','您的员工','உங்கள் ஊழியர்கள்'],
+ sec_gov:['How you run your company','Cara syarikat anda diurus','公司如何管理','உங்கள் நிறுவனம் நடத்தப்படும் முறை'],
+ q_co1:['Who are you?','Siapa anda?','您是谁？','நீங்கள் யார்?'],
+ q_co2:['What does your business do?','Apa perniagaan anda?','您的业务是什么？','உங்கள் வணிகம் என்ன?'],
+ q_elec:['How much electricity did you use in the last 12 months?','Berapa banyak elektrik digunakan dalam 12 bulan lepas?','过去12个月用了多少电？','கடந்த 12 மாதங்களில் எவ்வளவு மின்சாரம் பயன்படுத்தினீர்கள்?'],
+ h_elec:['Look for "kWh" on your TNB (or SESB / SEB) bill.','Cari "kWh" pada bil TNB (atau SESB / SEB) anda.','在您的TNB（或SESB / SEB）电费单上找"kWh"。','உங்கள் TNB (அல்லது SESB / SEB) கட்டணச் சீட்டில் "kWh" என்பதைத் தேடுங்கள்.'],
+ q_water:['How much water did you use in the last 12 months?','Berapa banyak air digunakan dalam 12 bulan lepas?','过去12个月用了多少水？','கடந்த 12 மாதங்களில் எவ்வளவு நீர் பயன்படுத்தினீர்கள்?'],
+ h_water:['Look for "m³" on your water bill.','Cari "m³" pada bil air anda.','在水费单上找"m³"。','உங்கள் தண்ணீர்க் கட்டணச் சீட்டில் "m³" என்பதைத் தேடுங்கள்.'],
+ fuel_none:['We don\'t use any fuel','Kami tidak guna bahan api','我们不使用燃料','நாங்கள் எரிபொருள் பயன்படுத்துவதில்லை'],
+ q_waste:['How much waste did you throw away, and how much was recycled?','Berapa banyak sisa dibuang, dan berapa banyak dikitar semula?','丢弃了多少废弃物？有多少回收？','எவ்வளவு கழிவு எறிந்தீர்கள், எவ்வளவு மறுசுழற்சி செய்யப்பட்டது?'],
+ h_waste:['Check receipts from your waste collector or recycler. 1 tonne = 1,000 kg.','Semak resit pengutip sisa atau pengitar semula. 1 tan = 1,000 kg.','查看废弃物收集商或回收商的收据。1吨 = 1,000公斤。','கழிவு சேகரிப்பாளர் அல்லது மறுசுழற்சியாளர் ரசீதுகளைப் பாருங்கள். 1 டன் = 1,000 கிலோ.'],
+ lbl_wg:['Total waste','Jumlah sisa','废弃物总量','மொத்தக் கழிவு'],
+ lbl_wd:['Recycled or reused','Dikitar atau diguna semula','回收或再用','மறுசுழற்சி அல்லது மறுபயன்பாடு'],
+ q_mat:['What main materials do you use to make and pack your products?','Apakah bahan utama untuk buat dan bungkus produk anda?','您用什么主要材料来制造和包装产品？','உங்கள் பொருட்களைத் தயாரிக்கவும் பொதி செய்யவும் எந்த முக்கியப் பொருட்களைப் பயன்படுத்துகிறீர்கள்?'],
+ h_mat:['With rough weight, e.g. "Flour 12 tonnes, plastic packaging 0.8 tonnes". Service businesses can tick "does not apply".','Dengan anggaran berat, cth. "Tepung 12 tan, pembungkus plastik 0.8 tan". Perniagaan perkhidmatan boleh tanda "tidak berkaitan".','附上大约重量，例如"面粉12吨、塑料包装0.8吨"。服务业可勾选"不适用"。','தோராயமான எடையுடன், எ.கா. "மாவு 12 டன், பிளாஸ்டிக் பொதி 0.8 டன்". சேவை வணிகங்கள் "பொருந்தாது" எனக் குறிக்கலாம்.'],
+ lbl_s1:['Scope 1 (fuel)','Skop 1 (bahan api)','范围1（燃料）','வரம்பு 1 (எரிபொருள்)'],
+ lbl_s2:['Scope 2 (electricity)','Skop 2 (elektrik)','范围2（电力）','வரம்பு 2 (மின்சாரம்)'],
+ q_staff:['How many people work in your business?','Berapa orang bekerja dalam perniagaan anda?','您的企业有多少人工作？','உங்கள் வணிகத்தில் எத்தனை பேர் வேலை செய்கிறார்கள்?'],
+ h_staff:['Count everyone on your payroll, full-time and part-time.','Kira semua dalam senarai gaji, sepenuh masa dan separuh masa.','计算工资单上的所有人，包括全职和兼职。','ஊதியப் பட்டியலில் உள்ள அனைவரையும் எண்ணுங்கள், முழுநேரம், பகுதிநேரம் உட்பட.'],
+ q_left:['How many people left your business in the last 12 months?','Berapa orang berhenti kerja dalam 12 bulan lepas?','过去12个月有多少人离职？','கடந்த 12 மாதங்களில் எத்தனை பேர் வேலையை விட்டனர்?'],
+ q_minw:['Are all your staff paid at least the minimum wage?','Adakah semua pekerja dibayar sekurang-kurangnya gaji minimum?','您所有员工的工资都达到最低工资吗？','உங்கள் ஊழியர்கள் அனைவருக்கும் குறைந்தபட்ச ஊதியமாவது வழங்கப்படுகிறதா?'],
+ minw_yes:['Yes, all of them','Ya, semua','是的，全部','ஆம், அனைவருக்கும்'],
+ minw_no:['No, not all','Tidak, bukan semua','不，不是全部','இல்லை, அனைவருக்கும் இல்லை'],
+ lbl_minw:['How many are paid at least the minimum wage?','Berapa orang dibayar sekurang-kurangnya gaji minimum?','有多少人的工资达到最低工资？','எத்தனை பேருக்குக் குறைந்தபட்ச ஊதியமாவது வழங்கப்படுகிறது?'],
+ q_train:['How many hours of training did all your staff get in the last 12 months?','Berapa jam latihan untuk semua pekerja dalam 12 bulan lepas?','过去12个月全体员工共接受多少小时培训？','கடந்த 12 மாதங்களில் உங்கள் ஊழியர்கள் அனைவரும் மொத்தம் எத்தனை மணிநேரப் பயிற்சி பெற்றனர்?'],
+ h_train:['Add up all staff. Example: 10 staff × 8 hours = 80 hours. Include on-the-job training.','Campurkan semua pekerja. Contoh: 10 pekerja × 8 jam = 80 jam. Termasuk latihan semasa kerja.','全体员工加总。例如：10人 × 8小时 = 80小时。包括在职培训。','அனைத்து ஊழியர்களையும் கூட்டுங்கள். எ.கா. 10 பேர் × 8 மணி = 80 மணிநேரம். பணியிடப் பயிற்சியும் அடங்கும்.'],
+ q_safety:['How many staff were trained on safety?','Berapa pekerja dilatih tentang keselamatan?','有多少员工接受过安全培训？','எத்தனை ஊழியர்கள் பாதுகாப்புப் பயிற்சி பெற்றனர்?'],
+ h_safety:['Safety briefing, fire drill or first-aid course.','Taklimat keselamatan, latihan kebakaran atau kursus pertolongan cemas.','安全简报、消防演习或急救课程。','பாதுகாப்பு விளக்கம், தீயணைப்புப் பயிற்சி அல்லது முதலுதவி வகுப்பு.'],
+ q_abc:['How many staff were briefed on anti-corruption?','Berapa pekerja diberi taklimat anti-rasuah?','有多少员工接受过反贪污简报？','எத்தனை ஊழியர்களுக்கு ஊழல் எதிர்ப்பு விளக்கம் அளிக்கப்பட்டது?'],
+ h_abc:['For example, a talk on not giving or taking bribes.','Contohnya, taklimat tentang tidak memberi atau menerima rasuah.','例如，关于不行贿、不受贿的讲解。','உதாரணமாக, லஞ்சம் கொடுக்கவோ வாங்கவோ கூடாது என்ற விளக்கம்.'],
+ q_donate:['How much did your company donate in the last 12 months?','Berapa banyak syarikat anda menderma dalam 12 bulan lepas?','过去12个月公司捐了多少钱？','கடந்த 12 மாதங்களில் உங்கள் நிறுவனம் எவ்வளவு நன்கொடை அளித்தது?'],
+ h_donate:['Donations, sponsorships, zakat or charity paid by the company.','Derma, tajaan, zakat atau amal yang dibayar oleh syarikat.','公司支付的捐款、赞助、天课或慈善款项。','நிறுவனம் செலுத்திய நன்கொடைகள், அனுசரணைகள், ஜகாத் அல்லது தர்மம்.'],
+ q_dirs:['How many directors or owners does the company have?','Berapa pengarah atau pemilik syarikat?','公司有多少位董事或东主？','நிறுவனத்தில் எத்தனை இயக்குநர்கள் அல்லது உரிமையாளர்கள் உள்ளனர்?'],
+ h_dirs:['It is on your SSM company profile.','Ada dalam profil syarikat SSM anda.','在您的SSM公司资料上。','உங்கள் SSM நிறுவன விவரக்குறிப்பில் உள்ளது.'],
+ q_audit:['Which year was your last audited account?','Akaun beraudit terakhir anda untuk tahun bila?','您最近一次经审计账目是哪一年？','உங்கள் கடைசி தணிக்கை செய்யப்பட்ட கணக்கு எந்த ஆண்டுக்கானது?'],
+ h_audit:['Sole proprietors without audited accounts can tick "does not apply".','Milikan tunggal tanpa akaun beraudit boleh tanda "tidak berkaitan".','没有经审计账目的独资企业可勾选"不适用"。','தணிக்கைக் கணக்கு இல்லாத தனி உரிமையாளர்கள் "பொருந்தாது" எனக் குறிக்கலாம்.'],
+ inc_child:['Child labour or forced labour','Buruh kanak-kanak atau buruh paksa','童工或强迫劳动','குழந்தைத் தொழிலாளர் அல்லது கட்டாய உழைப்பு'],
+ inc_injury:['Work injuries or deaths','Kecederaan atau kematian di tempat kerja','工伤或死亡','வேலையில் காயம் அல்லது உயிரிழப்பு'],
+ inc_corrupt:['Confirmed corruption cases','Kes rasuah yang disahkan','经证实的贪污案件','உறுதிசெய்யப்பட்ட ஊழல் வழக்குகள்'],
+ inc_privacy:['Complaints about customer data being leaked or lost','Aduan data pelanggan bocor atau hilang','客户资料泄露或丢失的投诉','வாடிக்கையாளர் தரவு கசிந்தது அல்லது இழந்தது பற்றிய புகார்கள்'],
+ none_btn:['None','Tiada','没有','இல்லை'],
+ yes_btn:['Yes','Ada','有','ஆம்'],
+ q_pol:['Which written policies does your company have?','Polisi bertulis apa yang syarikat anda ada?','您的公司有哪些书面政策？','உங்கள் நிறுவனத்தில் எந்த எழுத்துப்பூர்வக் கொள்கைகள் உள்ளன?'],
+ h_pol:['Tick all that you have. A short one-page policy counts. None yet? Just tap Next.','Tandakan semua yang ada. Polisi ringkas satu muka surat pun dikira. Belum ada? Tekan Seterusnya.','勾选所有已有的政策。一页的简短政策也算。还没有？直接按下一步。','உள்ளவை அனைத்தையும் தேர்ந்தெடுங்கள். ஒரு பக்கச் சுருக்கமான கொள்கையும் கணக்கில் வரும். இன்னும் இல்லையா? அடுத்து என்பதைத் தட்டுங்கள்.'],
+ more_h:['All 38 SEDG questions','Kesemua 38 soalan SEDG','全部38道SEDG问题','38 SEDG கேள்விகளும்'],
+ more_p:['For businesses ready to go further. Your earlier answers are already filled in.','Untuk perniagaan yang mahu pergi lebih jauh. Jawapan anda sebelum ini sudah diisi.','适合想更进一步的企业。您之前的答案已填好。','மேலும் முன்னேறத் தயாரான வணிகங்களுக்கு. உங்கள் முந்தைய பதில்கள் ஏற்கனவே நிரப்பப்பட்டுள்ளன.'],
+ btn_to_results:['Back to my results','Kembali ke keputusan saya','返回我的结果','என் முடிவுகளுக்குத் திரும்பு']
+};
+Object.keys(W).forEach(function(k){T[k]=W[k];});
+
+
+/* ===== GUIDE TEXT (EN, BM, ZH, TA) ===== */
+var W = {
+ btn_start:['Start','Mula','开始','தொடங்கு'],
+ btn_next:['Next','Seterusnya','下一步','அடுத்து'],
+ btn_back:['Back','Kembali','返回','பின்செல்'],
+ w_h:['Get your business ESG-ready','Sediakan perniagaan anda untuk ESG','让您的企业做好ESG准备','உங்கள் வணிகத்தை ESG-க்குத் தயார் செய்யுங்கள்'],
+ w_p1:['Big buyers and banks are starting to ask for ESG information. This tool helps you answer them, one simple question at a time.','Pembeli besar dan bank sudah mula minta maklumat ESG. Alat ini bantu anda menjawabnya, satu soalan mudah pada satu masa.','大买家和银行已开始索取ESG资料。此工具帮助您一题一题轻松回答。','பெரிய வாங்குநர்களும் வங்கிகளும் ESG தகவல்களைக் கேட்கத் தொடங்கியுள்ளன. ஒவ்வொரு முறையும் ஒரு எளிய கேள்வி மூலம் பதில் அளிக்க இந்தக் கருவி உதவும்.'],
+ w_p2:['For each question you can snap a photo of your bill, say the answer, or type it. About 15 minutes.','Untuk setiap soalan, anda boleh ambil gambar bil, sebut jawapan, atau taip. Lebih kurang 15 minit.','每道问题都可以拍下账单、说出答案或直接输入。大约15分钟。','ஒவ்வொரு கேள்விக்கும் உங்கள் கட்டணச் சீட்டைப் படம் எடுக்கலாம், பதிலைச் சொல்லலாம், அல்லது தட்டச்சு செய்யலாம். சுமார் 15 நிமிடங்கள்.'],
+ w_lang:['Choose your language','Pilih bahasa','选择语言','மொழியைத் தேர்ந்தெடுங்கள்'],
+ w_resume:['Your answers are saved on this phone. You can stop and continue later.','Jawapan anda disimpan dalam telefon ini. Anda boleh berhenti dan sambung kemudian.','您的答案保存在这部手机里，可以随时暂停，稍后继续。','உங்கள் பதில்கள் இந்தக் கைபேசியில் சேமிக்கப்படும். நிறுத்திவிட்டுப் பின்னர் தொடரலாம்.'],
+ m_photo:['Snap photo','Ambil gambar','拍照','படம் எடு'],
+ m_say:['Say it','Sebut','说出来','சொல்லுங்கள்'],
+ m_type:['Type it','Taip','输入','தட்டச்சு'],
+ ph_reading:['Reading the numbers…','Sedang membaca nombor…','正在读取数字…','எண்களைப் படிக்கிறது…'],
+ ph_pick:['Tap the right number:','Tekan nombor yang betul:','点选正确的数字：','சரியான எண்ணைத் தட்டுங்கள்:'],
+ ph_none:['No clear number found. Try another photo, or say or type it.','Tiada nombor yang jelas. Cuba gambar lain, atau sebut atau taip.','找不到清楚的数字。请再拍一张，或说出或输入。','தெளிவான எண் கிடைக்கவில்லை. வேறு படம் எடுங்கள், அல்லது சொல்லுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.'],
+ ph_fail:['Could not read this photo. Please say or type the number.','Gambar ini tidak dapat dibaca. Sila sebut atau taip nombor.','无法读取这张照片。请说出或输入数字。','இந்தப் படத்தைப் படிக்க முடியவில்லை. எண்ணைச் சொல்லுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.'],
+ ph_priv:['The photo stays on your phone. It is never sent to CGC.','Gambar kekal dalam telefon anda. Ia tidak dihantar kepada CGC.','照片留在您的手机里，不会发送给CGC。','படம் உங்கள் கைபேசியிலேயே இருக்கும். CGC-க்கு அனுப்பப்படாது.'],
+ ph_sum:['Snap each bill and tap the number. We add them up for you.','Ambil gambar setiap bil dan tekan nombornya. Kami jumlahkan untuk anda.','每张账单拍一张，点选数字，我们帮您加总。','ஒவ்வொரு கட்டணச் சீட்டையும் படம் எடுத்து எண்ணைத் தட்டுங்கள். நாங்கள் கூட்டித் தருவோம்.'],
+ say_eg:['You can mix English and Malay, e.g. "empat ribu lima ratus" or "4 thousand 500".','Boleh campur BM dan English, cth. "empat ribu lima ratus" atau "4 thousand 500".','可以夹杂英语和马来语，例如"empat ribu lima ratus"或"4 thousand 500"。','ஆங்கிலமும் மலாயும் கலந்து சொல்லலாம், எ.கா. "empat ribu lima ratus" அல்லது "4 thousand 500".'],
+ say_listen:['Listening…','Sedang mendengar…','正在聆听…','கேட்கிறது…'],
+ say_heard:['I heard:','Saya dengar:','我听到：','நான் கேட்டது:'],
+ say_fail:['Sorry, I didn\'t catch a number. Try again, or type it.','Maaf, saya tak dapat tangkap nombor. Cuba lagi, atau taip.','抱歉，没听到数字。请再试一次，或直接输入。','மன்னிக்கவும், எண் புரியவில்லை. மீண்டும் முயலுங்கள், அல்லது தட்டச்சு செய்யுங்கள்.'],
+ no_speech:['Voice input does not work on this browser. Please type instead.','Input suara tidak berfungsi dalam pelayar ini. Sila taip.','此浏览器不支持语音输入。请改用输入。','இந்த உலாவியில் குரல் உள்ளீடு இயங்காது. தட்டச்சு செய்யுங்கள்.'],
+ total_so_far:['Total so far','Jumlah setakat ini','目前总计','இதுவரை மொத்தம்'],
+ skip_note:['Not sure? Tap Next to skip. You can come back later.','Tak pasti? Tekan Seterusnya untuk langkau. Boleh datang balik nanti.','不确定？按下一步跳过，稍后可以回来。','உறுதியில்லையா? தவிர்க்க அடுத்து என்பதைத் தட்டுங்கள். பிறகு திரும்பி வரலாம்.'],
+ na_mine:['This does not apply to my business','Ini tidak berkaitan dengan perniagaan saya','这不适用于我的业务','இது என் வணிகத்திற்குப் பொருந்தாது'],
+ sec_co:['About your company','Tentang syarikat anda','关于您的公司','உங்கள் நிறுவனம் பற்றி'],
+ sec_env:['Energy and environment','Tenaga dan alam sekitar','能源与环境','ஆற்றல் மற்றும் சுற்றுச்சூழல்'],
+ sec_people:['Your people','Pekerja anda','您的员工','உங்கள் ஊழியர்கள்'],
+ sec_gov:['How you run your company','Cara syarikat anda diurus','公司如何管理','உங்கள் நிறுவனம் நடத்தப்படும் முறை'],
+ q_co1:['Who are you?','Siapa anda?','您是谁？','நீங்கள் யார்?'],
+ q_co2:['What does your business do?','Apa perniagaan anda?','您的业务是什么？','உங்கள் வணிகம் என்ன?'],
+ q_elec:['How much electricity did you use in the last 12 months?','Berapa banyak elektrik digunakan dalam 12 bulan lepas?','过去12个月用了多少电？','கடந்த 12 மாதங்களில் எவ்வளவு மின்சாரம் பயன்படுத்தினீர்கள்?'],
+ h_elec:['Look for "kWh" on your TNB (or SESB / SEB) bill.','Cari "kWh" pada bil TNB (atau SESB / SEB) anda.','在您的TNB（或SESB / SEB）电费单上找"kWh"。','உங்கள் TNB (அல்லது SESB / SEB) கட்டணச் சீட்டில் "kWh" என்பதைத் தேடுங்கள்.'],
+ q_water:['How much water did you use in the last 12 months?','Berapa banyak air digunakan dalam 12 bulan lepas?','过去12个月用了多少水？','கடந்த 12 மாதங்களில் எவ்வளவு நீர் பயன்படுத்தினீர்கள்?'],
+ h_water:['Look for "m³" on your water bill.','Cari "m³" pada bil air anda.','在水费单上找"m³"。','உங்கள் தண்ணீர்க் கட்டணச் சீட்டில் "m³" என்பதைத் தேடுங்கள்.'],
+ fuel_none:['We don\'t use any fuel','Kami tidak guna bahan api','我们不使用燃料','நாங்கள் எரிபொருள் பயன்படுத்துவதில்லை'],
+ q_waste:['How much waste did you throw away, and how much was recycled?','Berapa banyak sisa dibuang, dan berapa banyak dikitar semula?','丢弃了多少废弃物？有多少回收？','எவ்வளவு கழிவு எறிந்தீர்கள், எவ்வளவு மறுசுழற்சி செய்யப்பட்டது?'],
+ h_waste:['Check receipts from your waste collector or recycler. 1 tonne = 1,000 kg.','Semak resit pengutip sisa atau pengitar semula. 1 tan = 1,000 kg.','查看废弃物收集商或回收商的收据。1吨 = 1,000公斤。','கழிவு சேகரிப்பாளர் அல்லது மறுசுழற்சியாளர் ரசீதுகளைப் பாருங்கள். 1 டன் = 1,000 கிலோ.'],
+ lbl_wg:['Total waste','Jumlah sisa','废弃物总量','மொத்தக் கழிவு'],
+ lbl_wd:['Recycled or reused','Dikitar atau diguna semula','回收或再用','மறுசுழற்சி அல்லது மறுபயன்பாடு'],
+ q_mat:['What main materials do you use to make and pack your products?','Apakah bahan utama untuk buat dan bungkus produk anda?','您用什么主要材料来制造和包装产品？','உங்கள் பொருட்களைத் தயாரிக்கவும் பொதி செய்யவும் எந்த முக்கியப் பொருட்களைப் பயன்படுத்துகிறீர்கள்?'],
+ h_mat:['With rough weight, e.g. "Flour 12 tonnes, plastic packaging 0.8 tonnes". Service businesses can tick "does not apply".','Dengan anggaran berat, cth. "Tepung 12 tan, pembungkus plastik 0.8 tan". Perniagaan perkhidmatan boleh tanda "tidak berkaitan".','附上大约重量，例如"面粉12吨、塑料包装0.8吨"。服务业可勾选"不适用"。','தோராயமான எடையுடன், எ.கா. "மாவு 12 டன், பிளாஸ்டிக் பொதி 0.8 டன்". சேவை வணிகங்கள் "பொருந்தாது" எனக் குறிக்கலாம்.'],
+ lbl_s1:['Scope 1 (fuel)','Skop 1 (bahan api)','范围1（燃料）','வரம்பு 1 (எரிபொருள்)'],
+ lbl_s2:['Scope 2 (electricity)','Skop 2 (elektrik)','范围2（电力）','வரம்பு 2 (மின்சாரம்)'],
+ q_staff:['How many people work in your business?','Berapa orang bekerja dalam perniagaan anda?','您的企业有多少人工作？','உங்கள் வணிகத்தில் எத்தனை பேர் வேலை செய்கிறார்கள்?'],
+ h_staff:['Count everyone on your payroll, full-time and part-time.','Kira semua dalam senarai gaji, sepenuh masa dan separuh masa.','计算工资单上的所有人，包括全职和兼职。','ஊதியப் பட்டியலில் உள்ள அனைவரையும் எண்ணுங்கள், முழுநேரம், பகுதிநேரம் உட்பட.'],
+ q_left:['How many people left your business in the last 12 months?','Berapa orang berhenti kerja dalam 12 bulan lepas?','过去12个月有多少人离职？','கடந்த 12 மாதங்களில் எத்தனை பேர் வேலையை விட்டனர்?'],
+ q_minw:['Are all your staff paid at least the minimum wage?','Adakah semua pekerja dibayar sekurang-kurangnya gaji minimum?','您所有员工的工资都达到最低工资吗？','உங்கள் ஊழியர்கள் அனைவருக்கும் குறைந்தபட்ச ஊதியமாவது வழங்கப்படுகிறதா?'],
+ minw_yes:['Yes, all of them','Ya, semua','是的，全部','ஆம், அனைவருக்கும்'],
+ minw_no:['No, not all','Tidak, bukan semua','不，不是全部','இல்லை, அனைவருக்கும் இல்லை'],
+ lbl_minw:['How many are paid at least the minimum wage?','Berapa orang dibayar sekurang-kurangnya gaji minimum?','有多少人的工资达到最低工资？','எத்தனை பேருக்குக் குறைந்தபட்ச ஊதியமாவது வழங்கப்படுகிறது?'],
+ q_train:['How many hours of training did all your staff get in the last 12 months?','Berapa jam latihan untuk semua pekerja dalam 12 bulan lepas?','过去12个月全体员工共接受多少小时培训？','கடந்த 12 மாதங்களில் உங்கள் ஊழியர்கள் அனைவரும் மொத்தம் எத்தனை மணிநேரப் பயிற்சி பெற்றனர்?'],
+ h_train:['Add up all staff. Example: 10 staff × 8 hours = 80 hours. Include on-the-job training.','Campurkan semua pekerja. Contoh: 10 pekerja × 8 jam = 80 jam. Termasuk latihan semasa kerja.','全体员工加总。例如：10人 × 8小时 = 80小时。包括在职培训。','அனைத்து ஊழியர்களையும் கூட்டுங்கள். எ.கா. 10 பேர் × 8 மணி = 80 மணிநேரம். பணியிடப் பயிற்சியும் அடங்கும்.'],
+ q_safety:['How many staff were trained on safety?','Berapa pekerja dilatih tentang keselamatan?','有多少员工接受过安全培训？','எத்தனை ஊழியர்கள் பாதுகாப்புப் பயிற்சி பெற்றனர்?'],
+ h_safety:['Safety briefing, fire drill or first-aid course.','Taklimat keselamatan, latihan kebakaran atau kursus pertolongan cemas.','安全简报、消防演习或急救课程。','பாதுகாப்பு விளக்கம், தீயணைப்புப் பயிற்சி அல்லது முதலுதவி வகுப்பு.'],
+ q_abc:['How many staff were briefed on anti-corruption?','Berapa pekerja diberi taklimat anti-rasuah?','有多少员工接受过反贪污简报？','எத்தனை ஊழியர்களுக்கு ஊழல் எதிர்ப்பு விளக்கம் அளிக்கப்பட்டது?'],
+ h_abc:['For example, a talk on not giving or taking bribes.','Contohnya, taklimat tentang tidak memberi atau menerima rasuah.','例如，关于不行贿、不受贿的讲解。','உதாரணமாக, லஞ்சம் கொடுக்கவோ வாங்கவோ கூடாது என்ற விளக்கம்.'],
+ q_donate:['How much did your company donate in the last 12 months?','Berapa banyak syarikat anda menderma dalam 12 bulan lepas?','过去12个月公司捐了多少钱？','கடந்த 12 மாதங்களில் உங்கள் நிறுவனம் எவ்வளவு நன்கொடை அளித்தது?'],
+ h_donate:['Donations, sponsorships, zakat or charity paid by the company.','Derma, tajaan, zakat atau amal yang dibayar oleh syarikat.','公司支付的捐款、赞助、天课或慈善款项。','நிறுவனம் செலுத்திய நன்கொடைகள், அனுசரணைகள், ஜகாத் அல்லது தர்மம்.'],
+ q_dirs:['How many directors or owners does the company have?','Berapa pengarah atau pemilik syarikat?','公司有多少位董事或东主？','நிறுவனத்தில் எத்தனை இயக்குநர்கள் அல்லது உரிமையாளர்கள் உள்ளனர்?'],
+ h_dirs:['It is on your SSM company profile.','Ada dalam profil syarikat SSM anda.','在您的SSM公司资料上。','உங்கள் SSM நிறுவன விவரக்குறிப்பில் உள்ளது.'],
+ q_audit:['Which year was your last audited account?','Akaun beraudit terakhir anda untuk tahun bila?','您最近一次经审计账目是哪一年？','உங்கள் கடைசி தணிக்கை செய்யப்பட்ட கணக்கு எந்த ஆண்டுக்கானது?'],
+ h_audit:['Sole proprietors without audited accounts can tick "does not apply".','Milikan tunggal tanpa akaun beraudit boleh tanda "tidak berkaitan".','没有经审计账目的独资企业可勾选"不适用"。','தணிக்கைக் கணக்கு இல்லாத தனி உரிமையாளர்கள் "பொருந்தாது" எனக் குறிக்கலாம்.'],
+ inc_child:['Child labour or forced labour','Buruh kanak-kanak atau buruh paksa','童工或强迫劳动','குழந்தைத் தொழிலாளர் அல்லது கட்டாய உழைப்பு'],
+ inc_injury:['Work injuries or deaths','Kecederaan atau kematian di tempat kerja','工伤或死亡','வேலையில் காயம் அல்லது உயிரிழப்பு'],
+ inc_corrupt:['Confirmed corruption cases','Kes rasuah yang disahkan','经证实的贪污案件','உறுதிசெய்யப்பட்ட ஊழல் வழக்குகள்'],
+ inc_privacy:['Complaints about customer data being leaked or lost','Aduan data pelanggan bocor atau hilang','客户资料泄露或丢失的投诉','வாடிக்கையாளர் தரவு கசிந்தது அல்லது இழந்தது பற்றிய புகார்கள்'],
+ none_btn:['None','Tiada','没有','இல்லை'],
+ yes_btn:['Yes','Ada','有','ஆம்'],
+ q_pol:['Which written policies does your company have?','Polisi bertulis apa yang syarikat anda ada?','您的公司有哪些书面政策？','உங்கள் நிறுவனத்தில் எந்த எழுத்துப்பூர்வக் கொள்கைகள் உள்ளன?'],
+ h_pol:['Tick all that you have. A short one-page policy counts. None yet? Just tap Next.','Tandakan semua yang ada. Polisi ringkas satu muka surat pun dikira. Belum ada? Tekan Seterusnya.','勾选所有已有的政策。一页的简短政策也算。还没有？直接按下一步。','உள்ளவை அனைத்தையும் தேர்ந்தெடுங்கள். ஒரு பக்கச் சுருக்கமான கொள்கையும் கணக்கில் வரும். இன்னும் இல்லையா? அடுத்து என்பதைத் தட்டுங்கள்.'],
+ more_h:['All 38 SEDG questions','Kesemua 38 soalan SEDG','全部38道SEDG问题','38 SEDG கேள்விகளும்'],
+ more_p:['For businesses ready to go further. Your earlier answers are already filled in.','Untuk perniagaan yang mahu pergi lebih jauh. Jawapan anda sebelum ini sudah diisi.','适合想更进一步的企业。您之前的答案已填好。','மேலும் முன்னேறத் தயாரான வணிகங்களுக்கு. உங்கள் முந்தைய பதில்கள் ஏற்கனவே நிரப்பப்பட்டுள்ளன.'],
+ btn_to_results:['Back to my results','Kembali ke keputusan saya','返回我的结果','என் முடிவுகளுக்குத் திரும்பு']
+};
+Object.keys(W).forEach(function(k){T[k]=W[k];});
+var W2 = {
+ why_h:['Why do this?','Kenapa perlu buat ini?','为什么要做？','ஏன் இதைச் செய்ய வேண்டும்?'],
+ why_good_h:['What you gain','Apa yang anda dapat','您的收获','உங்களுக்குக் கிடைப்பது'],
+ g1:['Answer ESG questions from buyers and banks quickly, with one ready report.','Jawab soalan ESG daripada pembeli dan bank dengan cepat, dengan satu laporan yang sedia ada.','用一份现成的报告，快速回答买家和银行的ESG问题。','ஒரு தயாரான அறிக்கையுடன், வாங்குநர்கள், வங்கிகளின் ESG கேள்விகளுக்கு விரைவாகப் பதில் அளிக்கலாம்.'],
+ g2:['Stay on the supplier list of big companies that must report on their supply chain.','Kekal dalam senarai pembekal syarikat besar yang perlu melapor tentang rantaian bekalan mereka.','继续留在需要报告供应链的大公司的供应商名单上。','தங்கள் விநியோகச் சங்கிலி பற்றி அறிக்கை தர வேண்டிய பெரிய நிறுவனங்களின் விநியோகஸ்தர் பட்டியலில் தொடர்ந்து இருக்கலாம்.'],
+ g3:['Spot savings: you see how much electricity, water and waste you really use.','Nampak penjimatan: anda tahu berapa banyak elektrik, air dan sisa sebenarnya digunakan.','发现节省空间：清楚知道实际用了多少电、水和产生多少废弃物。','சேமிப்பைக் கண்டறியலாம்: உண்மையில் எவ்வளவு மின்சாரம், நீர், கழிவு பயன்படுத்துகிறீர்கள் என்று தெரியும்.'],
+ g4:['Be ready for green financing and ESG-linked support when it is offered.','Bersedia untuk pembiayaan hijau dan sokongan berkaitan ESG apabila ditawarkan.','当有绿色融资和ESG相关援助时，您已准备好。','பசுமை நிதியுதவி, ESG தொடர்பான ஆதரவு வழங்கப்படும்போது தயாராக இருக்கலாம்.'],
+ why_bad_h:['If you don\'t','Jika tidak buat','如果不做','செய்யாவிட்டால்'],
+ b1:['You may lose orders or tenders when a buyer asks for ESG data and you cannot answer.','Anda mungkin terlepas pesanan atau tender apabila pembeli minta data ESG dan anda tidak dapat jawab.','当买家索取ESG资料而您无法提供时，可能会失去订单或招标。','வாங்குநர் ESG தரவு கேட்கும்போது பதில் இல்லாவிட்டால், ஆர்டர்கள் அல்லது ஏலங்களை இழக்கலாம்.'],
+ b2:['You will have to rush to find the information later, under pressure.','Anda terpaksa tergesa-gesa mencari maklumat nanti, dalam keadaan tertekan.','日后您将被迫在压力下匆忙寻找资料。','பின்னர் அழுத்தத்தில் அவசரமாகத் தகவல் தேட வேண்டியிருக்கும்.'],
+ b3:['Competitors who are ready will be chosen first.','Pesaing yang sudah bersedia akan dipilih dahulu.','已经准备好的竞争对手会被优先选择。','தயாராக உள்ள போட்டியாளர்கள் முதலில் தேர்ந்தெடுக்கப்படுவார்கள்.'],
+ why_free:['It is free, voluntary and private. Your answers stay on your phone unless you choose to share.','Percuma, sukarela dan peribadi. Jawapan anda kekal dalam telefon kecuali anda pilih untuk kongsi.','免费、自愿、私密。除非您选择分享，答案只留在您的手机里。','இது இலவசம், விருப்பத்திற்குரியது, தனிப்பட்டது. நீங்கள் பகிரத் தேர்வு செய்யாவிட்டால் பதில்கள் உங்கள் கைபேசியிலேயே இருக்கும்.'],
+ lv_h:['Choose your level','Pilih tahap anda','选择您的级别','உங்கள் நிலையைத் தேர்ந்தெடுங்கள்'],
+ lv_p:['SEDG has three levels. Most businesses start with Basic. You can move up later, and your answers are kept.','SEDG ada tiga tahap. Kebanyakan perniagaan mula dengan Asas. Anda boleh naik tahap kemudian, dan jawapan anda disimpan.','SEDG分为三个级别。大多数企业从基础开始。您可以稍后升级，答案会保留。','SEDG-க்கு மூன்று நிலைகள் உள்ளன. பெரும்பாலான வணிகங்கள் அடிப்படையிலிருந்து தொடங்குகின்றன. பின்னர் மேல் நிலைக்குச் செல்லலாம், உங்கள் பதில்கள் பாதுகாக்கப்படும்.'],
+ lvB_d:['The essentials buyers and banks ask for most: electricity, water, waste, staff, safety and basic policies.','Perkara asas yang paling kerap diminta pembeli dan bank: elektrik, air, sisa, pekerja, keselamatan dan polisi asas.','买家和银行最常要求的基本资料：电、水、废弃物、员工、安全和基本政策。','வாங்குநர்களும் வங்கிகளும் அதிகம் கேட்கும் அடிப்படைகள்: மின்சாரம், நீர், கழிவு, ஊழியர்கள், பாதுகாப்பு, அடிப்படைக் கொள்கைகள்.'],
+ lvI_d:['Basic plus what you have improved: energy and water saved, staff turnover, training, and your main business risks.','Asas, ditambah apa yang anda telah perbaiki: tenaga dan air dijimatkan, pusing ganti pekerja, latihan, dan risiko utama perniagaan.','基础再加上您的改进：节省的能源和水、员工流失、培训以及主要业务风险。','அடிப்படையுடன், நீங்கள் மேம்படுத்தியவை: சேமித்த ஆற்றல், நீர், ஊழியர் விலகல், பயிற்சி, முக்கிய வணிக அபாயங்கள்.'],
+ lvA_d:['Everything, including value-chain (Scope 3) emissions, recycled materials and climate risks. For businesses supplying large or export customers.','Semua, termasuk pelepasan rantaian nilai (Skop 3), bahan kitar semula dan risiko iklim. Untuk perniagaan yang membekal kepada pelanggan besar atau eksport.','全部内容，包括价值链（范围3）排放、再生材料和气候风险。适合供货给大型或出口客户的企业。','அனைத்தும், மதிப்புச் சங்கிலி (வரம்பு 3) உமிழ்வுகள், மறுசுழற்சிப் பொருட்கள், காலநிலை அபாயங்கள் உட்பட. பெரிய அல்லது ஏற்றுமதி வாடிக்கையாளர்களுக்கு விநியோகிக்கும் வணிகங்களுக்கு.'],
+ lv_meta:['{n} questions · about {m} minutes','{n} soalan · lebih kurang {m} minit','{n}道问题 · 约{m}分钟','{n} கேள்விகள் · சுமார் {m} நிமிடங்கள்'],
+ lv_rec:['Recommended to start','Disyorkan untuk bermula','建议从这里开始','தொடங்கப் பரிந்துரைக்கப்படுகிறது'],
+ prog_q:['Questions {a}–{b} of {n}','Soalan {a}–{b} daripada {n}','第{a}–{b}题，共{n}题','கேள்விகள் {a}–{b} / {n}'],
+ prog_left:['{n} more to go','{n} lagi','还剩{n}题','இன்னும் {n}'],
+ prog_last:['Last page of questions','Halaman soalan terakhir','最后一页问题','கடைசிக் கேள்விப் பக்கம்'],
+ prog_intro:['Before you start','Sebelum mula','开始之前','தொடங்கும் முன்'],
+ prog_done:['All questions done','Semua soalan selesai','所有问题已完成','அனைத்துக் கேள்விகளும் முடிந்தன'],
+ up_h:['Ready for the next level?','Bersedia untuk tahap seterusnya?','准备好进入下一级了吗？','அடுத்த நிலைக்குத் தயாரா?'],
+ up_p:['{n} more questions. Your answers so far are kept.','{n} soalan lagi. Jawapan anda setakat ini disimpan.','还有{n}道问题。目前的答案会保留。','இன்னும் {n} கேள்விகள். இதுவரை உள்ள பதில்கள் பாதுகாக்கப்படும்.'],
+ up_btn:['Continue to {lv}','Teruskan ke {lv}','继续到{lv}','{lv} நிலைக்குத் தொடர்'],
+ lvprog_h:['Progress by level','Kemajuan mengikut tahap','各级别进度','நிலைவாரியான முன்னேற்றம்'],
+ q_wa:['How many are women, and how old are your staff?','Berapa orang perempuan, dan berapa umur pekerja anda?','有多少位女性？员工年龄分布如何？','எத்தனை பேர் பெண்கள், உங்கள் ஊழியர்களின் வயது என்ன?'],
+ q_fdir:['How many of the directors are women?','Berapa orang pengarah perempuan?','董事中有几位女性？','இயக்குநர்களில் எத்தனை பேர் பெண்கள்?'],
+ inc_q:['In the last 12 months, did this happen?','Dalam 12 bulan lepas, adakah ini berlaku?','过去12个月，是否发生过？','கடந்த 12 மாதங்களில் இது நடந்ததா?']
+};
+Object.keys(W2).forEach(function(k){T[k]=W2[k];});
+var W3 = {
+ fq_h:['How will you report?','Bagaimana anda akan melapor?','您打算如何报告？','எப்படி அறிக்கை தருவீர்கள்?'],
+ fq_year_t:['Once, for the last 12 months','Sekali, untuk 12 bulan lepas','一次性，过去12个月','ஒருமுறை, கடந்த 12 மாதங்களுக்கு'],
+ fq_year_d:['Fill in yearly totals one time. Good for a first report, or when a buyer asks.','Isi jumlah setahun sekali sahaja. Sesuai untuk laporan pertama, atau bila pembeli bertanya.','一次填好全年总数。适合第一份报告，或买家询问时。','ஆண்டு மொத்தங்களை ஒருமுறை நிரப்புங்கள். முதல் அறிக்கைக்கு, அல்லது வாங்குநர் கேட்கும்போது ஏற்றது.'],
+ fq_month_t:['Every month','Setiap bulan','每个月','ஒவ்வொரு மாதமும்'],
+ fq_month_d:['About 2 minutes a month. By the 10th, key in last month\'s bills. The tool adds up your 12-month totals, so your report is always up to date.','Lebih kurang 2 minit sebulan. Sebelum 10hb, masukkan bil bulan lepas. Alat ini jumlahkan angka 12 bulan untuk anda, jadi laporan anda sentiasa terkini.','每月大约2分钟。在每月10日前输入上个月的账单。工具会自动加总12个月，让您的报告随时保持最新。','மாதத்திற்குச் சுமார் 2 நிமிடங்கள். ஒவ்வொரு மாதம் 10-ஆம் தேதிக்குள், கடந்த மாதக் கட்டணச் சீட்டுகளை உள்ளிடுங்கள். கருவி 12 மாத மொத்தத்தைக் கணக்கிடும், உங்கள் அறிக்கை எப்போதும் புதுப்பிக்கப்பட்டிருக்கும்.'],
+ fq_month_tag:['Best for staying ready','Terbaik untuk sentiasa bersedia','最能保持随时准备','எப்போதும் தயாராக இருக்கச் சிறந்தது'],
+ fq_note:['You can change this later.','Anda boleh tukar kemudian.','之后可以更改。','பின்னர் மாற்றலாம்.'],
+ fq_month_how:['Setup is done once. After that, only bill-type questions are asked each month.','Persediaan dibuat sekali sahaja. Selepas itu, hanya soalan jenis bil ditanya setiap bulan.','设置只需一次。之后每月只问账单类问题。','அமைப்பு ஒருமுறை மட்டுமே. அதன் பிறகு, ஒவ்வொரு மாதமும் கட்டணச் சீட்டு வகைக் கேள்விகள் மட்டுமே கேட்கப்படும்.'],
+ rem_btn:['📅 Add a reminder to my calendar (10th of every month)','📅 Tambah peringatan ke kalendar saya (10hb setiap bulan)','📅 添加日历提醒（每月10日）','📅 என் நாட்காட்டியில் நினைவூட்டல் சேர் (ஒவ்வொரு மாதம் 10-ஆம் தேதி)'],
+ rem_title:['SEDG monthly update: key in last month\'s bills','Kemas kini SEDG bulanan: masukkan bil bulan lepas','SEDG每月更新：输入上个月的账单','SEDG மாதாந்திரப் புதுப்பிப்பு: கடந்த மாதக் கட்டணச் சீட்டுகளை உள்ளிடுங்கள்'],
+ rem_done:['Reminder file downloaded. Open it to add it to your calendar.','Fail peringatan dimuat turun. Buka untuk tambah ke kalendar.','提醒文件已下载。打开即可加入日历。','நினைவூட்டல் கோப்பு பதிவிறக்கப்பட்டது. நாட்காட்டியில் சேர்க்க அதைத் திறங்கள்.'],
+ mu_h:['Monthly update','Kemas kini bulanan','每月更新','மாதாந்திரப் புதுப்பிப்பு'],
+ mu_p:['Key in your bills for the month. About 2 minutes.','Masukkan bil untuk bulan tersebut. Lebih kurang 2 minit.','输入该月的账单。大约2分钟。','அந்த மாதத்திற்கான கட்டணச் சீட்டுகளை உள்ளிடுங்கள். சுமார் 2 நிமிடங்கள்.'],
+ mu_pick:['Which month?','Bulan mana?','哪个月？','எந்த மாதம்?'],
+ mu_start:['Start {mon} update','Mula kemas kini {mon}','开始{mon}更新','{mon} புதுப்பிப்பைத் தொடங்கு'],
+ mu_review:['Review all my answers','Semak semua jawapan saya','检查我的所有答案','என் அனைத்துப் பதில்களையும் பார்'],
+ mu_count:['{n} of the last 12 months recorded','{n} daripada 12 bulan lepas direkod','过去12个月中已记录{n}个月','கடந்த 12 மாதங்களில் {n} பதிவுசெய்யப்பட்டன'],
+ mu_basis:['Your yearly figures are added up from {n} month(s) of records. They get more complete each month.','Angka tahunan anda dijumlahkan daripada {n} bulan rekod. Ia semakin lengkap setiap bulan.','您的全年数字由{n}个月的记录加总而成，每个月都会更完整。','உங்கள் ஆண்டு எண்கள் {n} மாதப் பதிவுகளிலிருந்து கூட்டப்பட்டவை. ஒவ்வொரு மாதமும் அவை முழுமையடையும்.'],
+ mu_due:['Next update: by {date}','Kemas kini seterusnya: sebelum {date}','下次更新：{date}之前','அடுத்த புதுப்பிப்பு: {date}-க்குள்'],
+ mu_sec:['Monthly update · {mon}','Kemas kini bulanan · {mon}','每月更新 · {mon}','மாதாந்திரப் புதுப்பிப்பு · {mon}'],
+ mq_kwh:['How much electricity did you use in {mon}?','Berapa banyak elektrik digunakan pada {mon}?','{mon}用了多少电？','{mon} மாதத்தில் எவ்வளவு மின்சாரம் பயன்படுத்தினீர்கள்?'],
+ mh_kwh:['Look for "kWh" on your bill for {mon}.','Cari "kWh" pada bil {mon}.','在{mon}的电费单上找"kWh"。','{mon} கட்டணச் சீட்டில் "kWh" என்பதைத் தேடுங்கள்.'],
+ mq_m3:['How much water did you use in {mon}?','Berapa banyak air digunakan pada {mon}?','{mon}用了多少水？','{mon} மாதத்தில் எவ்வளவு நீர் பயன்படுத்தினீர்கள்?'],
+ mq_fuel:['How many litres of fuel did you use in {mon}?','Berapa liter bahan api digunakan pada {mon}?','{mon}用了多少公升燃料？','{mon} மாதத்தில் எத்தனை லிட்டர் எரிபொருள் பயன்படுத்தினீர்கள்?'],
+ mh_fuel:['Add up your fuel receipts for company vehicles and generators. Type 0 if none.','Jumlahkan resit bahan api untuk kenderaan syarikat dan generator. Taip 0 jika tiada.','加总公司车辆和发电机的燃料收据。如无，请输入0。','நிறுவன வாகனங்கள், மின்னாக்கிகளின் எரிபொருள் ரசீதுகளைக் கூட்டுங்கள். இல்லையெனில் 0 உள்ளிடுங்கள்.'],
+ mq_waste:['How much waste was thrown away and recycled in {mon}?','Berapa banyak sisa dibuang dan dikitar semula pada {mon}?','{mon}丢弃和回收了多少废弃物？','{mon} மாதத்தில் எவ்வளவு கழிவு எறியப்பட்டது, மறுசுழற்சி செய்யப்பட்டது?'],
+ mq_don:['How much did the company donate in {mon}?','Berapa banyak syarikat menderma pada {mon}?','公司在{mon}捐了多少钱？','{mon} மாதத்தில் நிறுவனம் எவ்வளவு நன்கொடை அளித்தது?'],
+ mq_th:['How many training hours did your staff get in {mon}?','Berapa jam latihan pekerja anda pada {mon}?','员工在{mon}共接受多少小时培训？','{mon} மாதத்தில் உங்கள் ஊழியர்கள் எத்தனை மணிநேரப் பயிற்சி பெற்றனர்?'],
+ mq_left:['How many staff left in {mon}?','Berapa pekerja berhenti pada {mon}?','{mon}有多少员工离职？','{mon} மாதத்தில் எத்தனை ஊழியர்கள் விலகினர்?'],
+};
+Object.keys(W3).forEach(function(k){T[k]=W3[k];});
+var W4 = {
+ lbl_dslv:['Diesel – vehicles','Diesel – kenderaan','柴油 – 车辆','டீசல் – வாகனங்கள்'],
+ lbl_petv:['Petrol – vehicles','Petrol – kenderaan','汽油 – 车辆','பெட்ரோல் – வாகனங்கள்'],
+ lbl_dsls:['Diesel – generator or machines','Diesel – generator atau mesin','柴油 – 发电机或机器','டீசல் – மின்னாக்கி அல்லது இயந்திரங்கள்'],
+ lbl_lpgv:['LPG – vehicles','LPG – kenderaan','液化石油气 – 车辆','LPG – வாகனங்கள்'],
+ q_fuel2:['How many litres of fuel did your business use in the last 12 months?','Berapa liter bahan api digunakan dalam 12 bulan lepas?','过去12个月您的业务用了多少公升燃料？','கடந்த 12 மாதங்களில் உங்கள் வணிகம் எத்தனை லிட்டர் எரிபொருள் பயன்படுத்தியது?'],
+ h_fuel2:['Add up your fuel receipts or fleet card statements. Leave blank any fuel you don\'t use.','Jumlahkan resit bahan api atau penyata kad fleet. Biarkan kosong jika tidak guna.','加总燃料收据或车队卡账单。不使用的燃料请留空。','எரிபொருள் ரசீதுகள் அல்லது ஃப்ளீட் கார்டு அறிக்கைகளைக் கூட்டுங்கள். பயன்படுத்தாத எரிபொருளைக் காலியாக விடுங்கள்.'],
+ ghg_q:['Your carbon emissions (calculated for you)','Pelepasan karbon anda (dikira untuk anda)','您的碳排放（自动计算）','உங்கள் கார்பன் உமிழ்வு (உங்களுக்காகக் கணக்கிடப்பட்டது)'],
+ ghg_h:['Worked out from your electricity and fuel answers, using the same emission factors as the CMM SEDG GHG Calculator.','Dikira daripada jawapan elektrik dan bahan api anda, menggunakan faktor pelepasan yang sama seperti Kalkulator GHG SEDG CMM.','根据您的电力和燃料答案计算，使用与CMM SEDG温室气体计算器相同的排放系数。','உங்கள் மின்சார, எரிபொருள் பதில்களிலிருந்து, CMM SEDG GHG கணிப்பானின் அதே உமிழ்வுக் காரணிகளைப் பயன்படுத்திக் கணக்கிடப்பட்டது.'],
+ ghg_grid:['Where is your business? (for your electricity grid)','Di mana perniagaan anda? (untuk grid elektrik)','您的业务在哪里？（用于确定电网）','உங்கள் வணிகம் எங்கே உள்ளது? (மின் கட்டமைப்புக்காக)'],
+ ghg_s1:['Scope 1 (your own fuel)','Skop 1 (bahan api sendiri)','范围1（自用燃料）','வரம்பு 1 (சொந்த எரிபொருள்)'],
+ ghg_s2:['Scope 2 (electricity you buy)','Skop 2 (elektrik yang dibeli)','范围2（购买的电力）','வரம்பு 2 (வாங்கும் மின்சாரம்)'],
+ ghg_total:['Total','Jumlah','总计','மொத்தம்'],
+ ghg_missing:['Answer the electricity and fuel questions to see your figures.','Jawab soalan elektrik dan bahan api untuk lihat angka anda.','请先回答电力和燃料问题，即可看到数字。','உங்கள் எண்களைப் பார்க்க மின்சார, எரிபொருள் கேள்விகளுக்குப் பதில் அளியுங்கள்.'],
+ ghg_own:['I already have results from the CMM calculator','Saya sudah ada keputusan daripada kalkulator CMM','我已有CMM计算器的结果','என்னிடம் ஏற்கனவே CMM கணிப்பான் முடிவுகள் உள்ளன'],
+ ghg_cmm:['For CMM\'s own Excel/PDF report, use the CMM calculator','Untuk laporan Excel/PDF CMM, guna kalkulator CMM','如需CMM的Excel/PDF报告，请使用CMM计算器','CMM-இன் Excel/PDF அறிக்கைக்கு, CMM கணிப்பானைப் பயன்படுத்துங்கள்'],
+ ghg_note:['Other fuels such as LPG gas cylinders, natural gas or coal are not included here. If you use them, use the CMM calculator.','Bahan api lain seperti tong gas LPG, gas asli atau arang batu tidak dimasukkan di sini. Jika anda guna, gunakan kalkulator CMM.','此处不包括液化气瓶、天然气或煤等其他燃料。如有使用，请用CMM计算器。','LPG எரிவாயு உருளைகள், இயற்கை எரிவாயு, நிலக்கரி போன்ற பிற எரிபொருட்கள் இங்கு சேர்க்கப்படவில்லை. அவற்றைப் பயன்படுத்தினால், CMM கணிப்பானைப் பயன்படுத்துங்கள்.'],
+ rep_ghg_h:['Carbon emissions (Scope 1 and 2)','Pelepasan karbon (Skop 1 dan 2)','碳排放（范围1和2）','கார்பன் உமிழ்வு (வரம்பு 1, 2)'],
+ rep_act:['Activity','Aktiviti','活动','செயல்பாடு'],
+ rep_ef:['Emission factor','Faktor pelepasan','排放系数','உமிழ்வுக் காரணி'],
+ rep_src:['Method: activity data × emission factor. Factors as published in the CMM SEDG GHG Emissions Calculator User Guide (July 2025): fuel factors based on IPCC, grid factors from Suruhanjaya Tenaga. Indicative self-calculation, not verified.','Kaedah: data aktiviti × faktor pelepasan. Faktor seperti diterbitkan dalam Panduan Pengguna Kalkulator Pelepasan GHG SEDG CMM (Julai 2025): faktor bahan api berdasarkan IPCC, faktor grid daripada Suruhanjaya Tenaga. Kiraan kendiri indikatif, tidak disahkan.','方法：活动数据 × 排放系数。系数依据CMM SEDG温室气体排放计算器使用指南（2025年7月）：燃料系数基于IPCC，电网系数来自能源委员会（Suruhanjaya Tenaga）。仅为参考性自行计算，未经核实。','முறை: செயல்பாட்டுத் தரவு × உமிழ்வுக் காரணி. CMM SEDG GHG உமிழ்வுக் கணிப்பான் பயனர் வழிகாட்டியில் (ஜூலை 2025) வெளியிடப்பட்ட காரணிகள்: எரிபொருள் காரணிகள் IPCC அடிப்படையில், கட்டமைப்புக் காரணிகள் Suruhanjaya Tenaga-விலிருந்து. குறிப்புக்கான சுயக் கணக்கீடு, சரிபார்க்கப்படவில்லை.']
+};
+Object.keys(W4).forEach(function(k){T[k]=W4[k];});
+var W5 = {
+ bk_h:['Keep a backup of your answers','Simpan salinan sandaran jawapan anda','保留答案备份','உங்கள் பதில்களின் காப்புப் பிரதியை வைத்திருங்கள்'],
+ bk_p:['Your answers are saved only in this browser. A phone update, clearing the browser, or changing phone can wipe them, and the home-screen icon too.','Jawapan anda disimpan dalam pelayar ini sahaja. Kemas kini telefon, kosongkan pelayar, atau tukar telefon boleh memadamkannya, termasuk ikon di skrin utama.','您的答案只保存在此浏览器中。手机系统更新、清除浏览器数据或更换手机，都可能删除答案和主屏幕图标。','உங்கள் பதில்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படுகின்றன. கைபேசிப் புதுப்பிப்பு, உலாவியை அழித்தல், அல்லது கைபேசி மாற்றம் அவற்றையும் முகப்புத் திரை ஐகானையும் அழிக்கக்கூடும்.'],
+ bk_how:['After each update, tap Save backup and keep the file in Google Drive, or email or WhatsApp it to yourself. To continue on any phone or PC, open the tool link and tap Open saved file.','Selepas setiap kemas kini, tekan Simpan sandaran dan simpan fail dalam Google Drive, atau e-mel atau WhatsApp kepada diri sendiri. Untuk sambung di mana-mana telefon atau PC, buka pautan alat ini dan tekan Buka fail simpanan.','每次更新后，按“保存备份”，把文件存到Google Drive，或用电邮、WhatsApp发给自己。要在任何手机或电脑上继续，打开工具链接并按“打开已保存文件”。','ஒவ்வொரு புதுப்பிப்புக்குப் பிறகும், காப்புப் பிரதியைச் சேமி என்பதைத் தட்டி, கோப்பை Google Drive-இல் வையுங்கள், அல்லது உங்களுக்கே மின்னஞ்சல் அல்லது WhatsApp செய்யுங்கள். எந்தக் கைபேசி அல்லது கணினியிலும் தொடர, கருவியின் இணைப்பைத் திறந்து சேமித்த கோப்பைத் திற என்பதைத் தட்டுங்கள்.'],
+ bk_icon:['If the home-screen icon disappears, open the tool link again in your browser and add it back.','Jika ikon di skrin utama hilang, buka semula pautan alat ini dalam pelayar dan tambah semula.','如果主屏幕图标不见了，请在浏览器重新打开工具链接，再添加一次。','முகப்புத் திரை ஐகான் மறைந்தால், உலாவியில் கருவியின் இணைப்பை மீண்டும் திறந்து மீண்டும் சேருங்கள்.'],
+ bk_cgc:['If you share your results with CGC, CGC keeps a copy too.','Jika anda kongsi keputusan dengan CGC, CGC juga menyimpan satu salinan.','如果您与CGC分享结果，CGC也会保留一份。','உங்கள் முடிவுகளை CGC உடன் பகிர்ந்தால், CGC-யும் ஒரு பிரதியை வைத்திருக்கும்.'],
+ bk_save:['💾 Save backup','💾 Simpan sandaran','💾 保存备份','💾 காப்புப் பிரதியைச் சேமி'],
+ bk_open:['📂 Open saved file','📂 Buka fail simpanan','📂 打开已保存文件','📂 சேமித்த கோப்பைத் திற'],
+ bk_last:['Last backup: {date}','Sandaran terakhir: {date}','上次备份：{date}','கடைசிக் காப்புப் பிரதி: {date}'],
+ bk_never:['No backup saved yet','Belum ada sandaran','尚未保存备份','இன்னும் காப்புப் பிரதி சேமிக்கப்படவில்லை'],
+ bk_cont:['Continuing on a new phone or PC?','Sambung di telefon atau PC baharu?','在新手机或电脑上继续？','புதிய கைபேசி அல்லது கணினியில் தொடர்கிறீர்களா?']
+};
+Object.keys(W5).forEach(function(k){T[k]=W5[k];});
+
+
+
+/* ================= STATE ================= */
+var LANG = 0, STATE = {v:{}, na:{}, nar:{}, photos:{}, sums:{}, m:{}}, KEY = 'cgc_sedg_v4';
+var OCR = {}, HEARD = {}, ACTIVE = {}, PAGE = 'welcome';
+function tx(a){ if(typeof a==='string') return a; if(a.length>=4||LANG<2) return a[LANG]; var m=TRM[a[0]]; return m? m[LANG-2] : a[0]; }
+function t(k){var x=T[k]; return x ? tx(x) : k;}
+function tf(k,o){ var s=t(k); Object.keys(o).forEach(function(x){ s=s.split('{'+x+'}').join(o[x]); }); return s; }
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify({v:STATE.v,na:STATE.na,nar:STATE.nar,sums:STATE.sums,m:STATE.m,flow:FLOW,lang:LANG,page:PAGE})); }catch(e){} }
+function obj(x){ return (x && typeof x==='object' && !Array.isArray(x)) ? x : {}; }
+function sanitize(){
+  STATE.v=obj(STATE.v); STATE.na=obj(STATE.na); STATE.nar=obj(STATE.nar); STATE.sums=obj(STATE.sums); STATE.m=obj(STATE.m); STATE.photos=obj(STATE.photos);
+  var v=STATE.v;
+  if(v.w_grid && !GRID.hasOwnProperty(v.w_grid)) delete v.w_grid;
+  if(v.w_level && ['B','I','A'].indexOf(v.w_level)<0) delete v.w_level;
+  if(v.w_freq && ['year','month'].indexOf(v.w_freq)<0) delete v.w_freq;
+  if(v.g21!=null && !Array.isArray(v.g21)) v.g21=[];
+  Object.keys(STATE.sums).forEach(function(k){ if(!Array.isArray(STATE.sums[k])) delete STATE.sums[k]; else STATE.sums[k]=STATE.sums[k].map(Number).filter(function(n){return !isNaN(n);}); });
+  Object.keys(STATE.m).forEach(function(k){ if(!/^\d{4}-\d{2}$/.test(k)) delete STATE.m[k]; else STATE.m[k]=obj(STATE.m[k]); });
+  if([0,1,2,3].indexOf(LANG)<0) LANG=0;
+  if(typeof PAGE!=='string') PAGE='welcome';
+  if(FLOW!=='month') FLOW='full';
+}
+function restore(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){STATE.v=s.v;STATE.na=s.na;STATE.nar=s.nar;STATE.sums=s.sums;STATE.m=s.m;FLOW=s.flow;LANG=s.lang;PAGE=s.page;} }catch(e){} sanitize(); }
+function toast(m){var el=document.getElementById('toast'); el.textContent=m; el.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){el.style.display='none';},3200);}
+function num(k){var v=STATE.v[k]; if(v===''||v==null) return null; var n=parseFloat(String(v).replace(/,/g,'')); return isNaN(n)?null:n;}
+function r1(n){return Math.round(n*10)/10;}
+function fmt(n){ var x=parseFloat(n); return isNaN(x)? String(n) : x.toLocaleString('en-MY',{maximumFractionDigits:2}); }
+
+/* ================= QUESTION BANK ================= */
+function DI(c,sec,lv){ return {id:'d_'+c.replace('.','_'),sec:sec,lv:lv,kind:'disc',c:c}; }
+var ITEMS = [
+ /* Environment */
+ {id:'elec',sec:'E',lv:'B',kind:'num',q:'q_elec',h:'h_elec',k:'w_kwh',u:'kWh',sum:1,kw:['kwh'],na:'E2.1'},
+ {id:'water',sec:'E',lv:'B',kind:'num',q:'q_water',h:'h_water',k:'w_m3',u:'m³',sum:1,kw:['m3','m³','meter padu'],na:'E3.1'},
+ {id:'fuel',sec:'E',lv:'B',kind:'multi',q:'q_fuel2',h:'h_fuel2',ks:[['w_dslv','lbl_dslv','litres'],['w_petv','lbl_petv','litres'],['w_dsls','lbl_dsls','litres'],['w_lpgv','lbl_lpgv','litres']],quick0:1,w:1.5,kw:['liter','litre','ltr']},
+ {id:'ghg',sec:'E',lv:'B',kind:'ghg',q:'ghg_q',h:'ghg_h',w:1.5},
+ {id:'waste',sec:'E',lv:'B',kind:'multi',q:'q_waste',h:'h_waste',ks:[['w_wg','lbl_wg','tonnes'],['w_wd','lbl_wd','tonnes']],na:'E4.1',kw:['kg','tan','tonne']},
+ {id:'materials',sec:'E',lv:'B',kind:'text',q:'q_mat',h:'h_mat',k:'e51',na:'E5.1',kw:['kg','tan','tonne']},
+ DI('E1.3','E','I'), DI('E1.4','E','I'), DI('E2.2','E','I'), DI('E3.2','E','I'), DI('E4.2','E','I'),
+ DI('E1.5','E','A'), DI('E1.6','E','A'), DI('E1.7','E','A'), DI('E4.3','E','A'), DI('E4.4','E','A'), DI('E5.2','E','A'),
+ /* People */
+ {id:'staff',sec:'S',lv:'B',kind:'num',q:'q_staff',h:'h_staff',k:'w_emp',u:''},
+ {id:'wa',sec:'S',lv:'B',kind:'multi',q:'q_wa',ks:[['w_fem',['Female employees','Pekerja perempuan']],['w_u30',['Under 30','Bawah 30']],['w_3050',['30 to 50','30 hingga 50']],['w_o50',['Over 50','Atas 50']]],w:2},
+ {id:'minw',sec:'S',lv:'B',kind:'yesno',q:'q_minw'},
+ {id:'train',sec:'S',lv:'B',kind:'num',q:'q_train',h:'h_train',k:'w_th',u:'hours'},
+ {id:'donate',sec:'S',lv:'B',kind:'num',q:'q_donate',h:'h_donate',k:'s51',u:'RM',sum:1,kw:['rm','jumlah','total','amount'],na:'S5.1'},
+ {id:'inc0',sec:'S',lv:'B',kind:'inc',i:0},
+ {id:'inc1',sec:'S',lv:'B',kind:'inc',i:1},
+ {id:'left',sec:'S',lv:'I',kind:'num',q:'q_left',k:'w_left',u:''},
+ {id:'safety',sec:'S',lv:'I',kind:'num',q:'q_safety',h:'h_safety',k:'w_hs',u:''},
+ DI('S1.2','S','I'),
+ DI('S5.2','S','A'),
+ /* Governance */
+ {id:'dirs',sec:'G',lv:'B',kind:'num',q:'q_dirs',h:'h_dirs',k:'w_dir',u:''},
+ {id:'audit',sec:'G',lv:'B',kind:'num',q:'q_audit',h:'h_audit',k:'g31',u:'',year:1,na:'G3.1'},
+ {id:'policies',sec:'G',lv:'B',kind:'policies',q:'q_pol',h:'h_pol',w:2},
+ {id:'inc2',sec:'G',lv:'B',kind:'inc',i:2},
+ {id:'fdir',sec:'G',lv:'I',kind:'num',q:'q_fdir',k:'w_fdir',u:''},
+ {id:'abc',sec:'G',lv:'I',kind:'num',q:'q_abc',h:'h_abc',k:'w_abc',u:''},
+ {id:'inc3',sec:'G',lv:'I',kind:'inc',i:3},
+ DI('G1.2','G','I'), DI('G3.2','G','I'),
+ DI('G3.3','G','A'), DI('G4.3','G','A')
+];
+var INC = [
+ {q:'inc_child', ks:[['s11',['Number of incidents','Bilangan insiden']]]},
+ {q:'inc_injury', ks:[['s41a',['Fatalities','Kematian']],['s41b',['Injuries','Kecederaan']]]},
+ {q:'inc_corrupt', ks:[['g41',['Number of incidents','Bilangan insiden']]]},
+ {q:'inc_privacy', ks:[['g51',['Number of complaints','Bilangan aduan']]]}
+];
+var SECNAME = {E:'sec_env',S:'sec_people',G:'sec_gov'};
+var LVORDER = ['B','I','A'];
+function discOf(c){ for(var i=0;i<D.length;i++) if(D[i].c===c) return D[i]; }
+function itemById(id){ var all=ITEMS.concat(MONTHLY_ITEMS); for(var i=0;i<all.length;i++) if(all[i].id===id) return all[i]; return null; }
+function level(){ return STATE.v.w_level||'B'; }
+function itemsFor(lv){ var n=LVORDER.indexOf(lv), base=ITEMS;
+  if(freq()==='month'){ base=[]; ITEMS.forEach(function(it){ var r=MITEMS[it.id]; base=base.concat(r||it); }); }
+  return base.filter(function(it){ return LVORDER.indexOf(it.lv)<=n; }); }
+function weight(it){ return it.w || (it.kind==='inc'?0.7:1); }
+
+/* Build pages: intro, company, grouped questions (max ~3 per page, per section), results, share */
+function buildPages(){
+  var month=FLOW==='month' && freq()==='month', pre=month?'mq':'q';
+  var pages=month?[{id:'welcome',kind:'welcome'}]:[{id:'welcome',kind:'welcome'},{id:'why',kind:'why'},{id:'levels',kind:'levels'},{id:'freq',kind:'freq'},{id:'co1',kind:'form',fields:['co_name','co_ssm','co_contact','co_email','co_phone']},{id:'co2',kind:'form',fields:['co_sector','co_size','co_rev','co_state','co_year']}];
+  if(month) pages.length=1;
+  var its=itemsFor(level()), qn=0, pi=0; if(month) its=its.filter(isMonthly);
+  ['E','S','G'].forEach(function(sec){
+    var cur=[], wsum=0;
+    its.filter(function(it){return it.sec===sec;}).forEach(function(it){
+      if(cur.length && wsum+weight(it)>3){ pages.push({id:pre+(pi++),kind:'q',sec:sec,items:cur,start:qn-cur.length+1}); cur=[]; wsum=0; }
+      cur.push(it); wsum+=weight(it); qn++;
+    });
+    if(cur.length) pages.push({id:pre+(pi++),kind:'q',sec:sec,items:cur,start:qn-cur.length+1});
+  });
+  pages.push({id:'results',kind:'results'},{id:'share',kind:'share'});
+  pages.total=qn;
+  return pages;
+}
+var PAGES = [];
+function pageIdx(id){ for(var i=0;i<PAGES.length;i++) if(PAGES[i].id===id) return i; return -1; }
+/* ================= MONTHLY MODE ================= */
+var FLOW='full';
+var LOCALE=['en-MY','ms-MY','zh-CN','ta-IN'];
+function ym(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); }
+function last12(){ var out=[], d=new Date(); for(var i=1;i<=12;i++) out.push(ym(new Date(d.getFullYear(), d.getMonth()-i, 1))); return out; }
+function prevMonth(){ return last12()[0]; }
+function curMonth(){ var m=STATE.v.w_month; return (m && last12().indexOf(m)>=0)? m : prevMonth(); }
+function monthLabel(m){ var p=m.split('-'), d=new Date(+p[0], +p[1]-1, 1); try{ return d.toLocaleDateString(LOCALE[LANG],{month:'long',year:'numeric'}); }catch(e){ return m; } }
+function freq(){ return STATE.v.w_freq||'year'; }
+function getV(k){ if(k.indexOf('M:')===0){ var mo=STATE.m[curMonth()]; return mo? mo[k.slice(2)] : undefined; } return STATE.v[k]; }
+function setV(k,val){ if(k.indexOf('M:')===0){ var m=curMonth(); (STATE.m[m]=STATE.m[m]||{})[k.slice(2)]=val; } else STATE.v[k]=val; }
+function isMonthly(it){ return (it.k && it.k.indexOf('M:')===0) || (it.ks && it.ks[0][0].indexOf('M:')===0); }
+var MITEMS = {
+ elec:{id:'m_kwh',sec:'E',lv:'B',kind:'num',mq:'mq_kwh',mh:'mh_kwh',k:'M:kwh',u:'kWh',kw:['kwh'],na:'E2.1'},
+ water:{id:'m_m3',sec:'E',lv:'B',kind:'num',mq:'mq_m3',h:'h_water',k:'M:m3',u:'m³',kw:['m3','m³','meter padu'],na:'E3.1'},
+ fuel:{id:'m_fuel',sec:'E',lv:'B',kind:'multi',mq:'mq_fuel',mh:'mh_fuel',ks:[['M:dslv','lbl_dslv','litres'],['M:petv','lbl_petv','litres'],['M:dsls','lbl_dsls','litres'],['M:lpgv','lbl_lpgv','litres']],quick0:1,w:1.5,kw:['liter','litre','ltr']},
+ waste:{id:'m_waste',sec:'E',lv:'B',kind:'multi',mq:'mq_waste',h:'h_waste',ks:[['M:wg','lbl_wg','tonnes'],['M:wd','lbl_wd','tonnes']],na:'E4.1',kw:['kg','tan','tonne']},
+ donate:{id:'m_don',sec:'S',lv:'B',kind:'num',mq:'mq_don',h:'h_donate',k:'M:don',u:'RM',kw:['rm','jumlah','total','amount'],na:'S5.1'},
+ train:{id:'m_th',sec:'S',lv:'B',kind:'num',mq:'mq_th',h:'h_train',k:'M:th',u:'hours'},
+ left:{id:'m_left',sec:'S',lv:'I',kind:'num',mq:'mq_left',k:'M:left',u:''}
+};
+var MONTHLY_ITEMS=[].concat(MITEMS.elec,MITEMS.water,MITEMS.fuel,MITEMS.waste,MITEMS.donate,MITEMS.train,MITEMS.left);
+function rollup(set){
+  if(freq()!=='month') return;
+  var months=last12(), keys={kwh:'w_kwh',m3:'w_m3',wg:'w_wg',wd:'w_wd',don:'s51',th:'w_th',left:'w_left',dslv:'w_dslv',petv:'w_petv',dsls:'w_dsls',lpgv:'w_lpgv'};
+  Object.keys(keys).forEach(function(mk){ var s=null; months.forEach(function(m){ var n=parseFloat(STATE.m[m]&&STATE.m[m][mk]); if(!isNaN(n)) s=(s||0)+n; }); set(keys[mk], s!=null ? r1(s) : null); });
+}
+function monthsRecorded(){ return last12().filter(function(m){ var o=STATE.m[m]; return o && Object.keys(o).some(function(k){return o[k]!==''&&o[k]!=null;}); }); }
+function nextDue(){ var d=new Date(), due=new Date(d.getFullYear(), d.getMonth()+(d.getDate()>10?1:0), 10); try{ return due.toLocaleDateString(LOCALE[LANG],{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return due.toDateString(); } }
+function icsReminder(){
+  var d=new Date(), first=new Date(d.getFullYear(), d.getMonth()+(d.getDate()>=10?1:0), 10);
+  function p2(n){return ('0'+n).slice(-2);}
+  function ie(s){return String(s).replace(/([\\,;])/g,'\\$1');}
+  var ds=first.getFullYear()+p2(first.getMonth()+1)+p2(first.getDate()), stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  var title=ie(t('rem_title')), url=ie(location.href.split('#')[0]);
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CGC//SEDG Self-Reporting//EN','BEGIN:VEVENT','UID:sedg-monthly-'+Date.now()+'@cgc-sedg','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ds,'RRULE:FREQ=MONTHLY;BYMONTHDAY=10','SUMMARY:'+title,'DESCRIPTION:'+url,'BEGIN:VALARM','TRIGGER:PT9H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var blob=new Blob([ics],{type:'text/calendar'}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='SEDG_monthly_reminder.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},1000);
+  toast(t('rem_done'));
+}
+function pageFreq(){
+  var f=freq();
+  var h='<h1>'+esc(t('fq_h'))+'</h1>'+
+   '<button class="lvcard'+(f==='year'?' on':'')+'" data-freq="year"><span class="lvtop"><span class="radio">'+(f==='year'?'●':'○')+'</span><b>📅 '+esc(t('fq_year_t'))+'</b></span><span class="lvd">'+esc(t('fq_year_d'))+'</span></button>'+
+   '<button class="lvcard'+(f==='month'?' on':'')+'" data-freq="month"><span class="lvtop"><span class="radio">'+(f==='month'?'●':'○')+'</span><b>🔁 '+esc(t('fq_month_t'))+'</b> <span class="pill lv-B">'+esc(t('fq_month_tag'))+'</span></span><span class="lvd">'+esc(t('fq_month_d'))+'</span></button>';
+  if(f==='month') h+='<p class="tiny">'+esc(t('fq_month_how'))+'</p><p><button class="btn ghost small" id="btnRem">'+esc(t('rem_btn'))+'</button></p>';
+  return h+'<p class="tiny">'+esc(t('fq_note'))+'</p>';
+}
+function monthCard(){
+  var rec=monthsRecorded(), cm=curMonth();
+  var opts=last12().map(function(m){ return '<option value="'+m+'"'+(m===cm?' selected':'')+'>'+(rec.indexOf(m)>=0?'✓ ':'')+esc(monthLabel(m))+'</option>'; }).join('');
+  return '<div class="card upcard"><h3>🔁 '+esc(t('mu_h'))+'</h3><p>'+esc(t('mu_p'))+'</p><label for="mSel">'+esc(t('mu_pick'))+'</label><select id="mSel">'+opts+'</select>'+
+    '<p class="tiny" style="margin-top:8px">'+esc(tf('mu_count',{n:rec.length}))+' · '+esc(tf('mu_due',{date:nextDue()}))+'</p>'+
+    '<button class="btn wide" data-mstart="1">'+esc(tf('mu_start',{mon:monthLabel(cm)}))+' ›</button>'+
+    '<p style="margin:10px 0 0"><button class="btn ghost small" data-review="1">'+esc(t('mu_review'))+'</button></p></div>';
+}
+function monthResultsCard(){
+  var n=monthsRecorded().length;
+  return '<div class="card"><h3>🔁 '+esc(t('mu_h'))+'</h3><p><b>'+esc(tf('mu_count',{n:n}))+'</b></p><p class="tiny">'+esc(tf('mu_basis',{n:n}))+'</p><p class="tiny">'+esc(tf('mu_due',{date:nextDue()}))+'</p><button class="btn ghost small" id="btnRem">'+esc(t('rem_btn'))+'</button></div>';
+}
+/* ================= CARBON (Scope 1 + 2) =================
+   Same method and factors as the CMM SEDG GHG Emissions Calculator (User Guide, July 2025):
+   GHG = activity data x emission factor. Fuel factors are tCO2e per litre (IPCC-based);
+   grid factors are tCO2e per MWh (Suruhanjaya Tenaga data). Stored here as kg per unit. */
+var FUELS=[['w_dslv','lbl_dslv',2.909,'Diesel (mobile)'],['w_petv','lbl_petv',2.288,'Petrol (mobile)'],['w_dsls','lbl_dsls',2.95,'Diesel (stationary)'],['w_lpgv','lbl_lpgv',1.473,'LPG (mobile)']];
+var GRID={P:[['Peninsular Malaysia (TNB)','Semenanjung Malaysia (TNB)','马来西亚半岛（TNB）','தீபகற்ப மலேசியா (TNB)'],0.774],
+          SB:[['Sabah (SESB)','Sabah (SESB)','沙巴（SESB）','சபா (SESB)'],0.525],
+          SW:[['Sarawak (SEB)','Sarawak (SEB)','砂拉越（SEB）','சரவாக் (SEB)'],0.199],
+          K:[['Kulim Hi-Tech Park (NUR Power)','Taman Teknologi Tinggi Kulim (NUR Power)','居林高科技园（NUR Power）','கூலிம் உயர்தொழில்நுட்பப் பூங்கா (NUR Power)'],0.540]};
+function r2(n){return Math.round(n*100)/100;}
+function ghgCalc(){
+  var s1=null, rows=[];
+  FUELS.forEach(function(f){ var n=num(f[0]); if(n!=null){ var e=n*f[2]/1000; s1=(s1||0)+e; rows.push({k:f[0],lbl:f[1],en:f[3],amt:n,unit:'L',ef:f[2],t:e}); } });
+  var g=GRID[STATE.v.w_grid||'P'], kwh=num('w_kwh'), s2=null;
+  if(kwh!=null){ s2=kwh*g[1]/1000; }
+  return {s1:s1,s2:s2,rows:rows,grid:g,kwh:kwh};
+}
+function ghgSync(set){
+  var v=STATE.v, gc=ghgCalc();
+  var used=gc.rows.filter(function(r){return r.amt>0;});
+  set('e21f', gc.rows.length ? (used.length ? used.map(function(r){return r.en+' '+fmt(r.amt)+' L';}).join('; ') : 'No fuel used') : null);
+  if(!v.w_ghg_own){ set('e11', gc.s1!=null ? r2(gc.s1) : null); set('e12', gc.s2!=null ? r2(gc.s2) : null); }
+}
+function ghgCardBody(it){
+  var v=STATE.v, gc=ghgCalc(), own=!!v.w_ghg_own, h='<p><button class="linkbtn" data-side="learn">'+esc(t('ln_link'))+'</button></p>';
+  h+='<div class="field"><label for="in_w_grid">'+esc(t('ghg_grid'))+'</label><select id="in_w_grid" data-k="w_grid">'+Object.keys(GRID).map(function(k){return '<option value="'+k+'"'+((v.w_grid||'P')===k?' selected':'')+'>'+esc(tx(GRID[k][0]))+'</option>';}).join('')+'</select></div>';
+  if(own){
+    h+='<div class="mgrid">'+numInput(it,'e11',t('lbl_s1'),'tCO2e')+numInput(it,'e12',t('lbl_s2'),'tCO2e')+'</div>';
+  } else {
+    h+='<div id="ghgLive">'+ghgResultHTML()+'</div>';
+  }
+  h+='<label class="chk na"><input type="checkbox" data-ghgown="1"'+(own?' checked':'')+'> '+esc(t('ghg_own'))+'</label>';
+  h+='<p class="tiny">'+esc(t('ghg_note'))+'</p><p><a class="btn ghost small" href="https://www.capitalmarketsmalaysia.com/sedg-ghg-calculator/" target="_blank" rel="noopener">'+esc(t('ghg_cmm'))+' ↗</a></p>';
+  return h;
+}
+function ghgResultHTML(){
+  var gc=ghgCalc();
+  if(gc.s1==null && gc.s2==null) return '<p class="status warnt">'+esc(t('ghg_missing'))+'</p>';
+  var tot=(gc.s1||0)+(gc.s2||0);
+  return '<div class="ghgbox"><div class="ghgrow"><span>'+esc(t('ghg_s1'))+'</span><b>'+(gc.s1==null?'–':fmt(r2(gc.s1))+' tCO2e')+'</b></div>'+
+       '<div class="ghgrow"><span>'+esc(t('ghg_s2'))+'</span><b>'+(gc.s2==null?'–':fmt(r2(gc.s2))+' tCO2e')+'</b></div>'+
+       '<div class="ghgrow tot"><span>'+esc(t('ghg_total'))+'</span><b>'+fmt(r2(tot))+' tCO2e</b></div></div>';
+}
+function ghgReportHTML(){
+  var v=STATE.v, gc=ghgCalc(), own=!!v.w_ghg_own;
+  if(!own && gc.s1==null && gc.s2==null) return '';
+  var h='<div class="card"><h3>'+esc(t('rep_ghg_h'))+'</h3><table class="rep"><tr><th>'+esc(t('rep_act'))+'</th><th>'+esc(tx(['Amount','Jumlah']))+'</th><th>'+esc(t('rep_ef'))+'</th><th>tCO2e</th></tr>';
+  if(own){
+    h+='<tr><td>'+esc(t('lbl_s1'))+'</td><td colspan="2">'+esc(t('ghg_own'))+'</td><td>'+esc(v.e11||'–')+'</td></tr><tr><td>'+esc(t('lbl_s2'))+'</td><td colspan="2">'+esc(t('ghg_own'))+'</td><td>'+esc(v.e12||'–')+'</td></tr>';
+  } else {
+    gc.rows.forEach(function(r){ h+='<tr><td>'+esc(t(r.lbl))+'</td><td>'+fmt(r.amt)+' L</td><td>'+r.ef+' kg/L</td><td>'+fmt(r2(r.t))+'</td></tr>'; });
+    h+='<tr><th colspan="3">'+esc(t('ghg_s1'))+'</th><th>'+(gc.s1==null?'–':fmt(r2(gc.s1)))+'</th></tr>';
+    if(gc.kwh!=null) h+='<tr><td>'+esc(tx(['Electricity used','Elektrik digunakan']))+' · '+esc(tx(gc.grid[0]))+'</td><td>'+fmt(gc.kwh)+' kWh</td><td>'+gc.grid[1]+' kg/kWh</td><td>'+fmt(r2(gc.s2))+'</td></tr>';
+    h+='<tr><th colspan="3">'+esc(t('ghg_s2'))+'</th><th>'+(gc.s2==null?'–':fmt(r2(gc.s2)))+'</th></tr>';
+    h+='<tr><th colspan="3">'+esc(t('ghg_total'))+'</th><th>'+fmt(r2((gc.s1||0)+(gc.s2||0)))+'</th></tr>';
+  }
+  return h+'</table><p class="tiny" style="margin-top:8px">'+esc(t('rep_src'))+'</p></div>';
+}
+/* ================= NUMBER PARSER (EN + BM speech) ================= */
+var UNITW = {zero:0,kosong:0,one:1,satu:1,two:2,dua:2,three:3,tiga:3,four:4,empat:4,five:5,lima:5,six:6,enam:6,seven:7,tujuh:7,eight:8,lapan:8,nine:9,sembilan:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,sepuluh:10,sebelas:11,seratus:100};
+function parseNum(str){
+  if(str==null) return null;
+  var s=String(str).toLowerCase().replace(/rm/g,' ').replace(/(\d),(\d)/g,'$1$2').replace(/[^a-z0-9.\s-]/g,' ');
+  var toks=s.split(/[\s-]+/).filter(Boolean), total=0, cur=0, last=0, found=false;
+  for(var i=0;i<toks.length;i++){
+    var w=toks[i], m=w.match(/^(\d+(?:\.\d+)?)(k|m)?$/);
+    if(m){ var n=parseFloat(m[1]); if(m[2]==='k'){ total+=n*1000; cur=0; } else if(m[2]==='m'){ total+=n*1e6; cur=0; } else { cur+=n; last=n; } found=true; continue; }
+    if(UNITW.hasOwnProperty(w)){ cur+=UNITW[w]; last=UNITW[w]; found=true; continue; }
+    if(w==='belas'){ cur+=10; found=true; continue; }
+    if(w==='puluh'){ cur=cur-last+last*10; last=last*10; found=true; continue; }
+    if(w==='ratus'||w==='hundred'){ cur=(cur||1)*100; last=0; found=true; continue; }
+    if(w==='ribu'||w==='thousand'||w==='seribu'){ total+=(w==='seribu'?1:(cur||1))*1000; cur=0; last=0; found=true; continue; }
+    if(w==='juta'||w==='million'||w==='sejuta'){ total+=(w==='sejuta'?1:(cur||1))*1e6; cur=0; last=0; found=true; continue; }
+  }
+  return found ? r1(total+cur) : null;
+}
+
+/* ================= DERIVED / SYNC ================= */
+function derive(){
+  var emp=num('s22n');
+  var th=num('s21h'); STATE.v.s21 = (th!=null && emp) ? String(r1(th/emp)) : '';
+  var lf=num('s22l'); STATE.v.s22 = (lf!=null && emp) ? String(r1(lf/emp*100)) : '';
+  var hs=num('s42n'); STATE.v.s42 = (hs!=null && emp) ? String(r1(hs/emp*100)) : '';
+  var ab=num('g42n'); STATE.v.g42 = (ab!=null && emp) ? String(r1(ab/emp*100)) : '';
+  ['s21','s22','s42','g42'].forEach(function(k){var el=document.getElementById('fld_'+k); if(el) el.value=STATE.v[k];});
+}
+function sync(){
+  var v=STATE.v; if(!v.w_auto || typeof v.w_auto!=='object' || Array.isArray(v.w_auto)) v.w_auto={};
+  var A=v.w_auto;
+  function set(k,x){ if(x!==null && x!==undefined && x!=='' && !(typeof x==='number' && isNaN(x))){ v[k]=String(x); A[k]=1; } else if(A[k]){ v[k]=''; delete A[k]; } }
+  rollup(set);
+  var emp=num('w_emp'), fem=num('w_fem'), a=num('w_u30'), b=num('w_3050'), c=num('w_o50'), mw=num('w_minw');
+  var dir=num('w_dir'), fd=num('w_fdir'), wg=num('w_wg'), wd=num('w_wd'), m3=num('w_m3');
+  function pct(x,base){ return (base && x!=null) ? r1(x/base*100) : null; }
+  set('e21e',num('w_kwh'));
+  set('e31p', m3!=null ? r1(m3*1000) : null);
+  set('s22n',emp);
+  set('s31f',pct(fem,emp)); set('s31m',(emp && fem!=null) ? r1((emp-fem)/emp*100) : null);
+  set('s31a',pct(a,emp)); set('s31b',pct(b,emp)); set('s31c',pct(c,emp));
+  set('s23', v.w_minw_yes==='yes' ? 100 : (v.w_minw_yes==='no' ? pct(mw,emp) : null));
+  set('s22l',num('w_left')); set('s21h',num('w_th')); set('s42n',num('w_hs')); set('g42n',num('w_abc'));
+  set('g11',dir); set('s32f',pct(fd,dir));
+  set('e41g',wg); set('e41d',wd); set('e41x',(wg!=null && wd!=null) ? r1(Math.max(wg-wd,0)) : null);
+  ghgSync(set);
+  derive();
+}
+
+/* ================= PHOTO READING (on-device OCR) ================= */
+var TESS_URL='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+function loadTess(){
+  if(window.Tesseract) return Promise.resolve();
+  if(loadTess.p) return loadTess.p;
+  loadTess.p=new Promise(function(res,rej){ var s=document.createElement('script'); s.src=TESS_URL; s.onload=res; s.onerror=function(){loadTess.p=null; rej(new Error('load'));}; document.head.appendChild(s); });
+  return loadTess.p;
+}
+function candidates(text, kw){
+  var out={};
+  String(text||'').split(/\n/).forEach(function(line){
+    var l=line.toLowerCase(), bonus=(kw||[]).some(function(w){return l.indexOf(w)>=0;})?10:0;
+    var re=/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g, m;
+    while((m=re.exec(line))){ var s=m[0].replace(/,/g,''), n=parseFloat(s); if(!(n>0) || s.replace('.','').length>8) continue; var key=String(n); out[key]=Math.max(out[key]||0, bonus+(s.length>=2?1:0)); }
+  });
+  return Object.keys(out).sort(function(a,b){return out[b]-out[a] || parseFloat(b)-parseFloat(a);}).slice(0,8);
+}
+function shrink(file, cb){
+  var r=new FileReader(); r.onload=function(){ var img=new Image(); img.onload=function(){ var m=1400, w=img.width, h=img.height, sc=Math.min(1,m/Math.max(w,h));
+    var c=document.createElement('canvas'); c.width=Math.round(w*sc); c.height=Math.round(h*sc); c.getContext('2d').drawImage(img,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.8)); }; img.src=r.result; }; r.readAsDataURL(file);
+}
+/* ================= FIELD HTML ================= */
+function fieldHTML(f, prefix){
+  var id=(prefix||'fld_')+f.k, v=STATE.v[f.k]; if(v==null) v='';
+  var u=f.u?' <span class="u">('+esc(f.u)+')</span>':'';
+  var lab='<label for="'+id+'">'+esc(tx(f.l))+u+'</label>';
+  if(f.ty==='area') return '<div class="field">'+lab+'<textarea id="'+id+'" data-k="'+f.k+'">'+esc(v)+'</textarea></div>';
+  if(f.ty==='sel'){
+    var o='<option value=""></option>'+f.opts.map(function(op){return '<option value="'+esc(op[0])+'"'+(v===op[0]?' selected':'')+'>'+esc(tx(op))+'</option>';}).join('');
+    return '<div class="field">'+lab+'<select id="'+id+'" data-k="'+f.k+'">'+o+'</select></div>';
+  }
+  if(f.ty==='chk'){
+    var cur=Array.isArray(v)?v:[];
+    return '<div class="field"><label>'+esc(tx(f.l))+'</label>'+f.opts.map(function(op){
+      return '<label class="chk"><input type="checkbox" data-chk="'+f.k+'" value="'+esc(op[0])+'"'+(cur.indexOf(op[0])>=0?' checked':'')+'> '+esc(tx(op))+'</label>';}).join('')+'</div>';
+  }
+  var type=(f.ty==='num'||f.ty==='pct'||f.ty==='year')?'number':(f.ty==='email'?'email':(f.ty==='tel'?'tel':'text'));
+  var extra=f.ty==='pct'?' min="0" max="100" step="0.1"':(f.ty==='year'?' min="1990" max="2100" step="1"':(f.ty==='num'?' min="0" step="any" inputmode="decimal"':''));
+  return '<div class="field">'+lab+'<input type="'+type+'" id="'+id+'" data-k="'+f.k+'" value="'+esc(v)+'"'+extra+(f.ro?' readonly':'')+'></div>';
+}
+function coField(k){ for(var i=0;i<COMPANY.length;i++) if(COMPANY[i].k===k) return COMPANY[i]; }
+
+/* ================= DISCLOSURE LIST (full) ================= */
+function isDone(d){
+  if(STATE.na[d.c]) return (STATE.nar[d.c]||'').trim()!=='';
+  return d.f.some(function(f){var v=STATE.v[f.k]; if(f.ro) return false; return Array.isArray(v)? v.length>0 : (v!==undefined && v!==null && String(v).trim()!=='');});
+}
+function renderDisc(){
+  var ob=document.getElementById('onlyBasic'); if(!ob) return;
+  var onlyB=ob.checked, html='', lastP='', lastT='';
+  D.forEach(function(d){
+    if(onlyB && d.lv!=='B') return;
+    if(d.p!==lastP){ html+='<div class="pillar '+d.p+'"><h2 style="margin:0">'+esc(t(d.p))+'</h2></div>'; lastP=d.p; lastT=''; }
+    if(d.t!==lastT){ html+='<h3 style="margin:14px 0 6px" class="muted">'+esc(tx(TOPICS[d.t]))+'</h3>'; lastT=d.t; }
+    var done=isDone(d), na=!!STATE.na[d.c];
+    var zb=d.zero?'<button class="btn ghost small" data-zero="'+d.c+'">'+esc(t('zero'))+'</button>':'';
+    html+='<details class="disc" id="dd_'+d.c.replace('.','_')+'"><summary><span class="dot '+(na&&done?'na':(done?'done':''))+'"></span><span style="flex:1"><span class="code">SEDG-'+d.c+'</span> <span class="pill lv-'+d.lv+'">'+esc(t('L'+({B:1,I:2,A:3})[d.lv]))+'</span><br>'+esc(tx(d.q))+'</span></summary>'+
+      '<div class="dbody"><div class="guide">'+esc(tx(d.g))+'</div>'+(na?'':d.f.map(function(f){return fieldHTML(f);}).join(''))+
+      '<div class="na-row">'+zb+'<label class="chk" style="margin:0"><input type="checkbox" data-na="'+d.c+'"'+(na?' checked':'')+'> '+esc(t('na'))+'</label>'+
+      (na?'<input type="text" placeholder="'+esc(t('na_reason'))+'" data-nar="'+d.c+'" value="'+esc(STATE.nar[d.c]||'')+'">':'')+'</div></div></details>';
+  });
+  var openIds=[].slice.call(document.querySelectorAll('details.disc[open]')).map(function(x){return x.id;});
+  document.getElementById('discList').innerHTML=html;
+  openIds.forEach(function(id){var el=document.getElementById(id); if(el) el.open=true;});
+}
+function refreshDots(){
+  D.forEach(function(d){var el=document.getElementById('dd_'+d.c.replace('.','_')); if(!el) return; var dot=el.querySelector('.dot'); var done=isDone(d); dot.className='dot '+(STATE.na[d.c]&&done?'na':(done?'done':''));});
+}
+
+/* ================= SCORING / RESULTS / REPORT ================= */
+function scores(){
+  var out={all:[0,0],E:[0,0],S:[0,0],G:[0,0],lv:{B:[0,0],I:[0,0],A:[0,0]}};
+  D.forEach(function(d){var ok=isDone(d)?1:0; out.all[0]+=ok; out.all[1]++; out[d.p][0]+=ok; out[d.p][1]++; out.lv[d.lv][0]+=ok; out.lv[d.lv][1]++;});
+  var L=0; if(out.lv.B[0]===out.lv.B[1]){L=1; if(out.lv.I[0]===out.lv.I[1]){L=2; if(out.lv.A[0]===out.lv.A[1]) L=3;}}
+  out.level=L; function pc(a){return Math.round(a[0]/a[1]*100);}
+  out.pct={all:pc(out.all),E:pc(out.E),S:pc(out.S),G:pc(out.G)};
+  out.gaps=D.filter(function(d){return !isDone(d);}).sort(function(a,b){return 'BIA'.indexOf(a.lv)-'BIA'.indexOf(b.lv);});
+  return out;
+}
+function renderResults(){
+  var s=scores();
+  document.getElementById('scores').innerHTML=['all','E','S','G'].map(function(k){
+    var a=k==='all'?s.all:s[k];
+    return '<div class="score '+k+'"><div class="n">'+s.pct[k]+'%</div><div class="l">'+esc(k==='all'?t('overall'):t(k))+'</div><div style="font-size:12px">'+a[0]+' / '+a[1]+'</div><div class="bar"><span style="width:'+s.pct[k]+'%"></span></div></div>';
+  }).join('');
+  document.getElementById('matBar').innerHTML=[0,1,2,3].map(function(i){return '<div class="'+(i===s.level?'on':'')+'">'+esc(t('L'+i))+'</div>';}).join('');
+  document.getElementById('matText').textContent=t('mat'+s.level);
+  var g=s.gaps.filter(function(d){return d.lv==='B';}); if(!g.length) g=s.gaps;
+  document.getElementById('gapList').innerHTML = s.gaps.length ? g.slice(0,6).map(function(d){
+    return '<div class="gap"><span class="pill lv-'+d.lv+'">'+esc(t('L'+({B:1,I:2,A:3})[d.lv]))+'</span><span>'+esc(tx(d.q))+'</span></div>';}).join('') + (s.gaps.length>6?'<p class="muted" style="margin:8px 0 0">+ '+(s.gaps.length-Math.min(6,g.length))+'</p>':'') : '<div class="ok">'+esc(t('no_gaps'))+'</div>';
+  var nx=[], miss=function(c){return s.gaps.some(function(d){return d.c===c;});};
+  if(miss('E1.1')||miss('E1.2')) nx.push('nx_ghg');
+  if(miss('G2.1')) nx.push('nx_pol');
+  if(miss('E2.1')||miss('E3.1')) nx.push('nx_rec');
+  if(miss('S2.1')||miss('S4.2')||miss('G4.2')) nx.push('nx_train');
+  nx.push('nx_share','nx_cgc');
+  document.getElementById('nextList').innerHTML=nx.map(function(k){return '<li>'+esc(t(k))+'</li>';}).join('');
+}
+function ansText(d){
+  if(STATE.na[d.c]) return t('na')+': '+(STATE.nar[d.c]||'');
+  var parts=[]; d.f.forEach(function(f){var v=STATE.v[f.k]; if(v==null||v===''||(Array.isArray(v)&&!v.length)) return;
+    if(Array.isArray(v)) v=v.map(function(x){var o=f.opts.filter(function(op){return op[0]===x;})[0]; return o?tx(o):x;}).join(', ');
+    parts.push(tx(f.l)+': '+v+(f.u?' '+f.u:''));});
+  return parts.join('; ');
+}
+function renderReport(){
+  var s=scores(), v=STATE.v;
+  var head='<div class="card"><table class="rep"><tr><th>'+esc(t('rep_company'))+'</th><td>'+esc(v.co_name||'')+(v.co_ssm?' ('+esc(v.co_ssm)+')':'')+'</td></tr>'+
+    '<tr><th>'+esc(t('rep_year'))+'</th><td>'+esc(v.co_year||'')+'</td></tr>'+
+    '<tr><th>'+esc(t('overall'))+'</th><td>'+s.pct.all+'% · '+esc(t('E'))+' '+s.pct.E+'% · '+esc(t('S'))+' '+s.pct.S+'% · '+esc(t('G'))+' '+s.pct.G+'%</td></tr>'+
+    '<tr><th>'+esc(t('h_maturity'))+'</th><td>'+esc(t('L'+s.level))+'</td></tr>'+
+    '<tr><th>'+esc(t('rep_gen'))+'</th><td>'+new Date().toLocaleDateString('en-MY')+' · v'+CONFIG.VERSION+'</td></tr></table></div>';
+  var rows=D.map(function(d){var a=ansText(d); return '<tr><td><b>'+d.c+'</b></td><td>'+esc(tx(d.q))+'</td><td>'+esc(t('L'+({B:1,I:2,A:3})[d.lv]))+'</td><td>'+(a?esc(a):'<span class="muted">'+esc(t('rep_blank'))+'</span>')+'</td></tr>';}).join('');
+  document.getElementById('reportBody').innerHTML=head+ghgReportHTML()+'<div class="card"><table class="rep"><tr><th>'+esc(t('rep_code'))+'</th><th>'+esc(t('rep_disc'))+'</th><th>'+esc(t('rep_level'))+'</th><th>'+esc(t('rep_ans'))+'</th></tr>'+rows+'</table></div><p class="muted" style="font-size:12px">'+esc(t('foot1'))+' '+esc(t('foot2'))+'</p>';
+}
+
+/* ================= FILES / SUBMIT ================= */
+function download(name, obj){
+  var blob=new Blob([JSON.stringify(obj,null,1)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},1000);
+}
+function slug(){return (STATE.v.co_name||'company').replace(/[^A-Za-z0-9]+/g,'_').slice(0,40);}
+function today(){return new Date().toISOString().slice(0,10);}
+function saveWork(){
+  STATE.v.w_lastbk=new Date().toISOString(); persist();
+  var obj={type:'cgc-sedg-work',version:CONFIG.VERSION,saved_at:STATE.v.w_lastbk,v:STATE.v,na:STATE.na,nar:STATE.nar,sums:STATE.sums,m:STATE.m};
+  var name='SEDG_backup_'+slug()+'_'+today()+'.json', text=JSON.stringify(obj);
+  try{ var f=new File([text],name,{type:'application/json'}); if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f],title:name}).catch(function(){ download(name,obj); }); toast(t('saved')); renderPage(true); return; } }catch(e){}
+  download(name,obj); toast(t('saved')); renderPage(true);
+}
+function loadWork(file){
+  var r=new FileReader(); r.onload=function(){ try{ var o=JSON.parse(r.result); if(!o || typeof o.v!=='object') throw 0; STATE.v=o.v; STATE.na=o.na; STATE.nar=o.nar; STATE.sums=o.sums; STATE.m=o.m; STATE.photos={}; sanitize(); sync(); persist(); show(freq()==='month'&&STATE.v.w_setup?'welcome':'results'); toast(t('loaded')); }catch(e){ toast(t('badfile')); } }; r.readAsText(file);
+}
+function submit(){
+  var v=STATE.v, msg=document.getElementById('shareMsg');
+  if(!(v.co_name||'').trim() || !(v.co_email||'').trim()){ msg.innerHTML='<div class="warn">'+esc(t('need_company'))+'</div>'; return; }
+  var s=scores(), company={}; COMPANY.forEach(function(f){company[f.k.replace('co_','')]=v[f.k]||'';});
+  var answers={}; D.forEach(function(d){ var a={}; d.f.forEach(function(f){ if(v[f.k]!=null && v[f.k]!=='') a[f.k]=v[f.k]; }); answers[d.c]={level:d.lv, answered:isDone(d), not_applicable:!!STATE.na[d.c], reason:STATE.nar[d.c]||'', values:a}; });
+  var sub={type:'cgc-sedg-submission', version:CONFIG.VERSION, submitted_at:new Date().toISOString(), language:['EN','BM','ZH','TA'][LANG],
+    consent:{notice:'PDPA 2010 notice v'+CONFIG.VERSION, agree_share:true, authorised:true, contact_ok:document.getElementById('c3').checked, name:document.getElementById('sigName').value.trim(), designation:document.getElementById('sigRole').value.trim()},
+    company:company,
+    summary:{overall_pct:s.pct.all, environmental_pct:s.pct.E, social_pct:s.pct.S, governance_pct:s.pct.G, level:['Getting started','Basic','Intermediate','Advanced'][s.level], basic_done:s.lv.B[0]+'/'+s.lv.B[1], intermediate_done:s.lv.I[0]+'/'+s.lv.I[1], advanced_done:s.lv.A[0]+'/'+s.lv.A[1], gaps:s.gaps.map(function(d){return d.c;})},
+    answers:answers, reporting:{frequency:freq()==='month'?'monthly':'one-off (last 12 months)', months_recorded:monthsRecorded(), monthly:STATE.m}};
+  var fname='SEDG_submission_'+slug()+'_'+today()+'.json';
+  if(CONFIG.SUBMIT_ENDPOINT){
+    var btn=document.getElementById('btnSubmit'); btn.disabled=true;
+    fetch(CONFIG.SUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sub)})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); msg.innerHTML='<div class="ok">'+esc(t('sub_api'))+'</div>'; })
+      .catch(function(){ download(fname, sub); msg.innerHTML='<div class="warn">'+esc(t('sub_fail'))+'</div>'; })
+      .then(function(){ btn.disabled=false; });
+    return;
+  }
+  download(fname, sub);
+  if(CONFIG.SUBMIT_EMAIL){
+    var body='Company: '+v.co_name+'\nSSM: '+(v.co_ssm||'')+'\nOverall: '+s.pct.all+'% (E '+s.pct.E+'%, S '+s.pct.S+'%, G '+s.pct.G+'%)\nLevel: '+sub.summary.level+'\n\nPlease find attached: '+fname;
+    location.href='mailto:'+CONFIG.SUBMIT_EMAIL+'?subject='+encodeURIComponent('SEDG self-report: '+v.co_name)+'&body='+encodeURIComponent(body);
+    msg.innerHTML='<div class="ok">'+esc(t('sub_done_mail'))+'</div>';
+  } else msg.innerHTML='<div class="ok">'+esc(t('sub_done_file'))+'</div>';
+}
+
+/* ================= PHOTO + VOICE ================= */
+function readPhoto(id, src){
+  var it=itemById(id); OCR[id]={status:'reading',nums:[]}; renderPage(true);
+  loadTess().then(function(){ return window.Tesseract.recognize(src,'eng'); })
+   .then(function(res){ var n=candidates(res.data.text, it.kw); OCR[id]={status:n.length?'done':'none',nums:n}; renderPage(true); })
+   .catch(function(){ OCR[id]={status:'fail',nums:[]}; renderPage(true); });
+}
+var SPEECH_LANG=['en-MY','ms-MY','zh-CN','ta-IN'];
+function keysOf(it){
+  if(it.kind==='num'||it.kind==='text') return [it.k];
+  if(it.kind==='multi') return it.ks.map(function(x){return x[0];});
+  if(it.kind==='disc') return discOf(it.c).f.filter(function(f){return !f.ro && f.ty!=='chk';}).map(function(f){return f.k;});
+  return [];
+}
+function isTextKey(it,k){
+  if(it.kind==='text') return true;
+  if(it.kind==='disc'){ var f=discOf(it.c).f.filter(function(x){return x.k===k;})[0]; return f && (f.ty==='area'||f.ty==='text'); }
+  return false;
+}
+function target(it){ var ks=keysOf(it); if(ACTIVE[it.id] && ks.indexOf(ACTIVE[it.id])>=0) return ACTIVE[it.id]; for(var i=0;i<ks.length;i++) if(!getV(ks[i])) return ks[i]; return ks[0]; }
+function setVal(it, key, n, add){
+  if(it.sum && add){ (STATE.sums[key]=STATE.sums[key]||[]).push(n); setV(key,String(r1(STATE.sums[key].reduce(function(a,b){return a+b;},0)))); }
+  else { if(it.sum) STATE.sums[key]=[]; setV(key,String(n)); }
+}
+function listen(id){
+  var it=itemById(id), key=target(it), isText=isTextKey(it,key);
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast(t('no_speech')); var el=document.getElementById('in_'+key); if(el) el.focus(); return; }
+  var r=new SR(); r.lang=SPEECH_LANG[LANG]; r.interimResults=false; r.maxAlternatives=1;
+  HEARD[id]={status:'listening',key:key}; renderPage(true);
+  r.onresult=function(e){
+    var said=e.results[0][0].transcript;
+    if(isText){ var cur=(STATE.v[key]||'').trim(); STATE.v[key]=cur?cur+', '+said:said; HEARD[id]={status:'ok',text:said,key:key}; }
+    else { var n=parseNum(said); if(n==null) HEARD[id]={status:'fail',text:said,key:key}; else { setVal(it,key,n,false); HEARD[id]={status:'ok',text:said,num:n,key:key}; } }
+    sync(); persist(); renderPage(true);
+  };
+  r.onerror=function(){ HEARD[id]={status:'fail',text:'',key:key}; renderPage(true); };
+  r.onend=function(){ if(HEARD[id] && HEARD[id].status==='listening'){ HEARD[id]={status:'fail',text:'',key:key}; renderPage(true); } };
+  try{ r.start(); }catch(e){ HEARD[id]={status:'fail',text:'',key:key}; renderPage(true); }
+}
+
+/* ================= QUESTION CARDS ================= */
+function tools(it){
+  return '<div class="tools"><label class="tool main">📷 '+esc(t('m_photo'))+'<input type="file" accept="image/*" class="hide" data-snap="'+it.id+'"></label>'+
+    '<button class="tool'+(HEARD[it.id]&&HEARD[it.id].status==='listening'?' live':'')+'" data-say="'+it.id+'">🎤 '+esc(t('m_say'))+'</button>'+
+    '<button class="tool" data-typ="'+it.id+'">⌨️ '+esc(t('m_type'))+'</button></div>';
+}
+function status(it){
+  var o=OCR[it.id], hd=HEARD[it.id], ph=STATE.photos[it.id]||[], h='';
+  if(ph.length) h+='<div class="thumbs">'+ph.map(function(src,i){return '<img src="'+src+'" data-view="'+it.id+':'+i+'" alt="">';}).join('')+'</div><p class="tiny">🔒 '+esc(t('ph_priv'))+'</p>';
+  if(o){
+    if(o.status==='reading') h+='<p class="status">⏳ '+esc(t('ph_reading'))+'</p>';
+    else if(o.status==='done') h+='<p class="status">'+esc(t('ph_pick'))+'</p><div class="chips">'+o.nums.map(function(n){return '<button class="chip" data-chip="'+it.id+':'+n+'">'+fmt(n)+'</button>';}).join('')+'</div>';
+    else h+='<p class="status warnt">'+esc(t(o.status==='none'?'ph_none':'ph_fail'))+'</p>';
+  }
+  if(hd){
+    if(hd.status==='listening') h+='<p class="status">🎤 '+esc(t('say_listen'))+'</p><p class="tiny">'+esc(t('say_eg'))+'</p>';
+    else if(hd.status==='ok') h+='<p class="status">'+esc(t('say_heard'))+' “'+esc(hd.text)+'”'+(hd.num!=null?' → <b>'+fmt(hd.num)+'</b>':'')+'</p>';
+    else h+='<p class="status warnt">'+(hd.text?esc(t('say_heard'))+' “'+esc(hd.text)+'”. ':'')+esc(t('say_fail'))+'</p><p class="tiny">'+esc(t('say_eg'))+'</p>';
+  }
+  return h;
+}
+function numInput(it,k,label,unit,mode){
+  var v=getV(k); if(v==null) v='';
+  return '<div class="field">'+(label?'<label for="in_'+k+'">'+esc(label)+(unit?' <span class="u">('+esc(unit)+')</span>':'')+'</label>':'')+
+    '<div class="ansrow"><input id="in_'+k+'" class="big'+(ACTIVE[it.id]===k?' act':'')+'" data-wk="'+k+'" data-it="'+it.id+'" inputmode="'+(mode||'decimal')+'" value="'+esc(v)+'">'+(!label&&unit?'<span class="unit">'+esc(unit)+'</span>':'')+'</div></div>';
+}
+function textInput(it,k,label){
+  return '<div class="field">'+(label?'<label for="in_'+k+'">'+esc(label)+'</label>':'')+'<textarea id="in_'+k+'" class="big'+(ACTIVE[it.id]===k?' act':'')+'" data-k="'+k+'" data-it="'+it.id+'">'+esc(STATE.v[k]||'')+'</textarea></div>';
+}
+function naBox(code){ return code?'<label class="chk na"><input type="checkbox" data-wna="'+code+'"'+(STATE.na[code]?' checked':'')+'> '+esc(t('na_mine'))+'</label>':''; }
+function card(it, no){
+  var title, hint='', body='';
+  if(it.kind==='disc'){ var d=discOf(it.c); title=tx(d.q); hint=tx(d.g); }
+  else if(it.kind==='inc'){ title=t(INC[it.i].q); hint=t('inc_q'); }
+  else if(it.mq){ var mon=monthLabel(curMonth()); title=tf(it.mq,{mon:mon}); hint=it.mh?tf(it.mh,{mon:mon}):(it.h?t(it.h):''); }
+  else { title=t(it.q); hint=it.h?t(it.h):''; }
+  if(it.kind==='num'){
+    body=tools(it)+status(it)+numInput(it,it.k,'',it.u,it.year?'numeric':'decimal');
+    var list=STATE.sums[it.k]||[];
+    if(it.sum) body+= list.length ? '<div class="chips">'+list.map(function(n,i){return '<span class="chip on">+'+fmt(n)+' <button data-unsum="'+it.k+':'+i+'" aria-label="remove">×</button></span>';}).join('')+'</div><p class="tiny">'+esc(t('total_so_far'))+': <b>'+fmt(STATE.v[it.k])+' '+esc(it.u)+'</b></p>' : '<p class="tiny">'+esc(t('ph_sum'))+'</p>';
+    body+=naBox(it.na);
+  } else if(it.kind==='text'){
+    body=tools(it)+status(it)+textInput(it,it.k,'');
+    body+=naBox(it.na);
+  } else if(it.kind==='multi'){
+    body+=tools(it)+status(it)+'<div class="mgrid">'+it.ks.map(function(x){ return numInput(it,x[0], typeof x[1]==='string'?t(x[1]):tx(x[1]), x[2]||''); }).join('')+'</div>'+(it.quick0?'<div class="chips"><button class="chip" data-q0="'+it.id+'">'+esc(t('fuel_none'))+'</button></div>':'')+naBox(it.na);
+  } else if(it.kind==='ghg'){
+    body=ghgCardBody(it);
+  } else if(it.kind==='disc'){
+    var d2=discOf(it.c);
+    body=tools(it)+status(it)+d2.f.map(function(f){
+      if(f.ro) return ''; var lab=tx(f.l);
+      return (f.ty==='area'||f.ty==='text') ? textInput(it,f.k,lab) : numInput(it,f.k,lab,f.u||'');
+    }).join('')+naBox(it.c);
+  } else if(it.kind==='yesno'){
+    var a=STATE.v.w_minw_yes;
+    body='<div class="choices two"><button class="choice'+(a==='yes'?' on':'')+'" data-yn="yes">✅ '+esc(t('minw_yes'))+'</button><button class="choice'+(a==='no'?' on':'')+'" data-yn="no">✋ '+esc(t('minw_no'))+'</button></div>';
+    if(a==='no') body+=numInput(it,'w_minw',t('lbl_minw'),'');
+  } else if(it.kind==='inc'){
+    var r=INC[it.i], ans=STATE.v['w_inc'+it.i];
+    body='<div class="choices two"><button class="choice'+(ans==='none'?' on':'')+'" data-inc="'+it.i+':none">'+esc(t('none_btn'))+'</button><button class="choice'+(ans==='yes'?' on':'')+'" data-inc="'+it.i+':yes">'+esc(t('yes_btn'))+'</button></div>';
+    if(ans==='yes') body+=r.ks.map(function(x){return numInput(it,x[0],tx(x[1]),'','numeric');}).join('');
+  } else if(it.kind==='policies'){
+    var pd=discOf('G2.1'), cur=Array.isArray(STATE.v.g21)?STATE.v.g21:[];
+    body='<div class="choices two">'+pd.f[0].opts.map(function(op){var on=cur.indexOf(op[0])>=0; return '<button class="choice sm'+(on?' on':'')+'" data-pol="'+esc(op[0])+'">'+(on?'☑️ ':'⬜ ')+esc(tx(op))+'</button>';}).join('')+'</div>';
+  }
+  return '<div class="qcard"><div class="qhead"><span class="qno">'+no+'</span><div class="qt"><h3>'+esc(title)+'</h3>'+(hint?'<p class="tiny">'+esc(hint)+'</p>':'')+'</div></div>'+body+'</div>';
+}
+
+/* ================= PAGES ================= */
+function pageWelcome(){
+  return (freq()==='month' && STATE.v.w_setup ? monthCard() : '')+'<div class="banner">'+esc(t('pilot'))+'</div><h1 class="hero">'+esc(t('w_h'))+'</h1><p>'+esc(t('w_p1'))+'</p><p>'+esc(t('w_p2'))+'</p>'+
+    '<div class="card"><p><b>'+esc(t('w_lang'))+'</b></p><div class="choices two">'+['English','Bahasa Melayu','中文','தமிழ்'].map(function(n,i){return '<button class="choice'+(LANG===i?' on':'')+'" data-lang="'+i+'">'+n+'</button>';}).join('')+'</div></div>'+
+    '<p class="tiny">💾 '+esc(t('w_resume'))+'</p>'+backupCard(false)+'<p><button class="btn ghost small" id="btnInstall">'+esc(t('btn_install'))+'</button></p>';
+}
+function pageWhy(){
+  return '<h1>'+esc(t('why_h'))+'</h1>'+
+    '<div class="card good"><h3>✅ '+esc(t('why_good_h'))+'</h3><ul>'+['g1','g2','g3','g4'].map(function(k){return '<li>'+esc(t(k))+'</li>';}).join('')+'</ul></div>'+
+    '<div class="card bad"><h3>⚠️ '+esc(t('why_bad_h'))+'</h3><ul>'+['b1','b2','b3'].map(function(k){return '<li>'+esc(t(k))+'</li>';}).join('')+'</ul></div>'+
+    '<p class="tiny">🔒 '+esc(t('why_free'))+'</p><p><button class="btn ghost small" data-side="learn">'+esc(t('ln_link2'))+'</button></p>';
+}
+function pageLevels(){
+  var cur=level(), mins={B:10,I:20,A:30};
+  return '<h1>'+esc(t('lv_h'))+'</h1><p class="muted">'+esc(t('lv_p'))+'</p>'+LVORDER.map(function(lv,i){
+    var n=itemsFor(lv).length;
+    return '<button class="lvcard lv'+lv+(cur===lv?' on':'')+'" data-level="'+lv+'"><span class="lvtop"><span class="radio">'+(cur===lv?'●':'○')+'</span><b>'+esc(t('L'+(i+1)))+'</b>'+(lv==='B'?' <span class="pill lv-B">'+esc(t('lv_rec'))+'</span>':'')+'</span>'+
+      '<span class="lvd">'+esc(t('lv'+lv+'_d'))+'</span><span class="lvm">'+esc(tf('lv_meta',{n:n,m:mins[lv]}))+'</span></button>';
+  }).join('');
+}
+function pageForm(pg){ return '<div class="seclabel">'+esc(t('sec_co'))+'</div><h1>'+esc(t(pg.id==='co1'?'q_co1':'q_co2'))+'</h1><div class="card">'+pg.fields.map(function(k){return fieldHTML(coField(k),'co_');}).join('')+'</div>'; }
+function pageQ(pg){
+  return '<div class="seclabel">'+esc(FLOW==='month'?tf('mu_sec',{mon:monthLabel(curMonth())}):t(SECNAME[pg.sec]))+'</div>'+pg.items.map(function(it,i){return card(it,pg.start+i);}).join('')+'<p class="tiny">'+esc(t('skip_note'))+'</p>';
+}
+function pageResults(){
+  var lv=level(), li=LVORDER.indexOf(lv), up='';
+  if(li<2){ var nx=LVORDER[li+1], more=itemsFor(nx).length-itemsFor(lv).length;
+    up='<div class="card upcard"><h3>'+esc(t('up_h'))+'</h3><p>'+esc(tf('up_p',{n:more}))+'</p><button class="btn wide" data-up="'+nx+'">'+esc(tf('up_btn',{lv:t('L'+(li+2))}))+' ›</button></div>'; }
+  return '<h1>'+esc(t('h_results'))+'</h1><p class="muted">'+esc(t('p_results'))+'</p>'+
+   '<h2>'+esc(t('lvprog_h'))+'</h2><div class="card" id="lvProg"></div>'+up+(freq()==='month'?monthResultsCard():'')+
+   '<h2>'+esc(t('h_maturity'))+'</h2><div class="card"><div class="mat" id="matBar"></div><p id="matText" style="margin:0"></p></div>'+
+   '<h2>'+esc(t('overall'))+'</h2><div class="score-grid" id="scores"></div>'+
+   '<h2>'+esc(t('h_gaps'))+'</h2><div class="card" id="gapList"></div><h2>'+esc(t('h_next'))+'</h2><div class="card"><ul id="nextList" style="margin:0;padding-left:20px"></ul></div>'+
+   backupCard(true)+'<div class="choices"><button class="choice" data-side="report">📄 '+esc(t('btn_report'))+'</button><button class="choice" data-side="more">➕ '+esc(t('more_h'))+'</button><button class="choice" data-side="learn">'+esc(t('ln_link2'))+'</button></div>'+
+   '<p class="tiny">'+esc(t('p_method'))+'</p>';
+}
+function renderLevels(){
+  var s=scores(), el=document.getElementById('lvProg'); if(!el) return;
+  el.innerHTML=LVORDER.map(function(lv,i){ var a=s.lv[lv], p=Math.round(a[0]/a[1]*100);
+    return '<div class="lvrow"><span class="pill lv-'+lv+'">'+esc(t('L'+(i+1)))+'</span><div class="bar lvbar"><span style="width:'+p+'%"></span></div><b>'+a[0]+'/'+a[1]+'</b></div>'; }).join('');
+}
+function pageReport(){
+  return '<h1>'+esc(t('h_report'))+'</h1><p class="muted noprint">'+esc(t('p_report'))+'</p><div class="row noprint" style="margin-bottom:12px"><button class="btn" id="btnPrint">'+esc(t('btn_print'))+'</button> <button class="btn ghost" id="btnSave">'+esc(t('btn_save'))+'</button> <label class="btn ghost" style="margin:0">'+esc(t('btn_load'))+'<input type="file" data-load="1" accept=".json,application/json" class="hide"></label></div><div id="reportBody"></div>';
+}
+function pageMore(){ return '<h1>'+esc(t('more_h'))+'</h1><p class="muted">'+esc(t('more_p'))+'</p><label class="chk"><input type="checkbox" id="onlyBasic"> '+esc(t('only_basic'))+'</label><div id="discList"></div>'; }
+function pageShare(){
+  return '<h1>'+esc(t('h_share'))+'</h1><p>'+esc(t('p_share'))+'</p><div class="card"><h3>'+esc(t('h_notice'))+'</h3><div style="font-size:14px">'+tx(T.notice)+'</div></div>'+
+   '<div class="card"><label class="chk"><input type="checkbox" id="c1"> '+esc(t('c1'))+'</label><label class="chk"><input type="checkbox" id="c2"> '+esc(t('c2'))+'</label><label class="chk"><input type="checkbox" id="c3"> '+esc(t('c3'))+'</label>'+
+   '<div class="field"><label for="sigName">'+esc(t('sig_name'))+'</label><input type="text" id="sigName"></div><div class="field"><label for="sigRole">'+esc(t('sig_role'))+'</label><input type="text" id="sigRole"></div>'+
+   '<div id="shareMsg"></div><button class="btn wide" id="btnSubmit" disabled>'+esc(t('btn_submit'))+'</button></div><p class="tiny">'+esc(t('p_share_after'))+'</p>';
+}
+
+/* ================= NAVIGATION ================= */
+var SIDE={report:1,more:1,learn:1}, FROM_SIDE='results';
+function show(id){ PAGE=id; OCR={}; HEARD={}; persist(); renderPage(); window.scrollTo(0,0); }
+function next(){ if(SIDE[PAGE]) return show(FROM_SIDE); var i=pageIdx(PAGE); if(i<PAGES.length-1) show(PAGES[i+1].id); }
+function back(){ if(SIDE[PAGE]) return show(FROM_SIDE); var i=pageIdx(PAGE); if(i>0) show(PAGES[i-1].id); }
+function renderPage(keepScroll){
+  var y=window.scrollY;
+  if(PAGE==='welcome') FLOW='full';
+  if(PAGE==='results' && FLOW==='full') STATE.v.w_setup='1';
+  PAGES=buildPages();
+  document.documentElement.lang=['en','ms','zh','ta'][LANG];
+  [0,1,2,3].forEach(function(i){var b=document.getElementById('btnL'+i); if(b) b.classList.toggle('on',LANG===i);});
+  var pg=PAGES[pageIdx(PAGE)], h;
+  if(PAGE==='report') h=pageReport(); else if(PAGE==='more') h=pageMore(); else if(PAGE==='learn') h=pageLearn();
+  else { if(!pg){ PAGE='welcome'; pg=PAGES[0]; } h={welcome:pageWelcome,why:pageWhy,levels:pageLevels,freq:pageFreq,form:pageForm,q:pageQ,results:pageResults,share:pageShare}[pg.kind](pg); }
+  document.getElementById('page').innerHTML=h;
+  if(PAGE==='results'){ renderResults(); renderLevels(); } if(PAGE==='report') renderReport(); if(PAGE==='more') renderDisc();
+  /* progress */
+  var lbl='', fill=0, n=PAGES.total;
+  if(pg && pg.kind==='q'){ var b=pg.start+pg.items.length-1, left=n-b; fill=b/n; lbl=tf('prog_q',{a:pg.start,b:b,n:n})+' · '+(left>0?tf('prog_left',{n:left}):t('prog_last')); }
+  else if(pg && (pg.kind==='why'||pg.kind==='levels'||pg.kind==='freq')) lbl=t('prog_intro');
+  else if(pg && pg.kind==='form') lbl=t('h_company');
+  else if(pg && (pg.kind==='results'||pg.kind==='share')){ lbl=t('prog_done'); fill=1; }
+  var prog=document.getElementById('prog'); prog.style.display=(pg && pg.kind!=='welcome')||SIDE[PAGE]?'block':'none'; prog.querySelector('span').style.width=Math.round(fill*100)+'%';
+  document.getElementById('stepLbl').textContent=lbl;
+  var bb=document.getElementById('navBack'), nb=document.getElementById('navNext');
+  bb.textContent='‹ '+t('btn_back'); bb.style.visibility=(PAGE==='welcome')?'hidden':'visible';
+  if(SIDE[PAGE]){ nb.textContent=PAGE==='learn'?t('got_it')+' ✓':t('btn_to_results'); nb.style.visibility='visible'; }
+  else if(PAGE==='share') nb.style.visibility='hidden';
+  else { nb.style.visibility='visible'; nb.textContent=(PAGE==='welcome'?t('btn_start'):t('btn_next'))+' ›'; }
+  document.getElementById('foot').style.display=(PAGE==='welcome'||PAGE==='results'||PAGE==='share'||PAGE==='report')?'block':'none';
+  document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.getAttribute('data-t'));});
+  var inst=document.getElementById('btnInstall'); if(inst) inst.onclick=install;
+  if(keepScroll) window.scrollTo(0,y);
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener('input',function(e){
+  var el=e.target, wk=el.getAttribute('data-wk');
+  if(wk){ var it=itemById(el.getAttribute('data-it')), clean=el.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1'); if(clean!==el.value) el.value=clean; if(STATE.v.w_auto) delete STATE.v.w_auto[wk]; setV(wk,clean); if(it && it.sum && it.k===wk) STATE.sums[wk]=[]; sync(); persist(); var gl=document.getElementById('ghgLive'); if(gl) gl.innerHTML=ghgResultHTML(); return; }
+  var k=el.getAttribute('data-k');
+  if(k){ STATE.v[k]=el.value; if(STATE.v.w_auto) delete STATE.v.w_auto[k]; if(['s21h','s22n','s22l','s42n','g42n'].indexOf(k)>=0) derive(); persist(); refreshDots(); return; }
+  var nr=el.getAttribute('data-nar'); if(nr){ STATE.nar[nr]=el.value; persist(); refreshDots(); }
+});
+document.addEventListener('focusin',function(e){ var a=e.target.getAttribute && e.target.getAttribute('data-it'); if(a){ ACTIVE[a]=e.target.getAttribute('data-wk')||e.target.getAttribute('data-k'); document.querySelectorAll('[data-it="'+a+'"]').forEach(function(x){x.classList.toggle('act',x===e.target);}); } });
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.hasAttribute('data-chk')){ var ck=el.getAttribute('data-chk'); STATE.v[ck]=[].slice.call(document.querySelectorAll('[data-chk="'+ck+'"]:checked')).map(function(x){return x.value;}); persist(); refreshDots(); return; }
+  if(el.tagName==='SELECT' && el.getAttribute('data-k')){ STATE.v[el.getAttribute('data-k')]=el.value; sync(); persist(); if(el.getAttribute('data-k')==='w_grid') renderPage(true); return; }
+  if(el.hasAttribute('data-na')){ var c=el.getAttribute('data-na'); STATE.na[c]=el.checked; persist(); renderDisc(); var dd=document.getElementById('dd_'+c.replace('.','_')); if(dd) dd.open=true; return; }
+  if(el.hasAttribute('data-ghgown')){ STATE.v.w_ghg_own=el.checked?'1':''; sync(); persist(); renderPage(true); return; }
+  if(el.hasAttribute('data-wna')){ var c2=el.getAttribute('data-wna'); STATE.na[c2]=el.checked; STATE.nar[c2]=el.checked?t('na_mine'):''; persist(); return; }
+  if(el.hasAttribute('data-snap') && el.files && el.files[0]){ var sid=el.getAttribute('data-snap'); shrink(el.files[0],function(src){ (STATE.photos[sid]=STATE.photos[sid]||[]).push(src); readPhoto(sid,src); }); el.value=''; return; }
+  if(el.id==='onlyBasic'){ renderDisc(); return; }
+  if(el.id==='mSel'){ STATE.v.w_month=el.value; persist(); renderPage(true); return; }
+  if(el.hasAttribute('data-load') && el.files[0]){ loadWork(el.files[0]); el.value=''; return; }
+  if(el.id==='c1'||el.id==='c2'){ document.getElementById('btnSubmit').disabled=!(document.getElementById('c1').checked && document.getElementById('c2').checked); }
+});
+document.addEventListener('click',function(e){
+  var el=e.target.closest('button,[data-view]'); if(!el) return;
+  var a;
+  if(el.id==='navNext') return next();
+  if(el.id==='navBack') return back();
+  if(el.id==='btnPrint') return window.print();
+  if(el.id==='btnSave') return saveWork();
+  if(el.id==='btnSubmit') return submit();
+  if(el.id==='btnRem') return icsReminder();
+  if(el.getAttribute('data-bksave')) return saveWork();
+  if(el.getAttribute('data-bkmail')){ BKMAIL=!BKMAIL; renderPage(true); var bi=document.getElementById('bkMailTo'); if(bi) bi.focus(); return; }
+  if(el.getAttribute('data-bkmailgo')) return emailBackup();
+  if((a=el.getAttribute('data-q0'))){ keysOf(itemById(a)).forEach(function(k){setV(k,'0');}); sync(); persist(); renderPage(true); return; }
+  if((a=el.getAttribute('data-freq'))){ STATE.v.w_freq=a; sync(); persist(); renderPage(true); return; }
+  if(el.getAttribute('data-mstart')){ FLOW='month'; PAGES=buildPages(); show(PAGES[1]?PAGES[1].id:'results'); return; }
+  if(el.getAttribute('data-review')){ FLOW='full'; show('levels'); return; }
+  if((a=el.getAttribute('data-lang'))!=null){ LANG=+a; persist(); renderPage(); return; }
+  if((a=el.getAttribute('data-level'))){ STATE.v.w_level=a; persist(); renderPage(true); return; }
+  if((a=el.getAttribute('data-up'))){ var before=itemsFor(level()).map(function(x){return x.id;}); STATE.v.w_level=a; PAGES=buildPages();
+    var first=PAGES.filter(function(p){return p.kind==='q' && p.items.some(function(x){return before.indexOf(x.id)<0;});})[0]; show(first?first.id:'results'); return; }
+  if((a=el.getAttribute('data-say'))){ listen(a); return; }
+  if((a=el.getAttribute('data-typ'))){ var it0=itemById(a), inp=document.getElementById('in_'+target(it0)); if(inp){ inp.focus(); inp.scrollIntoView({block:'center'}); } return; }
+  if((a=el.getAttribute('data-chip'))){
+    var c=a.split(':'), it=itemById(c[0]), n=parseFloat(c[1]), k=target(it);
+    if(it.kind==='num') setVal(it,it.k,n,true);
+    else if(isTextKey(it,k)){ var cur=(STATE.v[k]||'').trim(); STATE.v[k]=cur?cur+' '+fmt(n):fmt(n); }
+    else setV(k,String(n));
+    sync(); persist(); renderPage(true); return;
+  }
+  if((a=el.getAttribute('data-unsum'))){ var u=a.split(':'); STATE.sums[u[0]].splice(+u[1],1); STATE.v[u[0]]=STATE.sums[u[0]].length?String(r1(STATE.sums[u[0]].reduce(function(x,y){return x+y;},0))):''; sync(); persist(); renderPage(true); return; }
+  if((a=el.getAttribute('data-yn'))){ STATE.v.w_minw_yes=a; sync(); persist(); renderPage(true); return; }
+  if((a=el.getAttribute('data-inc'))){ var r=a.split(':'), row=INC[+r[0]]; STATE.v['w_inc'+r[0]]=r[1]; row.ks.forEach(function(x){ STATE.v[x[0]]= r[1]==='none' ? '0' : (STATE.v[x[0]]==='0'?'':STATE.v[x[0]]); }); persist(); renderPage(true); return; }
+  if((a=el.getAttribute('data-pol'))){ var arr=Array.isArray(STATE.v.g21)?STATE.v.g21.slice():[]; var j=arr.indexOf(a); if(j>=0) arr.splice(j,1); else arr.push(a); STATE.v.g21=arr; persist(); renderPage(true); return; }
+  if((a=el.getAttribute('data-side'))){ FROM_SIDE=PAGE; show(a); return; }
+  if((a=el.getAttribute('data-zero'))){ var d=discOf(a); d.zero.forEach(function(k2){STATE.v[k2]='0'; var i2=document.getElementById('fld_'+k2); if(i2) i2.value='0';}); persist(); refreshDots(); return; }
+  if((a=el.getAttribute('data-view'))){ var pv=a.split(':'); var vw=document.getElementById('viewer'); vw.querySelector('img').src=STATE.photos[pv[0]][+pv[1]]; vw.style.display='flex'; return; }
+});
+document.getElementById('viewer').addEventListener('click',function(){this.style.display='none';});
+[0,1,2,3].forEach(function(i){document.getElementById('btnL'+i).onclick=function(){LANG=i; persist(); renderPage();};});
+
+function backupCard(full){
+  var last=STATE.v.w_lastbk, ds='';
+  if(last){ try{ ds=new Date(last).toLocaleDateString(LOCALE[LANG],{day:'numeric',month:'long',year:'numeric'}); }catch(e){ ds=last.slice(0,10); } }
+  return '<div class="card bk"><h3>'+(full?'💾 '+esc(t('bk_h')):esc(t('bk_cont')))+'</h3><p class="tiny">'+esc(t('bk_p'))+'</p>'+
+    (full?'<p class="tiny">'+esc(t('bk_how'))+'</p><p class="tiny">'+esc(t('bk_icon'))+'</p><p class="tiny">'+esc(t('bk_cgc'))+'</p>':'')+
+    '<div class="row"><button class="btn small" data-bksave="1">'+esc(t('bk_save'))+'</button><button class="btn ghost small" data-bkmail="1">'+esc(t('bk_mail'))+'</button><label class="btn ghost small" style="margin:0">'+esc(t('bk_open'))+'<input type="file" accept=".json,application/json" class="hide" data-load="1"></label></div>'+
+    (BKMAIL?'<div class="field" style="margin-top:10px"><label for="bkMailTo">'+esc(t('bk_mail_to'))+'</label><div class="ansrow"><input type="email" id="bkMailTo" inputmode="email" value="'+esc(STATE.v.w_bkmail||STATE.v.co_email||'')+'"><button class="btn small" data-bkmailgo="1">'+esc(t('bk_mail_go'))+'</button></div></div>':'')+
+    '<p class="tiny" style="margin:8px 0 0">'+(last?esc(tf('bk_last',{date:ds})):esc(t('bk_never')))+'</p></div>';
+}
+/* Add to home screen */
+var deferredPrompt=null;
+try{
+  var man={name:'CGC ESG Self-Reporting Tool',short_name:'CGC ESG',start_url:location.href.split('#')[0],display:'standalone',background_color:'#ffffff',theme_color:'#0E5A8A',
+    icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0E5A8A"/><text x="96" y="118" font-size="64" font-family="Arial" font-weight="700" fill="#fff" text-anchor="middle">ESG</text></svg>'),sizes:'192x192',type:'image/svg+xml'}]};
+  var ln=document.createElement('link'); ln.rel='manifest'; ln.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man)); document.head.appendChild(ln);
+}catch(e){}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault(); deferredPrompt=e;});
+function install(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null; } else toast(t('install_ios')); }
+
+var W6 = {
+ ln_link:['ℹ️ What is Scope 1, 2 and 3?','ℹ️ Apa itu Skop 1, 2 dan 3?','ℹ️ 什么是范围1、2、3？','ℹ️ வரம்பு 1, 2, 3 என்றால் என்ன?'],
+ ln_link2:['ℹ️ Learn more: carbon scopes, NSRF and BNM\'s CCPT','ℹ️ Ketahui lebih lanjut: skop karbon, NSRF dan CCPT BNM','ℹ️ 了解更多：碳排放范围、NSRF和国行CCPT','ℹ️ மேலும் அறிக: கார்பன் வரம்புகள், NSRF, BNM CCPT'],
+ ln_h:['Good to know (optional)','Bagus untuk tahu (pilihan)','了解一下（可选）','தெரிந்துகொள்வது நல்லது (விருப்பத்திற்குரியது)'],
+ ln_p:['You don\'t need this to fill in the tool. Read it if you\'re curious.','Anda tidak perlu ini untuk mengisi alat ini. Baca jika ingin tahu.','填写工具不需要这些内容，有兴趣再看。','கருவியை நிரப்ப இது தேவையில்லை. ஆர்வமிருந்தால் படியுங்கள்.'],
+ ln_s_h:['Scope 1, 2 and 3: where your carbon comes from','Skop 1, 2 dan 3: dari mana karbon anda datang','范围1、2、3：您的碳从哪里来','வரம்பு 1, 2, 3: உங்கள் கார்பன் எங்கிருந்து வருகிறது'],
+ ln_s1:['Scope 1 – fuel you burn yourself: company lorries and cars, generators, gas stoves, machines.','Skop 1 – bahan api yang anda bakar sendiri: lori dan kereta syarikat, generator, dapur gas, mesin.','范围1 – 您自己燃烧的燃料：公司罗里和汽车、发电机、煤气炉、机器。','வரம்பு 1 – நீங்களே எரிக்கும் எரிபொருள்: நிறுவன லாரிகள், கார்கள், மின்னாக்கிகள், எரிவாயு அடுப்புகள், இயந்திரங்கள்.'],
+ ln_s2:['Scope 2 – electricity you buy from TNB, SESB or SEB.','Skop 2 – elektrik yang anda beli daripada TNB, SESB atau SEB.','范围2 – 您向TNB、SESB或SEB购买的电力。','வரம்பு 2 – TNB, SESB அல்லது SEB-யிடமிருந்து வாங்கும் மின்சாரம்.'],
+ ln_s3:['Scope 3 – everything else in your value chain: goods you buy, delivery by other companies, staff travel, waste. It is hard to measure, so SEDG only asks for it at Advanced level.','Skop 3 – semua yang lain dalam rantaian nilai anda: barang yang dibeli, penghantaran oleh syarikat lain, perjalanan pekerja, sisa. Ia sukar diukur, jadi SEDG hanya tanya pada tahap Lanjutan.','范围3 – 价值链中的其他一切：采购的货品、其他公司的运输、员工出差、废弃物。较难计算，所以SEDG只在高级才要求。','வரம்பு 3 – உங்கள் மதிப்புச் சங்கிலியில் உள்ள மற்ற அனைத்தும்: வாங்கும் பொருட்கள், பிற நிறுவனங்களின் விநியோகம், ஊழியர் பயணம், கழிவு. அளவிடக் கடினமானது, எனவே SEDG இதை மேம்பட்ட நிலையில் மட்டுமே கேட்கிறது.'],
+ ln_why_h:['Why big buyers ask you','Kenapa pembeli besar bertanya kepada anda','为什么大买家会问您','பெரிய வாங்குநர்கள் ஏன் உங்களிடம் கேட்கிறார்கள்'],
+ ln_why1:['Your Scope 1 and 2 is part of your big customer\'s Scope 3. To report their own Scope 3, they need numbers from suppliers like you.','Skop 1 dan 2 anda adalah sebahagian daripada Skop 3 pelanggan besar anda. Untuk melapor Skop 3 mereka, mereka perlukan angka daripada pembekal seperti anda.','您的范围1和2是大客户范围3的一部分。他们要报告自己的范围3，就需要像您这样的供应商提供数字。','உங்கள் வரம்பு 1, 2 என்பது உங்கள் பெரிய வாடிக்கையாளரின் வரம்பு 3-இன் ஒரு பகுதி. அவர்கள் தங்கள் வரம்பு 3-ஐ அறிக்கையிட, உங்களைப் போன்ற விநியோகஸ்தர்களின் எண்கள் தேவை.'],
+ ln_why2:['Under the SC\'s National Sustainability Reporting Framework (NSRF), the largest listed companies start reporting Scope 3 from 2027, other Main Market companies from 2028, and ACE Market and large non-listed companies by 2030.','Di bawah Rangka Kerja Pelaporan Kemampanan Kebangsaan (NSRF) oleh SC, syarikat tersenarai terbesar mula melapor Skop 3 dari 2027, syarikat Pasaran Utama lain dari 2028, dan syarikat Pasaran ACE serta syarikat besar tidak tersenarai menjelang 2030.','根据证监会的国家可持续发展报告框架（NSRF），最大的上市公司从2027年开始报告范围3，其他主板公司从2028年开始，创业板（ACE）公司和大型非上市公司则在2030年前开始。','SC-இன் தேசிய நிலைத்தன்மை அறிக்கையிடல் கட்டமைப்பின் (NSRF) கீழ், மிகப்பெரிய பட்டியலிடப்பட்ட நிறுவனங்கள் 2027 முதல் வரம்பு 3-ஐ அறிக்கையிடத் தொடங்கும், பிற முதன்மைச் சந்தை நிறுவனங்கள் 2028 முதல், ACE சந்தை நிறுவனங்களும் பெரிய பட்டியலிடப்படாத நிறுவனங்களும் 2030-க்குள்.'],
+ ln_bank_h:['Why banks ask: BNM\'s CCPT','Kenapa bank bertanya: CCPT BNM','为什么银行会问：国行的CCPT','வங்கிகள் ஏன் கேட்கின்றன: BNM CCPT'],
+ ln_bank1:['Bank Negara Malaysia\'s Climate Change and Principle-based Taxonomy (CCPT) is a guide banks use to classify their financing by its effect on the climate, from C1 (climate supporting) to C5 (watchlist). Banks review this at least once a year.','Taksonomi Berasaskan Prinsip Perubahan Iklim (CCPT) Bank Negara Malaysia ialah panduan yang digunakan bank untuk mengelaskan pembiayaan mereka mengikut kesannya terhadap iklim, dari C1 (menyokong iklim) hingga C5 (senarai pemerhatian). Bank menyemak pengelasan ini sekurang-kurangnya setahun sekali.','马来西亚国家银行的《气候变化与原则性分类法》（CCPT）是银行用来按气候影响对融资进行分类的指南，从C1（支持气候）到C5（观察名单）。银行至少每年检讨一次。','பேங்க் நெகாரா மலேசியாவின் காலநிலை மாற்றம் மற்றும் கொள்கை அடிப்படையிலான வகைப்பாடு (CCPT) என்பது, வங்கிகள் தங்கள் நிதியுதவியைக் காலநிலைத் தாக்கத்தின் அடிப்படையில் C1 (காலநிலைக்கு ஆதரவு) முதல் C5 (கண்காணிப்புப் பட்டியல்) வரை வகைப்படுத்தப் பயன்படுத்தும் வழிகாட்டி. வங்கிகள் இதை ஆண்டுக்கு ஒருமுறையாவது மறுஆய்வு செய்கின்றன.'],
+ ln_bank2:['Having your ESG information ready makes this easier. The bank still makes its own assessment: your self-report helps, but does not decide the result.','Maklumat ESG yang sedia ada memudahkan proses ini. Bank tetap membuat penilaian sendiri: laporan kendiri anda membantu, tetapi tidak menentukan keputusan.','准备好ESG资料可以让这个过程更顺利。银行仍会自行评估：您的自我报告有帮助，但不决定结果。','உங்கள் ESG தகவல் தயாராக இருந்தால் இது எளிதாகும். வங்கி தன் சொந்த மதிப்பீட்டையே செய்யும்: உங்கள் சுய அறிக்கை உதவும், ஆனால் முடிவைத் தீர்மானிக்காது.'],
+ ln_sedg_h:['Where SEDG fits','Di mana SEDG berperanan','SEDG的角色','SEDG எங்கே பொருந்துகிறது'],
+ ln_sedg:['Buyers and banks all ask in different ways. SEDG, by Capital Markets Malaysia, is one simple, standard set of questions, so you answer once and reuse the same report.','Pembeli dan bank bertanya dengan cara berbeza. SEDG oleh Capital Markets Malaysia ialah satu set soalan piawai yang mudah, jadi anda jawab sekali dan guna semula laporan yang sama.','买家和银行的问法各不相同。Capital Markets Malaysia的SEDG是一套简单、标准的问题，您回答一次，就能重复使用同一份报告。','வாங்குநர்களும் வங்கிகளும் வெவ்வேறு விதமாகக் கேட்கிறார்கள். Capital Markets Malaysia-வின் SEDG ஒரு எளிய, நிலையான கேள்வித் தொகுப்பு; ஒருமுறை பதில் அளித்து, அதே அறிக்கையை மீண்டும் பயன்படுத்தலாம்.'],
+ got_it:['Got it','Faham','明白了','புரிந்தது']
+};
+Object.keys(W6).forEach(function(k){T[k]=W6[k];});
+function pageLearn(){
+  function sec(icon,h,ps){ return '<div class="card"><h3>'+icon+' '+esc(t(h))+'</h3>'+ps.map(function(p){return '<p>'+esc(t(p))+'</p>';}).join('')+'</div>'; }
+  return '<h1>'+esc(t('ln_h'))+'</h1><p class="muted">'+esc(t('ln_p'))+'</p>'+
+    '<div class="card"><h3>🔥 '+esc(t('ln_s_h'))+'</h3><div class="scope s1">'+esc(t('ln_s1'))+'</div><div class="scope s2">'+esc(t('ln_s2'))+'</div><div class="scope s3">'+esc(t('ln_s3'))+'</div></div>'+
+    sec('🏭','ln_why_h',['ln_why1','ln_why2'])+sec('🏦','ln_bank_h',['ln_bank1','ln_bank2'])+sec('📋','ln_sedg_h',['ln_sedg']);
+}
+
+var W7 = {
+ bk_mail:['📧 Email backup to myself','📧 E-mel sandaran kepada saya','📧 把备份电邮给自己','📧 காப்புப் பிரதியை எனக்கு மின்னஞ்சல் செய்'],
+ bk_mail_to:['Your email','E-mel anda','您的电邮','உங்கள் மின்னஞ்சல்'],
+ bk_mail_go:['Send','Hantar','发送','அனுப்பு'],
+ bk_mail_subj:['My SEDG backup','Sandaran SEDG saya','我的SEDG备份','என் SEDG காப்புப் பிரதி'],
+ bk_mail_body:['Attach the backup file that was just saved ({f}) and send this email to yourself. To continue later on any phone or PC, open the tool and tap Open saved file.','Lampirkan fail sandaran yang baru disimpan ({f}) dan hantar e-mel ini kepada diri sendiri. Untuk sambung kemudian di mana-mana telefon atau PC, buka alat ini dan tekan Buka fail simpanan.','请附上刚保存的备份文件（{f}），把这封电邮发给自己。之后要在任何手机或电脑上继续，打开工具并按“打开已保存文件”。','இப்போது சேமிக்கப்பட்ட காப்புப் பிரதிக் கோப்பை ({f}) இணைத்து, இந்த மின்னஞ்சலை உங்களுக்கே அனுப்புங்கள். பின்னர் எந்தக் கைபேசி அல்லது கணினியிலும் தொடர, கருவியைத் திறந்து சேமித்த கோப்பைத் திற என்பதைத் தட்டுங்கள்.'],
+ bk_mail_done:['Backup file saved. Your email app will open: attach the file and send it to yourself.','Fail sandaran disimpan. Aplikasi e-mel akan dibuka: lampirkan fail dan hantar kepada diri sendiri.','备份文件已保存。电邮程序将会打开：请附上文件并发给自己。','காப்புப் பிரதிக் கோப்பு சேமிக்கப்பட்டது. மின்னஞ்சல் செயலி திறக்கும்: கோப்பை இணைத்து உங்களுக்கே அனுப்புங்கள்.'],
+ bk_mail_share:['Choose your email app (Gmail, Outlook…) and send it to yourself.','Pilih aplikasi e-mel (Gmail, Outlook…) dan hantar kepada diri sendiri.','选择您的电邮程序（Gmail、Outlook…），发给自己。','உங்கள் மின்னஞ்சல் செயலியைத் (Gmail, Outlook…) தேர்ந்தெடுத்து உங்களுக்கே அனுப்புங்கள்.'],
+ bk_mail_bad:['Please enter a valid email address.','Sila masukkan alamat e-mel yang sah.','请输入有效的电邮地址。','சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்.']
+};
+Object.keys(W7).forEach(function(k){T[k]=W7[k];});
+var BKMAIL=false;
+function backupFile(){
+  STATE.v.w_lastbk=new Date().toISOString(); persist();
+  var obj={type:'cgc-sedg-work',version:CONFIG.VERSION,saved_at:STATE.v.w_lastbk,v:STATE.v,na:STATE.na,nar:STATE.nar,sums:STATE.sums,m:STATE.m};
+  return {obj:obj,name:'SEDG_backup_'+slug()+'_'+today()+'.json'};
+}
+function emailBackup(){
+  var inp=document.getElementById('bkMailTo'), addr=(inp&&inp.value||'').trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr)){ toast(t('bk_mail_bad')); if(inp) inp.focus(); return; }
+  STATE.v.w_bkmail=addr;
+  var b=backupFile(), subj=t('bk_mail_subj')+' – '+(STATE.v.co_name||'')+' – '+today(), body=tf('bk_mail_body',{f:b.name});
+  try{ var f=new File([JSON.stringify(b.obj)],b.name,{type:'application/json'});
+    if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f],title:subj,text:body}).catch(function(){}); toast(t('bk_mail_share')); BKMAIL=false; renderPage(true); return; } }catch(e){}
+  download(b.name,b.obj);
+  setTimeout(function(){ location.href='mailto:'+addr+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body); },400);
+  toast(t('bk_mail_done')); BKMAIL=false; renderPage(true);
+}
+
+restore(); renderPage();
+</script>
+</body>
+</html>
